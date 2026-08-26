@@ -1,7 +1,11 @@
 .directory
 
+## local, machine-specific settings
+.env.local
+
 ## editors
 /.idea
+/.vscode/.chrome-profile/
 
 ## system files
 .DS_Store

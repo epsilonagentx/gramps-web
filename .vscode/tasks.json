@@ -4,7 +4,11 @@
     {
       "label": "Serve Gramps Web Frontend",
       "type": "shell",
-      "command": "npm run start",
+      // start:debug rather than start: the latter passes --open, which launches
+      // the default browser as soon as the server binds. The Chrome launch
+      // config opens its own window, and only that one is attached to the
+      // debugger, so --open here just produces a second, useless window.
+      "command": "npm run start:debug",
       "isBackground": true,
       "group": {
         "kind": "build",
@@ -12,6 +16,28 @@
       },
       "runOptions": {
         "instanceLimit": 1
+      },
+      // Without a background problemMatcher, a preLaunchTask on a
+      // long-running server never reports "done" and the debug session
+      // hangs. The pattern below parses no problems; the background
+      // section just tells VS Code when the server is ready.
+      "problemMatcher": {
+        "owner": "web-dev-server",
+        "fileLocation": [
+          "relative",
+          "${workspaceFolder}"
+        ],
+        "pattern": {
+          "regexp": "^__no_problems__$",
+          "file": 1,
+          "line": 2,
+          "message": 3
+        },
+        "background": {
+          "activeOnStart": true,
+          "beginsPattern": "Web Dev Server started",
+          "endsPattern": "Local:\\s+http://localhost:8001"
+        }
       }
     },
     {
