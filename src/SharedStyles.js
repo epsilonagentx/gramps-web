@@ -7,7 +7,11 @@ export const sharedStyles = css`
     --grampsjs-heading-font-family: 'Inter var', sans-serif;
     --grampsjs-mono-font-family: 'Commit Mono', monospace;
     --md-ref-typeface-plain: 'Inter var', sans-serif;
-    --grampsjs-body-font-size: 17px;
+    /* One body size for the whole app, matching the sidebar's rows. Everything
+       written in em scales off this, so lowering it carries those with it; the
+       px sizes scattered through individual components do not follow and are
+       still being worked through. */
+    --grampsjs-body-font-size: 14.5px;
     font-size: var(--grampsjs-body-font-size);
     font-family: var(--grampsjs-body-font-family);
     --grampsjs-body-font-weight: 340;
@@ -32,7 +36,9 @@ export const sharedStyles = css`
 
   md-list-item {
     --md-list-item-label-text-weight: var(--grampsjs-body-font-weight);
-    --md-list-item-label-text-size: 17px;
+    /* A list item's label is body text — it should not be pinned to a size the
+       body no longer uses. */
+    --md-list-item-label-text-size: var(--grampsjs-body-font-size);
     --md-list-item-supporting-text-color: var(--grampsjs-body-font-color-50);
     --md-list-item-trailing-supporting-text-color: var(
       --grampsjs-body-font-color-60
@@ -45,7 +51,9 @@ export const sharedStyles = css`
     display: inline-flex;
     place-items: center;
     gap: 12px;
-    font-size: 15px;
+    /* Was a flat 15px, a notch under the old 17px body. At the size the body
+       runs now that would have made labels the larger of the two. */
+    font-size: var(--grampsjs-body-font-size);
     font-weight: 350;
     color: var(--md-sys-color-on-background);
   }
@@ -109,6 +117,15 @@ export const sharedStyles = css`
 
   .link {
     cursor: pointer;
+  }
+
+  /* md-icon stretches its slotted content to fill the host, so this is what
+     sizes every icon that goes through renderIconSvg() — the svg's own 24px
+     attributes are presentation attributes and lose to md-icon's ::slotted
+     rule. A more specific selector still wins, which is how .linkicon below
+     and the app bar's buttons keep their own sizes. */
+  md-icon {
+    --md-icon-size: var(--grampsjs-icon-size, 24px);
   }
 
   .linkicon {
@@ -337,7 +354,10 @@ export const sharedStyles = css`
 
   @media (max-width: 768px) {
     :host {
-      font-size: 16px;
+      /* Narrow screens run a step smaller so more of a row fits. Redefining
+         the token rather than setting font-size directly means everything keyed
+         off it comes down too, which the old flat 16px here did not do. */
+      --grampsjs-body-font-size: 14px;
       --md-list-item-leading-space: 8px;
       --md-list-item-trailing-space: 8px;
       --mdc-list-side-padding: 8px;
@@ -467,14 +487,271 @@ export const iconButtonColorStyles = css`
 `
 
 /* Icon buttons sitting on the app bar inherit its colour, and are 48px so that
-   they line up with each other and with the bar's own height. */
+   they line up with each other and with the bar's own height.
+
+   The glyph inside is 20px rather than md's default 24px: the bar sits directly
+   above the sidebar, whose rows and collapsed rail draw their icons at 20, and
+   the hamburger reads a size too big against them otherwise. The button itself
+   stays 48px — that is the hit area, not the drawing. */
 export const appBarIconButtonStyles = [
   iconButtonColorStyles,
   css`
+    /* Sized off the bar rather than at Material's 48px: the bar is half that
+       tall, so a 48px button would spill out of it. The state layer and the box
+       both have to be set — the layer alone leaves the button's own 48px
+       min-height in place.
+
+       This cannot shrink the hit area on its own. md-icon-button also renders a
+       .touch span at max(48px, 100%), hard-coded with no token behind it, which
+       at this size hangs 8px below the bar and swallows clicks meant for the
+       page. Every icon button in the bar therefore carries touch-target="none",
+       the one attribute that turns it off. */
     md-icon-button {
       --grampsjs-icon-button-color: currentColor;
-      --md-icon-button-state-layer-width: 48px;
-      --md-icon-button-state-layer-height: 48px;
+      width: var(--grampsjs-app-bar-icon-button-size);
+      height: var(--grampsjs-app-bar-icon-button-size);
+      --md-icon-button-state-layer-width: var(
+        --grampsjs-app-bar-icon-button-size
+      );
+      --md-icon-button-state-layer-height: var(
+        --grampsjs-app-bar-icon-button-size
+      );
+      --md-icon-button-icon-size: 20px;
     }
   `,
 ]
+
+/* Menus opened from the shell: the sidebar's account menu and the theme
+   selector's collapsed form.
+
+   Material's own default label is body-large (16px), a size larger than the
+   sidebar rows the menu opens over. This brings it in line with that scale, in
+   one place, so the menus cannot drift from the rows they belong to. The icons
+   need nothing here — they follow --grampsjs-icon-size through the md-icon rule
+   in sharedStyles. Row height is left to the caller: a menu is allowed to be
+   roomier than a navigation row. */
+export const shellMenuStyles = css`
+  md-menu-item {
+    --md-menu-item-top-space: 0px;
+    --md-menu-item-bottom-space: 0px;
+    --md-menu-item-label-text-size: 14.5px;
+    --icon-color: var(--grampsjs-body-font-color-35);
+  }
+`
+
+/* The pre-login screens — log in, register, reset password — are the only
+   places in the app without an app bar, so they share one full-page card
+   layout: a centred card, an icon badge, a title and subtitle, borderless
+   fields whose placeholder carries the label, and a full-width action button.
+   Colours come from the --grampsjs-login-* tokens in global.css. */
+export const authCardStyles = css`
+  .page {
+    box-sizing: border-box;
+    position: relative;
+    min-height: 100vh;
+    min-height: 100dvh;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    /* The extra top padding keeps the card clear of the theme selector in the
+       corner, which is out of flow. */
+    padding: 64px 24px 24px;
+  }
+
+  .card {
+    box-sizing: border-box;
+    width: 100%;
+    max-width: 23em;
+    padding: 2.5em 2em 2em;
+    border: 1px solid var(--grampsjs-login-card-border-color);
+    border-radius: 18px;
+    background-color: var(--grampsjs-login-card-background-color);
+    box-shadow: var(--grampsjs-login-card-shadow);
+    text-align: center;
+  }
+
+  .badge {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    width: 56px;
+    height: 56px;
+    margin: 0 auto 1.1em;
+    border-radius: 50%;
+    background-color: color-mix(
+      in srgb,
+      var(--md-sys-color-primary) 20%,
+      transparent
+    );
+  }
+
+  h1 {
+    font-family: var(--grampsjs-heading-font-family);
+    font-size: 1.45em;
+    font-weight: 600;
+    letter-spacing: -0.01em;
+    line-height: 1.2;
+    margin: 0 0 0.3em;
+    color: var(--md-sys-color-on-surface);
+  }
+
+  /* Some Gramps strings are lowercase ('reset password'); as a heading they
+     need a capital, and ::first-letter is safe across languages where
+     text-transform: capitalize would not be. */
+  .sentence-case::first-letter {
+    text-transform: uppercase;
+  }
+
+  /* ::first-letter does not apply to inline boxes. */
+  span.sentence-case {
+    display: inline-block;
+  }
+
+  p.subtitle {
+    margin: 0 0 1.9em;
+    font-size: 0.95em;
+    line-height: 1.4;
+    color: var(--grampsjs-body-font-color-60);
+  }
+
+  input {
+    box-sizing: border-box;
+    display: block;
+    width: 100%;
+    height: 52px;
+    margin-bottom: 0.7em;
+    padding: 0 16px;
+    border: 1px solid transparent;
+    border-radius: 12px;
+    background-color: var(--grampsjs-login-field-background-color);
+    color: var(--md-sys-color-on-surface);
+    font-family: var(--grampsjs-body-font-family);
+    /* 16px keeps iOS Safari from zooming in on focus. */
+    font-size: 16px;
+    font-weight: 400;
+    outline: none;
+    caret-color: var(--md-sys-color-primary);
+    transition: background-color 0.15s ease, border-color 0.15s ease;
+  }
+
+  input::placeholder {
+    color: var(--grampsjs-body-font-color-45);
+  }
+
+  input:focus {
+    background-color: var(--grampsjs-login-field-background-color-focus);
+    border-color: color-mix(
+      in srgb,
+      var(--md-sys-color-primary) 55%,
+      transparent
+    );
+  }
+
+  input.invalid,
+  input.invalid:focus {
+    border-color: var(--md-sys-color-error);
+  }
+
+  /* Chrome paints its own fill colour over autofilled fields; the inset shadow
+     is the only way to restore the field background. */
+  input:-webkit-autofill,
+  input:-webkit-autofill:hover,
+  input:-webkit-autofill:focus {
+    -webkit-text-fill-color: var(--md-sys-color-on-surface);
+    -webkit-box-shadow: 0 0 0 1000px
+      var(--grampsjs-login-field-background-color) inset;
+    caret-color: var(--md-sys-color-on-surface);
+  }
+
+  /* The placeholder carries the visible label, so the real label is kept for
+     screen readers only. */
+  label {
+    display: block;
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    margin: -1px;
+    padding: 0;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+
+  p.error-text {
+    margin: -0.3em 0 0.7em;
+    padding: 0 4px;
+    font-size: 0.8em;
+    line-height: 1.3;
+    text-align: left;
+    color: var(--md-sys-color-error);
+  }
+
+  md-filled-button {
+    width: 100%;
+    margin-top: 0.5em;
+    --md-filled-button-container-height: 48px;
+    --md-filled-button-container-shape: 12px;
+    --md-filled-button-label-text-size: 15px;
+    --md-filled-button-label-text-weight: 500;
+  }
+
+  /* Quiet until there is something to submit. Deliberately not the disabled
+     attribute: autofill does not always fire input events, and a disabled
+     button would lock those users out. */
+  form:has(input:placeholder-shown) md-filled-button {
+    --md-filled-button-container-color: var(
+      --grampsjs-login-quiet-button-background-color
+    );
+    --md-filled-button-label-text-color: var(--grampsjs-body-font-color-45);
+  }
+
+  .rule {
+    height: 1px;
+    margin: 1.6em 0 0.4em;
+    background-color: var(--grampsjs-login-card-border-color);
+  }
+
+  .footer {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 0.5em;
+    margin-top: 1.5em;
+    font-size: 0.85em;
+    color: var(--grampsjs-body-font-color-45);
+  }
+
+  .footer .link {
+    color: var(--grampsjs-body-font-color-60);
+    text-decoration: none;
+  }
+
+  .footer .link:hover {
+    color: var(--md-sys-color-on-surface);
+    text-decoration: underline;
+  }
+
+  /* These screens have no app bar to host the theme selector, so it sits in the
+     top right corner of the page. currentColor drives both the icons and the
+     active-mode underline, so setting the colour here is enough. */
+  .theme-toggle {
+    position: absolute;
+    top: 16px;
+    right: 16px;
+    color: var(--grampsjs-body-font-color-50);
+  }
+
+  p.success {
+    margin: 0;
+    color: var(--grampsjs-alert-success-font-color);
+    font-size: 1.05em;
+    font-weight: 400;
+    line-height: 1.5em;
+  }
+
+  p.success grampsjs-icon {
+    margin-bottom: 0.4em;
+  }
+`

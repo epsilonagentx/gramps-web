@@ -109,11 +109,72 @@ body {
             var(--mdc-theme-secondary) 80%,
             black);
     --grampsjs-color-page-loading-progress: var(--mdc-theme-secondary);
+    /* Height of the fixed top app bar. The bar itself, the spacer holding
+       content clear of it, the loading bar and the inset of the page
+       scrollbar all key off this one value.
+
+       Half of Material's 64px: outside edit mode the bar carries only the
+       sidebar toggle and the theme selector, so the height went to whatever
+       those two need rather than to a standard. The icon buttons cannot be
+       left at Material's size once it is this thin, hence the companion token
+       below - it is what keeps them inside the band. */
+    --grampsjs-app-bar-height: 32px;
+    /* Size of the icon buttons living in the app bar, kept a little under the
+       bar height so they do not touch its edges. */
+    --grampsjs-app-bar-icon-button-size: 28px;
+    /* Height of the family tree page's chart-picker tab bar. GrampsjsViewTree
+       sets the bar to this, and the charts subtract it below, so the two cannot
+       drift apart. */
+    --grampsjs-tree-tab-bar-height: 44px;
+    /* Everything stacked above a full-height chart on the family tree page: the
+       app bar, the view's own top margin (8px) less the chart's -4px pull, and
+       the tab bar. A chart sized `100vh - this` fills exactly what is left.
+
+       Worth keeping derived rather than written out: this used to be a flat
+       165px matching a 64px app bar and an 85px tab bar, and when both shrank
+       the number stayed put and left 68px of dead space under every chart. */
+    --grampsjs-tree-chart-offset: calc(var(--grampsjs-app-bar-height) + var(--grampsjs-tree-tab-bar-height) + 4px);
+    /* One icon size for the whole app. grampsjs-icon falls back to this when
+       no height/width is given, and md-icon is pointed at it in SharedStyles,
+       which between them covers nearly every icon drawn anywhere. Set on :root
+       rather than on a component host so a subtree can still override it.
+
+       20px rather than Material's 24px: the icon has to sit beside body text
+       rather than tower over it, and 20 is what the Untitled UI shell this
+       design follows uses throughout. Icons slotted into md-icon-button,
+       md-*-button, md-chip and the tabs are unaffected - those size their own
+       slot, and the button tokens carry the size there. */
+    --grampsjs-icon-size: 20px;
+}
+
+@media (max-width: 599px) {
+    :root {
+        --grampsjs-app-bar-height: 28px;
+        --grampsjs-app-bar-icon-button-size: 24px;
+    }
 }
 
 :root[data-theme='light'] {
-    --grampsjs-top-app-bar-background-color: var(--mdc-theme-primary);
-    --grampsjs-top-app-bar-font-color: var(--mdc-theme-on-primary);
+    /* Tells the browser which way to paint the UI it owns: scrollbars, form
+       control internals, date pickers, the autofill dropdown. Without it those
+       follow the OS preference and end up inverted against our own theme. */
+    color-scheme: light;
+    /* The app bar is a frosted pane: the page scrolls visibly underneath it, so
+       the background is a partly transparent surface rather than the primary
+       colour, and the title and icons take the on-surface colour to stay
+       readable against it. The -solid value is the fallback for browsers
+       without backdrop-filter.
+
+       Mixed against --md-sys-color-background, the same token body uses, so
+       over an unscrolled page the bar resolves to exactly the page colour and
+       does not read as a separate band. Mixing against a surface token instead
+       is what made it visibly lighter than the page in dark mode, where
+       background and surface-container are different tones. */
+    --grampsjs-top-app-bar-background-color: color-mix(in srgb,
+            var(--md-sys-color-background) 50%,
+            transparent);
+    --grampsjs-top-app-bar-background-color-solid: var(--md-sys-color-background);
+    --grampsjs-top-app-bar-font-color: var(--md-sys-color-on-surface);
     --grampsjs-body-font-color: rgba(0, 0, 0, 0.8);
     --grampsjs-body-font-color-0: rgba(0, 0, 0, 0);
     --grampsjs-body-font-color-2: rgba(0, 0, 0, 0.02);
@@ -163,11 +224,44 @@ body {
     --grampsjs-color-ytree-expand-font: #555;
     --grampsjs-color-ytree-default-person-icon-background: #bbb;
     --grampsjs-note-color: #333;
+    /* Login card. In light mode the M3 surface tokens are all white (see
+       applyColors()), so the page gets a tinted backdrop and the card keeps its
+       own border to stay legible against it. */
+    --grampsjs-login-background-color: rgb(246, 246, 246);
+    --grampsjs-login-card-background-color: #fff;
+    --grampsjs-login-card-border-color: rgba(0, 0, 0, 0.08);
+    --grampsjs-login-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.04), 0 10px 30px rgba(0, 0, 0, 0.06);
+    --grampsjs-login-field-background-color: rgb(238, 238, 238);
+    --grampsjs-login-field-background-color-focus: rgb(232, 232, 232);
+    --grampsjs-login-quiet-button-background-color: rgb(228, 228, 228);
+    /* Sidebar. The rows are filled when active rather than only recoloured,
+       so they need their own hover and active tints. */
+    --grampsjs-sidebar-background-color: var(--md-sys-color-surface);
+    --grampsjs-sidebar-icon-color: rgba(0, 0, 0, 0.42);
+    --grampsjs-sidebar-border-color: rgba(0, 0, 0, 0.11);
+    --grampsjs-sidebar-field-background-color: #fff;
+    --grampsjs-sidebar-item-hover-background-color: rgba(0, 0, 0, 0.04);
+    --grampsjs-sidebar-item-active-background-color: rgba(0, 0, 0, 0.07);
+    /* Popovers that are drawn by us rather than by Material: the command menu
+       so far. The surface itself is --md-sys-color-surface-container. */
+    --grampsjs-popover-border-color: rgba(0, 0, 0, 0.11);
+    --grampsjs-popover-item-background-color: rgba(0, 0, 0, 0.055);
+    --grampsjs-popover-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.04), 0 12px 26px -6px rgba(0, 0, 0, 0.14);
+    --grampsjs-scrollbar-thumb-color: rgba(0, 0, 0, 0.26);
+    --grampsjs-scrollbar-thumb-hover-color: rgba(0, 0, 0, 0.42);
+    /* Segmented theme selector (app bar and pre-login screens) */
+    --grampsjs-theme-toggle-track-color: rgba(0, 0, 0, 0.06);
+    --grampsjs-theme-toggle-selected-color: #fff;
+    --grampsjs-theme-toggle-selected-shadow: 0 1px 2px rgba(0, 0, 0, 0.14);
     /* --md-sys-color-* tokens are set dynamically by applyColors() in theme.js */
 }
 
 :root[data-theme='dark'] {
-    --grampsjs-top-app-bar-background-color: var(--md-sys-color-surface-container);
+    color-scheme: dark;
+    --grampsjs-top-app-bar-background-color: color-mix(in srgb,
+            var(--md-sys-color-background) 45%,
+            transparent);
+    --grampsjs-top-app-bar-background-color-solid: var(--md-sys-color-background);
     --grampsjs-top-app-bar-font-color: var(--md-sys-color-on-surface);
     --grampsjs-body-font-color: rgba(255, 255, 255, 0.8);
     --grampsjs-body-font-color-0: rgba(255, 255, 255, 0);
@@ -219,6 +313,36 @@ body {
     --grampsjs-color-ytree-default-person-icon-background: var(--md-sys-color-surface-container);
     --grampsjs-note-color: #ccc;
     --grampsjs-map-marker-color: #bb1f11;
+    /* Login card: the card sits one step above the page, the fields one step
+       below the card, so the form reads as recessed. */
+    --grampsjs-login-background-color: var(--md-sys-color-background);
+    --grampsjs-login-card-background-color: var(--md-sys-color-surface-container);
+    --grampsjs-login-card-border-color: rgba(255, 255, 255, 0.07);
+    --grampsjs-login-card-shadow: 0 1px 2px rgba(0, 0, 0, 0.3), 0 10px 30px rgba(0, 0, 0, 0.35);
+    --grampsjs-login-field-background-color: var(--md-sys-color-surface-container-lowest);
+    --grampsjs-login-field-background-color-focus: var(--md-sys-color-surface-container-low);
+    --grampsjs-login-quiet-button-background-color: rgba(255, 255, 255, 0.09);
+    /* Sidebar */
+    /* One step above the page so the sidebar reads as its own column: the
+       border mwc-drawer draws is hardcoded black, invisible in dark mode. */
+    --grampsjs-sidebar-background-color: var(--md-sys-color-surface-container-low);
+    /* The shared icon-default token is #616161, which on a near-black sidebar
+       leaves the row icons at about 2.5:1 against the background. */
+    --grampsjs-sidebar-icon-color: rgba(255, 255, 255, 0.55);
+    --grampsjs-sidebar-border-color: rgba(255, 255, 255, 0.11);
+    --grampsjs-sidebar-field-background-color: var(--md-sys-color-surface-container-lowest);
+    --grampsjs-sidebar-item-hover-background-color: rgba(255, 255, 255, 0.06);
+    --grampsjs-sidebar-item-active-background-color: rgba(255, 255, 255, 0.11);
+    /* Popovers (command menu) */
+    --grampsjs-popover-border-color: rgba(255, 255, 255, 0.13);
+    --grampsjs-popover-item-background-color: rgba(255, 255, 255, 0.08);
+    --grampsjs-popover-shadow: 0 4px 6px -2px rgba(0, 0, 0, 0.35), 0 12px 26px -6px rgba(0, 0, 0, 0.5);
+    --grampsjs-scrollbar-thumb-color: rgba(255, 255, 255, 0.24);
+    --grampsjs-scrollbar-thumb-hover-color: rgba(255, 255, 255, 0.4);
+    /* Segmented theme selector (app bar and pre-login screens) */
+    --grampsjs-theme-toggle-track-color: rgba(255, 255, 255, 0.07);
+    --grampsjs-theme-toggle-selected-color: rgba(255, 255, 255, 0.13);
+    --grampsjs-theme-toggle-selected-shadow: none;
     /* --md-sys-color-* tokens are set dynamically by applyColors() in theme.js */
     --mdc-select-fill-color: var(--md-sys-color-surface-container-highest);
     --mdc-select-ink-color: var(--md-sys-color-on-surface);

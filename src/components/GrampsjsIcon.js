@@ -10,14 +10,18 @@ export class GrampsjsIcon extends LitElement {
            that a parent can override it — e.g. via ::slotted() sizing from
            md-icon-button / md-*-button, which is how the Material components
            size their slotted icons. An inline style on the host would win
-           over those rules and make the icon unsizeable from outside. */
+           over those rules and make the icon unsizeable from outside.
+
+           Given no height/width, the icon takes the app-wide
+           --grampsjs-icon-size from global.css. The 24px at the end of the
+           chain is only reached if that is missing too. */
         :host {
           display: inline-flex;
           vertical-align: middle;
           align-items: center;
           justify-content: center;
-          width: var(--grampsjs-icon-width, 24px);
-          height: var(--grampsjs-icon-height, 24px);
+          width: var(--grampsjs-icon-width, var(--grampsjs-icon-size, 24px));
+          height: var(--grampsjs-icon-height, var(--grampsjs-icon-size, 24px));
         }
 
         svg {
@@ -45,8 +49,11 @@ export class GrampsjsIcon extends LitElement {
     this.path = ''
     this.color = 'var(--grampsjs-body-font-color-40)'
     this.rotate = 0
-    this.height = 24
-    this.width = 24
+    // Deliberately left undefined rather than defaulted to a number: that is
+    // what lets the :host rule fall through to --grampsjs-icon-size. Setting a
+    // default here would pin every icon that asks for no particular size.
+    this.height = undefined
+    this.width = undefined
   }
 
   willUpdate() {
