@@ -28,18 +28,22 @@ import './GrampsjsIcon.js'
 
 const BASE_DIR = ''
 
-const menuItems = [
-  ['Person', '/new_person', mdiAccount],
-  ['Family', '/new_family', mdiAccountMultiple],
-  ['Event', '/new_event', mdiCalendar],
-  ['Place', '/new_place', mdiMapMarker],
-  ['Source', '/new_source', mdiBookOpenVariant],
-  ['Citation', '/new_citation', mdiBookmark],
-  ['Repository', '/new_repository', mdiArchive],
-  ['Note', '/new_note', mdiTextBox],
-  ['Media Object', '/new_media', mdiImage],
-  ['Task', '/new_task', mdiFormatListChecks],
-  ['Blog Post', '/new_blog_post', mdiRss],
+// Also used by the sidebar's Add row, so that the two menus cannot drift apart.
+// The fourth field is the keyboard shortcut, the 'n' chord handled in
+// GrampsJs._handleKey and listed in its shortcuts dialog; the sidebar's command
+// menu shows it beside the entry. Blog posts have no shortcut.
+export const addMenuItems = [
+  ['Person', '/new_person', mdiAccount, ['n', 'p']],
+  ['Family', '/new_family', mdiAccountMultiple, ['n', 'f']],
+  ['Event', '/new_event', mdiCalendar, ['n', 'e']],
+  ['Place', '/new_place', mdiMapMarker, ['n', 'l']],
+  ['Source', '/new_source', mdiBookOpenVariant, ['n', 's']],
+  ['Citation', '/new_citation', mdiBookmark, ['n', 'c']],
+  ['Repository', '/new_repository', mdiArchive, ['n', 'r']],
+  ['Note', '/new_note', mdiTextBox, ['n', 'n']],
+  ['Media Object', '/new_media', mdiImage, ['n', 'm']],
+  ['Task', '/new_task', mdiFormatListChecks, ['n', 't']],
+  ['Blog Post', '/new_blog_post', mdiRss, []],
 ]
 
 class GrampsjsAddMenu extends GrampsjsAppStateMixin(LitElement) {
@@ -90,7 +94,7 @@ class GrampsjsAddMenu extends GrampsjsAppStateMixin(LitElement) {
             ><div slot="headline">${this._('Add')}</div></md-menu-item
           >
           <md-divider role="separator" tabindex="-1"></md-divider>
-          ${menuItems.map(menuItem => this._menuItem(...menuItem))}
+          ${addMenuItems.map(menuItem => this._menuItem(...menuItem))}
         </md-menu>
       </div>
     `

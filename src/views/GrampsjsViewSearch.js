@@ -111,6 +111,26 @@ export class GrampsjsViewSearch extends GrampsjsView {
     this._objectTypes = Object.fromEntries(
       filtrableObjectTypes.map(key => [key, false])
     )
+    this._pendingQuery = ''
+    this._boundHandleQuery = this._handleQuery.bind(this)
+  }
+
+  _handleQuery(e) {
+    this._pendingQuery = e.detail?.query ?? ''
+    this._applyPendingQuery()
+  }
+
+  _applyPendingQuery() {
+    if (!this._pendingQuery || !this.active) {
+      return
+    }
+    const el = this.shadowRoot?.getElementById('search-field')
+    if (!el) {
+      return
+    }
+    el.value = this._pendingQuery
+    this._pendingQuery = ''
+    this._executeSearch()
   }
 
   renderContent() {
@@ -262,6 +282,11 @@ export class GrampsjsViewSearch extends GrampsjsView {
     this._data = []
   }
 
+  updated(changed) {
+    super.updated(changed)
+    this._applyPendingQuery()
+  }
+
   update(changed) {
     super.update(changed)
     if (changed.has('active')) {
@@ -360,6 +385,15 @@ export class GrampsjsViewSearch extends GrampsjsView {
   connectedCallback() {
     super.connectedCallback()
     window.addEventListener('nav', event => this._handleNav(event))
+    // The sidebar search box is a launcher: it navigates here and hands the
+    // query over. This view does not render while inactive, so the query is
+    // parked until the field exists (see updated()).
+    window.addEventListener('search:query', this._boundHandleQuery)
+  }
+
+  disconnectedCallback() {
+    super.disconnectedCallback()
+    window.removeEventListener('search:query', this._boundHandleQuery)
   }
 
   _handleNav(event) {

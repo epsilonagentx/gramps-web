@@ -30,14 +30,30 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
       super.styles,
       iconButtonColorStyles,
       css`
+        /* A custom element defaults to display:inline, and an inline box ignores
+           vertical margins — so the two negative margins below had never done
+           anything. Unlike the views GrampsjsPages renders, this one is created
+           inside GrampsjsViewTree's shadow root and so never picks up the
+           .page[active] display:block that would have saved it. */
         :host {
+          display: block;
           margin: 0;
           margin-top: -4px;
           margin-bottom: -25px;
         }
 
+        /* Deliberately opaque. z-index already puts these buttons above the
+           chart, but paint order is not the issue: with no fill the tree reads
+           straight through the gaps between the icons and they stop registering
+           as controls at all. The raised surface tone is what separates them
+           from the chart, so it stays.
+
+           top clears the tab bar above. The host is pulled up 4px by its
+           margin, so the containing block starts 4px behind the bar's bottom
+           edge and the buttons rode into it; 8px puts them 4px clear. */
         #controls {
           position: absolute;
+          top: 8px;
           background-color: var(--md-sys-color-surface-container-low);
           border-radius: 16px;
           z-index: 1;
@@ -45,7 +61,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         }
 
         #chart {
-          height: calc(100vh - 165px);
+          height: calc(100vh - var(--grampsjs-tree-chart-offset));
           margin-left: -40px;
           margin-right: -40px;
           margin-bottom: -25px;
@@ -59,8 +75,11 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
           --grampsjs-icon-button-disabled-opacity: 1;
         }
 
+        /* Was 26px, the largest icons anywhere in the app and a third bigger
+           than the sidebar rows they sit next to. The hit area is untouched:
+           md-icon-button takes its box from the state layer, not the glyph. */
         #controls md-icon-button {
-          --md-icon-button-icon-size: 26px;
+          --md-icon-button-icon-size: var(--grampsjs-icon-size, 20px);
         }
 
         #menu-controls mwc-textfield {

@@ -1,16 +1,16 @@
 /* eslint-disable lit-a11y/click-events-have-key-events */
 import {html, css, LitElement} from 'lit'
 
-import '@material/mwc-circular-progress'
 import '@material/web/button/filled-button'
-import '@material/web/button/outlined-button'
 
-import {mdiCheckCircle} from '@mdi/js'
+import {mdiCheckCircle, mdiFamilyTree, mdiLockReset} from '@mdi/js'
 
 import './GrampsjsIcon.js'
 import './GrampsjsOidcButton.js'
-import {sharedStyles} from '../SharedStyles.js'
+import './GrampsjsThemeToggle.js'
+import {sharedStyles, authCardStyles} from '../SharedStyles.js'
 import {
+  getAppName,
   apiGetTokens,
   apiResetPassword,
   apiGetOIDCConfig,
@@ -23,162 +23,18 @@ class GrampsjsLogin extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
     return [
       sharedStyles,
+      authCardStyles,
       css`
-        #login-container {
-          margin: auto;
-          height: 100%;
-          width: 100%;
-          max-width: 25em;
-        }
-
-        #login-form {
-          margin: auto;
-          max-width: 90vw;
-          position: relative;
-          top: 20vh;
-        }
-
-        #login-form md-filled-button {
-          width: 100%;
-          margin-bottom: 0.5em;
-        }
-
-        /* Native outlined text field */
-        .text-field-wrapper {
-          position: relative;
-          width: 100%;
-          margin-bottom: 0.7em;
-        }
-
-        .text-field-wrapper input {
-          width: 100%;
-          height: 56px;
-          padding: 20px 16px 8px;
-          border: 1px solid var(--md-sys-color-outline);
-          border-radius: 4px;
-          background: transparent;
-          color: var(--md-sys-color-on-surface);
-          font-family: var(--grampsjs-body-font-family);
-          font-size: 16px;
-          font-weight: 400;
-          box-sizing: border-box;
-          outline: none;
-          transition: border-color 0.15s ease;
-          caret-color: var(--md-sys-color-primary);
-        }
-
-        .text-field-wrapper input:hover:not(:focus) {
-          border-color: var(--md-sys-color-on-surface);
-        }
-
-        .text-field-wrapper input:focus {
-          border: 2px solid var(--md-sys-color-primary);
-          /* keep text position stable when border widens */
-          padding: 19px 15px 7px;
-        }
-
-        .text-field-wrapper label {
-          /* override sharedStyles label rules */
+        :host {
           display: block;
-          position: absolute;
-          left: 12px;
-          top: 50%;
-          transform: translateY(-50%);
-          color: var(--md-sys-color-on-surface-variant);
-          font-size: 16px;
-          font-weight: 400;
-          line-height: 1;
-          padding: 0 4px;
-          pointer-events: none;
-          background: transparent;
-          transition: top 0.15s ease, font-size 0.15s ease, color 0.15s ease;
-          gap: 0;
-          place-items: initial;
+          /* The login screen owns the whole viewport, so it paints its own
+             backdrop instead of inheriting the app background. */
+          background-color: var(--grampsjs-login-background-color);
         }
 
-        /* Float label when focused or filled */
-        .text-field-wrapper input:focus ~ label,
-        .text-field-wrapper input:not(:placeholder-shown) ~ label {
-          top: 0;
-          font-size: 12px;
-          background: var(--md-sys-color-background);
-        }
-
-        .text-field-wrapper input:focus ~ label {
-          color: var(--md-sys-color-primary);
-        }
-
-        .button-container {
-          display: flex;
-          gap: 0.5em;
-          margin-top: 1em;
-          margin-bottom: 0.5em;
-          --button-height: 48px;
-        }
-
-        .button-container md-outlined-button,
-        .button-container md-filled-button {
-          flex: 1;
-          height: var(--button-height);
-        }
-
-        .button-container md-outlined-button {
-          --md-outlined-button-container-height: var(--button-height);
-          --md-outlined-button-leading-space: 8px;
-          --md-outlined-button-trailing-space: 8px;
-          --md-outlined-button-top-space: 0px;
-          --md-outlined-button-bottom-space: 0px;
-          min-height: var(--button-height);
-          max-height: var(--button-height);
-        }
-
-        .button-container md-outlined-button::part(outline) {
-          height: var(--button-height);
-        }
-
-        .button-container md-filled-button {
-          --md-filled-button-container-height: var(--button-height);
-          --md-filled-button-leading-space: 8px;
-          --md-filled-button-trailing-space: 8px;
-          --md-filled-button-top-space: 0px;
-          --md-filled-button-bottom-space: 0px;
-          min-height: var(--button-height);
-          max-height: var(--button-height);
-        }
-
-        .button-container md-filled-button::part(container) {
-          height: var(--button-height);
-        }
-
-        p.reset-link {
-          padding-top: 1em;
-          font-size: 0.9em;
-        }
-
-        p.forgot-password {
-          text-align: center;
-          font-size: 0.85em;
-          margin-top: 0.75em;
-          margin-bottom: 1.5em;
-        }
-
-        p.success {
-          padding-top: 1em;
-          color: var(--grampsjs-alert-success-font-color);
-          font-size: 1.2em;
-          font-weight: 400;
-          --mdc-icon-size: 1.6em;
-          line-height: 1.4em;
-          text-align: center;
-        }
-
-        mwc-circular-progress {
-          --mdc-theme-primary: var(--mdc-theme-on-primary);
-        }
-
-        hr {
-          margin-top: 2em;
-          margin-bottom: 2em;
+        grampsjs-oidc-button {
+          --md-outlined-button-container-shape: 12px;
+          --grampsjs-oidc-button-height: 48px;
         }
       `,
     ]
@@ -191,6 +47,7 @@ class GrampsjsLogin extends GrampsjsAppStateMixin(LitElement) {
       credentials: {type: Object},
       tree: {type: String},
       oidcConfig: {type: Object},
+      _loading: {type: Boolean, state: true},
     }
   }
 
@@ -201,6 +58,7 @@ class GrampsjsLogin extends GrampsjsAppStateMixin(LitElement) {
     this.credentials = {}
     this.tree = ''
     this.oidcConfig = {}
+    this._loading = false
   }
 
   async connectedCallback() {
@@ -230,104 +88,125 @@ class GrampsjsLogin extends GrampsjsAppStateMixin(LitElement) {
     return this._renderLogin()
   }
 
+  // eslint-disable-next-line class-methods-use-this
+  _renderBadge(icon) {
+    return html`
+      <div class="badge">
+        <grampsjs-icon
+          path="${icon}"
+          color="var(--md-sys-color-primary)"
+          height="26"
+          width="26"
+        ></grampsjs-icon>
+      </div>
+    `
+  }
+
   _renderLogin() {
     const localAuthDisabled =
       this.oidcConfig?.enabled && this.oidcConfig?.disable_local_auth
+    const hasOidc = this.oidcConfig?.enabled && this.oidcConfig?.providers
 
     return html`
-      <div id="login-container">
-        <form
-          id="login-form"
-          @submit="${this._submitLogin}"
-          @keydown="${this._handleFormKeydown}"
-        >
-          <h2>${this._('Log in to Gramps Web')}</h2>
-          ${localAuthDisabled
-            ? ''
-            : html`
-                <div class="text-field-wrapper">
+      <div class="page">
+        ${this._renderThemeToggle()}
+        <div class="card">
+          ${this._renderBadge(mdiFamilyTree)}
+          <h1>${getAppName()}</h1>
+          <p class="subtitle">${this._('Sign in to continue')}</p>
+          <form
+            id="login-form"
+            @submit="${this._submitLogin}"
+            @keydown="${this._handleFormKeydown}"
+          >
+            ${localAuthDisabled
+              ? ''
+              : html`
                   <input
                     id="username"
                     name="username"
                     type="text"
                     autocomplete="username"
                     autocapitalize="off"
-                    placeholder=" "
+                    placeholder="${this._('Username')}"
                     required
                     .value="${this.credentials.username || ''}"
                     @input="${this._credChanged}"
                     @change="${this._credChanged}"
                   />
                   <label for="username">${this._('Username')}</label>
-                </div>
-                <div class="text-field-wrapper">
                   <input
                     id="password"
                     name="password"
                     type="password"
                     autocomplete="current-password"
-                    placeholder=" "
+                    placeholder="${this._('Password')}"
                     required
                     .value="${this.credentials.password || ''}"
                     @input="${this._credChanged}"
                     @change="${this._credChanged}"
                   />
                   <label for="password">${this._('Password')}</label>
-                </div>
-                <div class="button-container">
-                  ${window.grampsjsConfig.hideRegisterLink
-                    ? ''
-                    : html`
-                        <md-outlined-button
-                          @click="${() => this._handleNav('register')}"
-                        >
-                          ${this._('Register new account')}
-                        </md-outlined-button>
-                      `}
-                  <md-filled-button type="submit">
-                    ${this._('login')}
+                  <md-filled-button type="submit" ?disabled="${this._loading}">
+                    ${this._loading
+                      ? this._('Signing in...')
+                      : this._('Sign in')}
                   </md-filled-button>
-                </div>
-                <mwc-circular-progress
-                  indeterminate
-                  density="-7"
-                  closed
-                  id="login-progress"
-                  style="display:none; margin-top: 0.5em;"
+                `}
+            ${hasOidc && !localAuthDisabled
+              ? html`<div class="rule"></div>`
+              : ''}
+            ${hasOidc
+              ? this.oidcConfig.providers.map(
+                  provider => html`
+                    <grampsjs-oidc-button
+                      .provider="${provider.id}"
+                      .providerName="${provider.name}"
+                      .onClick="${() => this._submitOIDCLogin(provider.id)}"
+                      .buttonText="${this._getOIDCButtonText(
+                        provider.id,
+                        provider.name
+                      )}"
+                      .signingInText="${this._('Signing in...')}"
+                    ></grampsjs-oidc-button>
+                  `
+                )
+              : ''}
+          </form>
+        </div>
+        ${localAuthDisabled
+          ? ''
+          : html`
+              <div class="footer">
+                <span
+                  class="link"
+                  @click="${() => {
+                    this.resetpw = true
+                  }}"
+                  >${this._('Lost password?')}</span
                 >
-                </mwc-circular-progress>
-                <p class="forgot-password">
-                  <span
-                    class="link"
-                    @click="${() => {
-                      this.resetpw = true
-                    }}"
-                    >${this._('Lost password?')}</span
-                  >
-                </p>
-              `}
-          ${this.oidcConfig?.enabled &&
-          this.oidcConfig?.providers &&
-          !localAuthDisabled
-            ? html`<hr />`
-            : ''}
-          ${this.oidcConfig?.enabled && this.oidcConfig?.providers
-            ? this.oidcConfig.providers.map(
-                provider => html`
-                  <grampsjs-oidc-button
-                    .provider="${provider.id}"
-                    .providerName="${provider.name}"
-                    .onClick="${() => this._submitOIDCLogin(provider.id)}"
-                    .buttonText="${this._getOIDCButtonText(
-                      provider.id,
-                      provider.name
-                    )}"
-                    .signingInText="${this._('Signing in...')}"
-                  ></grampsjs-oidc-button>
-                `
-              )
-            : ''}
-        </form>
+                ${window.grampsjsConfig.hideRegisterLink
+                  ? ''
+                  : html`
+                      <span>&middot;</span>
+                      <span
+                        class="link"
+                        @click="${() => this._handleNav('register')}"
+                        >${this._('Register new account')}</span
+                      >
+                    `}
+              </div>
+            `}
+      </div>
+    `
+  }
+
+  _renderThemeToggle() {
+    return html`
+      <div class="theme-toggle">
+        <grampsjs-theme-toggle
+          .appState="${this.appState}"
+        ></grampsjs-theme-toggle>
       </div>
     `
   }
@@ -357,47 +236,54 @@ class GrampsjsLogin extends GrampsjsAppStateMixin(LitElement) {
 
   _renderResetPw() {
     return html`
-      <div id="login-container">
-        <form
-          id="login-form"
-          @submit="${this._resetPw}"
-          @keydown="${this._handleFormKeydown}"
-        >
-          <h2>${this._('reset password')}</h2>
-          <div id="inner-form">
-            <div class="text-field-wrapper">
+      <div class="page">
+        ${this._renderThemeToggle()}
+        <div class="card">
+          ${this._renderBadge(mdiLockReset)}
+          <h1 class="sentence-case">${this._('reset password')}</h1>
+          <p class="subtitle">
+            ${this._('Enter your username to reset your password.')}
+          </p>
+          <form
+            id="login-form"
+            @submit="${this._resetPw}"
+            @keydown="${this._handleFormKeydown}"
+          >
+            <div id="inner-form">
               <input
                 id="username"
                 name="username"
                 type="text"
                 autocomplete="username"
                 autocapitalize="off"
-                placeholder=" "
+                placeholder="${this._('Username')}"
               />
               <label for="username">${this._('Username')}</label>
+              <md-filled-button type="submit">
+                <span class="sentence-case">${this._('reset password')}</span>
+              </md-filled-button>
             </div>
-            <md-filled-button type="submit" style="width: 100%;">
-              ${this._('reset password')}
-            </md-filled-button>
-          </div>
-          <p class="success" id="reset-success" style="display:none;">
-            <grampsjs-icon
-              path="${mdiCheckCircle}"
-              color="currentColor"
-            ></grampsjs-icon
-            ><br />
-            ${this._('A password reset link has been sent by e-mail.')}
-          </p>
-          <p class="reset-link">
-            <span
-              class="link"
-              @click="${() => {
-                this.resetpw = false
-              }}"
-              >${this._('_Back')}</span
-            >
-          </p>
-        </form>
+            <p class="success" id="reset-success" style="display:none;">
+              <grampsjs-icon
+                path="${mdiCheckCircle}"
+                color="currentColor"
+                height="32"
+                width="32"
+              ></grampsjs-icon
+              ><br />
+              ${this._('A password reset link has been sent by e-mail.')}
+            </p>
+          </form>
+        </div>
+        <div class="footer">
+          <span
+            class="link"
+            @click="${() => {
+              this.resetpw = false
+            }}"
+            >${this._('_Back')}</span
+          >
+        </div>
       </div>
     `
   }
@@ -417,13 +303,10 @@ class GrampsjsLogin extends GrampsjsAppStateMixin(LitElement) {
       return
     }
 
-    const submitProgress = this.shadowRoot.getElementById('login-progress')
-    submitProgress.style.display = 'block'
-    submitProgress.closed = false
+    this._loading = true
     apiGetTokens(username, password).then(res => {
       if ('error' in res) {
-        submitProgress.style.display = 'none'
-        submitProgress.closed = true
+        this._loading = false
         this._showError(res.error)
       } else {
         document.location.href = '/'

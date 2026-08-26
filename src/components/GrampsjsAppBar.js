@@ -1,30 +1,36 @@
 /*
-The dropdown menu for adding objects in the top app bar
+The top app bar: the sidebar toggle, the theme selector, and in edit mode the
+title of whatever is being edited along with its save and delete actions.
+
+Add, the account menu and search all live in the sidebar, and the tree's name is
+not shown at all — that a Gramps tree is a family tree needs no saying.
+
+The bar is a frosted pane rather than a solid block — it is translucent and
+blurs what is behind it, so page content stays visible scrolling underneath
+while the title and icons remain readable over whatever passes below. Colours
+come from the --grampsjs-top-app-bar-* tokens in global.css.
+
+This used to be built on <mwc-top-app-bar>. That component paints an opaque
+background inside its own shadow root, which cannot be made translucent from
+the outside, and its scroll-elevation logic never ran here anyway: it listens on
+window, while the scroll container in this app is mwc-drawer's app content. The
+header below keeps the two things that did matter — a viewport-fixed bar and a
+spacer of the same height holding the content clear of it.
 */
 
 import {html, css, LitElement} from 'lit'
 import {classMap} from 'lit/directives/class-map.js'
-import '@material/mwc-top-app-bar'
 import '@material/web/iconbutton/icon-button.js'
 import '@material/web/progress/circular-progress.js'
-import {
-  mdiCheck,
-  mdiClose,
-  mdiContentSave,
-  mdiDelete,
-  mdiMagnify,
-  mdiMenu,
-} from '@mdi/js'
+import {mdiCheck, mdiClose, mdiContentSave, mdiDelete, mdiMenu} from '@mdi/js'
 import './GrampsjsIcon.js'
 import '@material/web/dialog/dialog.js'
 import '@material/web/button/text-button.js'
 
-import './GrampsjsAddMenu.js'
-import './GrampsjsSettingsMenu.js'
+import './GrampsjsThemeToggle.js'
 import './GrampsjsTooltip.js'
 
 import {fireEvent} from '../util.js'
-import {TREE_CONFIG_APP_TITLE} from '../api.js'
 import {sharedStyles, appBarIconButtonStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 
@@ -34,31 +40,100 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       appBarIconButtonStyles,
       css`
-        mwc-top-app-bar {
-          --mdc-typography-headline6-font-family: var(
-            --grampsjs-heading-font-family
-          );
-          --mdc-typography-headline6-font-weight: 550;
-          --mdc-typography-headline6-font-size: 17px;
-          --mdc-theme-primary: var(--grampsjs-top-app-bar-background-color);
-          --mdc-theme-on-primary: var(--grampsjs-top-app-bar-font-color);
+        :host {
+          display: block;
         }
 
-        mwc-top-app-bar.edit {
-          --mdc-theme-primary: var(--mdc-theme-secondary);
-          --mdc-theme-on-primary: var(--mdc-theme-on-secondary);
+        /* A band across the whole window, above the sidebar as well as the
+           content. z-index clears mwc-drawer's own 6, so the bar stays on top
+           of the sidebar — and of the modal drawer on small screens, which
+           keeps the hamburger reachable to close it again. */
+        header {
+          position: fixed;
+          top: 0;
+          left: 0;
+          z-index: 8;
+          box-sizing: border-box;
+          width: 100%;
+          color: var(--grampsjs-top-app-bar-font-color);
+          background-color: var(--grampsjs-top-app-bar-background-color);
+          backdrop-filter: blur(18px) saturate(160%);
+          -webkit-backdrop-filter: blur(18px) saturate(160%);
         }
 
+        /* Without a blur, content scrolling behind the bar would show through
+           unblurred and fight the title, so fall back to an opaque bar. */
+        @supports not (
+          (backdrop-filter: blur(1px)) or (-webkit-backdrop-filter: blur(1px))
+        ) {
+          header {
+            background-color: var(
+              --grampsjs-top-app-bar-background-color-solid
+            );
+          }
+        }
+
+        /* Edit mode stays solid: it is a state the user should not be able to
+           overlook, and the secondary colour carries that on its own. */
+        header.edit {
+          color: var(--mdc-theme-on-secondary);
+          background-color: var(--mdc-theme-secondary);
+          backdrop-filter: none;
+          -webkit-backdrop-filter: none;
+        }
+
+        .row {
+          display: flex;
+          align-items: center;
+          box-sizing: border-box;
+          height: var(--grampsjs-app-bar-height);
+          padding: 0 12px;
+        }
+
+        /* Keeps the page content clear of the fixed bar above it. */
+        .spacer {
+          height: var(--grampsjs-app-bar-height);
+        }
+
+        @media (max-width: 599px) {
+          .row {
+            padding: 0 4px;
+          }
+        }
+
+        /* line-height is pinned rather than left at normal: the title only
+           appears in edit mode, and its descenders would otherwise be what
+           decides whether the bar can be this thin. */
+        #app-title {
+          flex: 1 1 auto;
+          min-width: 0;
+          padding: 0 8px;
+          overflow: hidden;
+          white-space: nowrap;
+          text-overflow: ellipsis;
+          font-family: var(--grampsjs-heading-font-family);
+          font-size: 15px;
+          font-weight: 550;
+          line-height: 1;
+        }
+
+        .actions {
+          flex: 0 0 auto;
+          display: flex;
+          align-items: center;
+        }
+
+        /* Stands in for an icon button, so it takes the same box. */
         .action-icon-wrapper {
           display: inline-flex;
           align-items: center;
           justify-content: center;
-          width: 48px;
-          height: 48px;
+          width: var(--grampsjs-app-bar-icon-button-size);
+          height: var(--grampsjs-app-bar-icon-button-size);
         }
 
         .action-icon-wrapper md-circular-progress {
-          --md-circular-progress-size: 24px;
+          --md-circular-progress-size: 18px;
           --md-circular-progress-active-indicator-width: 14;
           --md-circular-progress-active-indicator-color: var(
             --grampsjs-top-app-bar-font-color
@@ -111,158 +186,134 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
   }
 
   render() {
-    const savingIndicator = this.saving
-      ? html`<span
-            slot="actionItems"
-            class="action-icon-wrapper"
-            id="button-saving"
-          >
-            <md-circular-progress indeterminate></md-circular-progress>
-          </span>
-          <grampsjs-tooltip for="button-saving" .appState="${this.appState}"
-            >${this._('Saving...')}</grampsjs-tooltip
-          >`
-      : this.saveComplete
-      ? html`<span
-            slot="actionItems"
-            class="action-icon-wrapper save-done-icon"
-            id="button-saved"
-          >
-            <grampsjs-icon
-              path="${mdiCheck}"
-              color="var(--grampsjs-top-app-bar-font-color)"
-              height="20"
-              width="20"
-            ></grampsjs-icon>
-          </span>
-          <grampsjs-tooltip for="button-saved" .appState="${this.appState}"
-            >${this._('Saved')}</grampsjs-tooltip
-          >`
-      : ''
-
     return html`
-      <mwc-top-app-bar class="${classMap({edit: this.editMode})}">
-        ${this.editMode
-          ? html`<md-icon-button
-                slot="navigationIcon"
-                id="button-close"
-                aria-label="${this._('Stop editing')}"
-                @click="${this._handleCloseRequest}"
-              >
-                <grampsjs-icon
-                  path="${mdiClose}"
-                  color="currentColor"
-                ></grampsjs-icon>
-              </md-icon-button>
-              <grampsjs-tooltip for="button-close" .appState="${this.appState}"
-                >${this._('Stop editing')}</grampsjs-tooltip
-              >`
-          : html`<md-icon-button
-              slot="navigationIcon"
-              aria-label="${this._('Menu')}"
-              @click="${this._toggleDrawer}"
+      <header class="${classMap({edit: this.editMode})}">
+        <div class="row">
+          ${this._renderNavigationIcon()}
+          <!-- The tree's name is not repeated here: that a Gramps tree is a
+               family tree goes without saying. In edit mode the same slot says
+               what is being edited, which does carry information. -->
+          <div id="app-title">
+            ${this.editMode && this.editTitle ? this.editTitle : ''}
+          </div>
+          <div class="actions">
+            ${this._renderSavingIndicator()}
+            ${this.editMode
+              ? this._renderEditActions()
+              : this._renderDefaultActions()}
+          </div>
+        </div>
+      </header>
+      <div class="spacer"></div>
+      ${this.editDialogContent}
+    `
+  }
+
+  _renderNavigationIcon() {
+    if (this.editMode) {
+      return html`<md-icon-button
+          id="button-close"
+          touch-target="none"
+          aria-label="${this._('Stop editing')}"
+          @click="${this._handleCloseRequest}"
+        >
+          <grampsjs-icon
+            path="${mdiClose}"
+            color="currentColor"
+          ></grampsjs-icon>
+        </md-icon-button>
+        <grampsjs-tooltip for="button-close" .appState="${this.appState}"
+          >${this._('Stop editing')}</grampsjs-tooltip
+        >`
+    }
+    return html`<md-icon-button
+      touch-target="none"
+      aria-label="${this._('Menu')}"
+      @click="${this._toggleDrawer}"
+    >
+      <grampsjs-icon path="${mdiMenu}" color="currentColor"></grampsjs-icon>
+    </md-icon-button>`
+  }
+
+  _renderSavingIndicator() {
+    if (this.saving) {
+      return html`<span class="action-icon-wrapper" id="button-saving">
+          <md-circular-progress indeterminate></md-circular-progress>
+        </span>
+        <grampsjs-tooltip for="button-saving" .appState="${this.appState}"
+          >${this._('Saving...')}</grampsjs-tooltip
+        >`
+    }
+    if (this.saveComplete) {
+      return html`<span
+          class="action-icon-wrapper save-done-icon"
+          id="button-saved"
+        >
+          <grampsjs-icon
+            path="${mdiCheck}"
+            color="var(--grampsjs-top-app-bar-font-color)"
+            height="20"
+            width="20"
+          ></grampsjs-icon>
+        </span>
+        <grampsjs-tooltip for="button-saved" .appState="${this.appState}"
+          >${this._('Saved')}</grampsjs-tooltip
+        >`
+    }
+    return ''
+  }
+
+  _renderEditActions() {
+    return html`
+      ${this.saveButton
+        ? html`<md-icon-button
+              id="button-save"
+              touch-target="none"
+              aria-label="${this._('_Save')}"
+              @click="${this._handleSaveIcon}"
             >
               <grampsjs-icon
-                path="${mdiMenu}"
+                path="${mdiContentSave}"
                 color="currentColor"
               ></grampsjs-icon>
-            </md-icon-button>`}
-        <div id="app-title" slot="title">
-          ${this.editMode && this.editTitle
-            ? this.editTitle
-            : this.appState.treeConfig?.[TREE_CONFIG_APP_TITLE] ||
-              this.appState?.dbInfo?.database?.name ||
-              'Gramps Web'}
-        </div>
-        ${savingIndicator}
-        ${this.editMode
-          ? html`
-              ${this.saveButton
-                ? html`<md-icon-button
-                      slot="actionItems"
-                      id="button-save"
-                      aria-label="${this._('_Save')}"
-                      @click="${this._handleSaveIcon}"
-                    >
-                      <grampsjs-icon
-                        path="${mdiContentSave}"
-                        color="currentColor"
-                      ></grampsjs-icon>
-                    </md-icon-button>
-                    <grampsjs-tooltip
-                      for="button-save"
-                      .appState="${this.appState}"
-                      >${this._('_Save')}</grampsjs-tooltip
-                    >`
-                : ''}
-              ${!this.hideDeleteButton
-                ? html`<md-icon-button
-                      slot="actionItems"
-                      id="button-delete"
-                      aria-label="${this._('_Delete')}"
-                      @click="${this._handleDeleteIcon}"
-                    >
-                      <grampsjs-icon
-                        path="${mdiDelete}"
-                        color="currentColor"
-                      ></grampsjs-icon>
-                    </md-icon-button>
-                    <grampsjs-tooltip
-                      for="button-delete"
-                      .appState="${this.appState}"
-                      >${this._('_Delete')}</grampsjs-tooltip
-                    >`
-                : ''}
-            `
-          : html`
-              ${this.appState.permissions.canAdd
-                ? html`<grampsjs-add-menu
-                      slot="actionItems"
-                      .appState="${this.appState}"
-                      id="button-add"
-                    ></grampsjs-add-menu>
-                    <grampsjs-tooltip
-                      for="button-add"
-                      .appState="${this.appState}"
-                      >${this._('Add')}</grampsjs-tooltip
-                    >`
-                : ''}
-              <grampsjs-settings-menu
-                slot="actionItems"
-                .appState="${this.appState}"
-                id="button-settings"
-              ></grampsjs-settings-menu>
-              <grampsjs-tooltip
-                for="button-settings"
-                .appState="${this.appState}"
-                >${this._('Preferences')}</grampsjs-tooltip
-              >
-              <md-icon-button
-                slot="actionItems"
-                id="button-search"
-                aria-label="${this._('Search')}"
-                @click="${() => this._handleNav('search')}"
-              >
-                <grampsjs-icon
-                  path="${mdiMagnify}"
-                  color="currentColor"
-                ></grampsjs-icon>
-              </md-icon-button>
-              <grampsjs-tooltip for="button-search" .appState="${this.appState}"
-                >${this._('Search')}</grampsjs-tooltip
-              >
-            `}
-      </mwc-top-app-bar>
-      ${this.editDialogContent}
+            </md-icon-button>
+            <grampsjs-tooltip for="button-save" .appState="${this.appState}"
+              >${this._('_Save')}</grampsjs-tooltip
+            >`
+        : ''}
+      ${!this.hideDeleteButton
+        ? html`<md-icon-button
+              id="button-delete"
+              touch-target="none"
+              aria-label="${this._('_Delete')}"
+              @click="${this._handleDeleteIcon}"
+            >
+              <grampsjs-icon
+                path="${mdiDelete}"
+                color="currentColor"
+              ></grampsjs-icon>
+            </md-icon-button>
+            <grampsjs-tooltip for="button-delete" .appState="${this.appState}"
+              >${this._('_Delete')}</grampsjs-tooltip
+            >`
+        : ''}
+    `
+  }
+
+  // Add, the account menu and search have all moved into the sidebar, so the
+  // bar carries nothing but the theme selector outside of edit mode.
+  _renderDefaultActions() {
+    return html`
+      <grampsjs-theme-toggle
+        id="button-theme-toggle"
+        .appState="${this.appState}"
+        ?compact="${this.appState.screenSize === 'small'}"
+      ></grampsjs-theme-toggle>
     `
   }
 
   _toggleDrawer() {
     fireEvent(this, 'drawer:toggle')
-  }
-
-  _handleNav(path) {
-    fireEvent(this, 'nav', {path})
   }
 
   _handleCloseRequest() {
@@ -350,3 +401,5 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
 }
 
 window.customElements.define('grampsjs-app-bar', GrampsjsAppBar)
+
+export {GrampsjsAppBar}

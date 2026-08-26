@@ -24,20 +24,69 @@ export class GrampsjsViewTree extends GrampsjsView {
     return [
       super.styles,
       css`
-        .with-margin {
-          margin: 25px 40px;
+        /* GrampsjsView gives every view 25px of top margin, which suits a page
+           of text but not this one: below it sits a tab bar and then a chart
+           that wants the rest of the window, so the gap only pushed the tree
+           down. The sides keep the shared value. */
+        :host {
+          margin-top: 8px;
         }
 
-        md-primary-tab {
-          opacity: 0.8;
+        .with-margin {
+          margin: 25px 40px;
         }
 
         md-primary-tab[active] {
           opacity: 1;
         }
 
+        /* The tabs carry inline-icon, so Material drops the "stacked" class and
+           the container falls from its 64px with-icon-and-label height to
+           whatever is set here — the label and the icon keep their own sizes,
+           they just share a line instead of sitting one above the other.
+
+           The 44px is also the whole wrapper: at 85px it was 21px taller than
+           the 64px of tabs it held, so that much was empty space.
+
+           Material puts 16px either side of every tab, which across five tabs
+           is 160px and is what would otherwise make one line wider than two.
+           Halving it brings the bar's natural width to 791px, near the 711px
+           the stacked version needed, so the point at which the five tabs start
+           to scroll barely moves. */
         #tabs {
-          height: 85px;
+          height: var(--grampsjs-tree-tab-bar-height);
+        }
+
+        md-primary-tab {
+          --md-primary-tab-container-height: var(
+            --grampsjs-tree-tab-bar-height
+          );
+          /* Material fills every tab with --md-sys-color-surface through
+             .button::before. Nothing shows through it, so the bar reads as a
+             solid band; transparent leaves only the labels, the icons and the
+             active indicator. */
+          --md-primary-tab-container-color: transparent;
+          padding: 0 8px;
+          opacity: 0.8;
+        }
+
+        /* The app draws icons at --grampsjs-icon-size; these tabs were the one
+           place left at Material's 24px, which read as oversized next to the
+           sidebar rows. Two rules are needed because there are two boxes: the
+           token sizes the slotted <span> wrapper, and the svg inside it carries
+           its own height="24"/width="24" from renderIconSvg() — presentation
+           attributes that CSS overrides but the token cannot reach, so without
+           the second rule the icon would simply overflow a 20px wrapper.
+
+           The svg is in this shadow root (md-primary-tab only slots it), so a
+           plain descendant selector reaches it — no ::slotted() needed. */
+        md-primary-tab {
+          --md-primary-tab-icon-size: var(--grampsjs-icon-size, 20px);
+        }
+
+        md-primary-tab [slot='icon'] svg {
+          height: var(--grampsjs-icon-size, 20px);
+          width: var(--grampsjs-icon-size, 20px);
         }
       `,
     ]
@@ -108,7 +157,7 @@ export class GrampsjsViewTree extends GrampsjsView {
         .activeTabIndex=${this._currentTabId}
         @change=${this._handleTabChange}
       >
-        <md-primary-tab has-icon
+        <md-primary-tab has-icon inline-icon
           >${this._('Ancestor Tree')}
           <span slot="icon"
             >${renderIconSvg(
@@ -118,19 +167,19 @@ export class GrampsjsViewTree extends GrampsjsView {
             )}</span
           >
         </md-primary-tab>
-        <md-primary-tab has-icon>
+        <md-primary-tab has-icon inline-icon>
           ${this._('Descendant Tree')}
           <span slot="icon"
             >${renderIconSvg(mdiFamilyTree, '--md-sys-color-primary', 90)}</span
           >
         </md-primary-tab>
-        <md-primary-tab has-icon>
+        <md-primary-tab has-icon inline-icon>
           ${this._('Hourglass Graph')}
           <span slot="icon"
             >${renderIconSvg(hourglassIconPath, '--md-sys-color-primary')}</span
           >
         </md-primary-tab>
-        <md-primary-tab has-icon>
+        <md-primary-tab has-icon inline-icon>
           ${this._('Relationship Graph')}
           <span slot="icon"
             >${renderIconSvg(
@@ -139,7 +188,7 @@ export class GrampsjsViewTree extends GrampsjsView {
             )}</span
           >
         </md-primary-tab>
-        <md-primary-tab has-icon>
+        <md-primary-tab has-icon inline-icon>
           ${this._('Fan Chart')}
           <span slot="icon"
             >${renderIconSvg(chartFanIconPath, '--md-sys-color-primary')}</span

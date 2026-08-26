@@ -15,7 +15,12 @@ class GrampsjsOidcButton extends LitElement {
 
         md-outlined-button {
           width: 100%;
-          --md-outlined-button-container-height: 44px;
+          /* Overridable so a host can line the button up with its own buttons:
+             a value inherited from outside would lose to this declaration. */
+          --md-outlined-button-container-height: var(
+            --grampsjs-oidc-button-height,
+            44px
+          );
         }
 
         grampsjs-icon {
