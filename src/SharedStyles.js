@@ -493,6 +493,43 @@ export const iconButtonColorStyles = css`
    above the sidebar, whose rows and collapsed rail draw their icons at 20, and
    the hamburger reads a size too big against them otherwise. The button itself
    stays 48px — that is the hit area, not the drawing. */
+/* The floating zoom control that sits over a chart — the tree/fan/relationship
+   charts and the timeline. Only the chrome lives here; each view positions its
+   own copy, because their containing blocks are inset differently.
+
+   Defined once because the two were drifting: the timeline's had no surface at
+   all, and the tree's fill alone was invisible in light mode, where theme.js
+   overrides surface-container-low to #ffffff — the same value as the background
+   behind the chart. The outline and shadow are what actually make it read as a
+   raised control, in either theme. */
+export const chartControlsStyles = [
+  iconButtonColorStyles,
+  css`
+    .chart-controls {
+      position: absolute;
+      display: flex;
+      flex-direction: column;
+      z-index: 1;
+      padding: 4px 0;
+      border-radius: 16px;
+      background-color: var(--md-sys-color-surface-container-low);
+      border: 1px solid var(--md-sys-color-outline-variant);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
+      /* Zoom is the primary action on a chart you are meant to navigate; the
+         35% used for secondary chrome was the least legible glyph on the page. */
+      --grampsjs-icon-button-color: var(--grampsjs-body-font-color-70);
+    }
+
+    .chart-controls md-icon-button:hover {
+      --grampsjs-icon-button-color: var(--grampsjs-body-font-color-100);
+    }
+
+    .chart-controls md-icon-button {
+      --md-icon-button-icon-size: var(--grampsjs-icon-size, 20px);
+    }
+  `,
+]
+
 export const appBarIconButtonStyles = [
   iconButtonColorStyles,
   css`

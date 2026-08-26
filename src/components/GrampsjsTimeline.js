@@ -6,7 +6,7 @@ import {
 } from '@mdi/js'
 
 import '@material/web/iconbutton/icon-button.js'
-import {sharedStyles} from '../SharedStyles.js'
+import {chartControlsStyles, sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import './GrampsjsIcon.js'
 import './GrampsjsTooltip.js'
@@ -17,6 +17,7 @@ export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
     return [
       sharedStyles,
+      chartControlsStyles,
       css`
         :host {
           display: block;
@@ -52,13 +53,11 @@ export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
           position: relative;
         }
 
+        /* Offsets only — chartControlsStyles carries the surface, border, shadow
+           and icon treatment shared with the tree charts' zoom control. */
         .chart-controls {
-          position: absolute;
           bottom: 16px;
           right: 8px;
-          display: flex;
-          flex-direction: column;
-          z-index: 1;
         }
 
         .chart-hint {
@@ -212,16 +211,6 @@ export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
               ${this._('Zoom in')}
             </grampsjs-tooltip>
             <md-icon-button
-              id="btn-reset"
-              aria-label="${this._('Reset')}"
-              @click=${() => this._chart?.reset()}
-            >
-              <grampsjs-icon path="${mdiArrowExpandHorizontal}"></grampsjs-icon>
-            </md-icon-button>
-            <grampsjs-tooltip for="btn-reset" .appState="${this.appState}">
-              ${this._('Reset')}
-            </grampsjs-tooltip>
-            <md-icon-button
               id="btn-zoom-out"
               aria-label="${this._('Zoom out')}"
               @click=${() => this._chart?.zoomOut()}
@@ -230,6 +219,16 @@ export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
             </md-icon-button>
             <grampsjs-tooltip for="btn-zoom-out" .appState="${this.appState}">
               ${this._('Zoom out')}
+            </grampsjs-tooltip>
+            <md-icon-button
+              id="btn-reset"
+              aria-label="${this._('Reset')}"
+              @click=${() => this._chart?.reset()}
+            >
+              <grampsjs-icon path="${mdiArrowExpandHorizontal}"></grampsjs-icon>
+            </md-icon-button>
+            <grampsjs-tooltip for="btn-reset" .appState="${this.appState}">
+              ${this._('Reset')}
             </grampsjs-tooltip>
           </div>
           ${ready && this._chart ? this._chart.node : ''}

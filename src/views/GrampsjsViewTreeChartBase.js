@@ -9,9 +9,12 @@ import '@material/web/iconbutton/icon-button.js'
 
 import {
   mdiAccountDetails,
+  mdiArrowExpandHorizontal,
   mdiArrowLeft,
   mdiCog,
   mdiHomeAccount,
+  mdiMagnifyMinus,
+  mdiMagnifyPlus,
   mdiPencil,
 } from '@mdi/js'
 import '../components/GrampsjsIcon.js'
@@ -20,7 +23,7 @@ import {GrampsjsStaleDataMixin} from '../mixins/GrampsjsStaleDataMixin.js'
 import '../components/GrampsjsTooltip.js'
 
 import {chartNameDisplayFormat, fireEvent} from '../util.js'
-import {iconButtonColorStyles} from '../SharedStyles.js'
+import {chartControlsStyles, iconButtonColorStyles} from '../SharedStyles.js'
 
 export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
   GrampsjsView
@@ -29,6 +32,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
     return [
       super.styles,
       iconButtonColorStyles,
+      chartControlsStyles,
       css`
         /* A custom element defaults to display:inline, and an inline box ignores
            vertical margins — so the two negative margins below had never done
@@ -54,10 +58,13 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         #controls {
           position: absolute;
           top: 8px;
-          background-color: var(--md-sys-color-surface-container-low);
           border-radius: 16px;
           z-index: 1;
           padding: 0 10px;
+          /* Same raised treatment chartControlsStyles gives the zoom control. */
+          background-color: var(--md-sys-color-surface-container-low);
+          border: 1px solid var(--md-sys-color-outline-variant);
+          box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
         }
 
         #chart {
@@ -65,6 +72,28 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
           margin-left: -40px;
           margin-right: -40px;
           margin-bottom: -25px;
+        }
+
+        /* Bottom-right, the corner a map puts its zoom in, stacked vertically.
+
+           The offset looks odd because two insets are in play. GrampsjsViewTree
+           keeps GrampsjsView's 40px side margin, so this view's containing block
+           stops 40px short of the content edge, and #chart cancels that with
+           margin-right:-40px to bleed the chart out to it. Anything positioned
+           against the containing block therefore starts 40px inside the chart.
+           Subtracting that leaves a real 32px from the chart's own right edge,
+           the same gap the edit FAB keeps. */
+        #zoom-controls {
+          bottom: 24px;
+          right: calc(32px - 40px);
+        }
+
+        /* The edit FAB is fixed at bottom:32 right:32 and is 56px, so it owns
+           this corner up to 88px whenever it is shown. Lift the stack clear of
+           it rather than overlapping, and drop back down when there is no FAB
+           (read-only users, or while edit mode is already on). */
+        #zoom-controls.above-fab {
+          bottom: 100px;
         }
 
         #controls {
@@ -165,11 +194,21 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
   renderContent() {
     return html`<div style="position: relative;">
         <div id="controls">${this.renderControls()}</div>
+        <div
+          id="zoom-controls"
+          class="chart-controls ${this._fabShown ? 'above-fab' : ''}"
+        >
+          ${this.renderZoomControls()}
+        </div>
         <div id="chart">${this.renderChart()}</div>
       </div>
-      ${this.appState.permissions.canEdit && !this._editMode
-        ? this.renderFab()
-        : ''}`
+      ${this._fabShown ? this.renderFab() : ''}`
+  }
+
+  // Single source of truth: the zoom stack has to dodge the FAB, so both read
+  // the same condition rather than restating it.
+  get _fabShown() {
+    return this.appState.permissions.canEdit && !this._editMode
   }
 
   renderFab() {
@@ -219,6 +258,77 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
     } else {
       this._enableEditMode()
     }
+  }
+
+  /* The chart element is rendered by the subclass's renderChart() into this
+     view's shadow root, so the controls can reach it directly. All three
+     implementations inherit the same zoom API from GrampsjsChartBase. */
+  get chartElement() {
+    return (
+      this.renderRoot?.querySelector(
+        'grampsjs-tree-chart, grampsjs-fan-chart, grampsjs-relationship-chart'
+      ) ?? null
+    )
+  }
+
+  _zoomIn() {
+    this.chartElement?.zoomIn()
+  }
+
+  _zoomOut() {
+    this.chartElement?.zoomOut()
+  }
+
+  _fitToView() {
+    this.chartElement?.fitToView({animate: true})
+  }
+
+  /* Zoom lives in its own overlay rather than in the navigation row: a map's
+     +/- belongs at the edge of the canvas, and three more 20px glyphs among the
+     four navigation ones was easy to miss entirely. Top-right keeps it clear of
+     the navigation row on the left and the edit FAB bottom-right. */
+  renderZoomControls() {
+    return html`
+      <md-icon-button
+        @click=${this._zoomIn}
+        aria-label="${this._('Zoom in')}"
+        id="btn-zoom-in"
+      >
+        <grampsjs-icon
+          path="${mdiMagnifyPlus}"
+          color="currentColor"
+        ></grampsjs-icon>
+      </md-icon-button>
+      <grampsjs-tooltip for="btn-zoom-in" .appState="${this.appState}"
+        >${this._('Zoom in')}</grampsjs-tooltip
+      >
+      <md-icon-button
+        @click=${this._zoomOut}
+        aria-label="${this._('Zoom out')}"
+        id="btn-zoom-out"
+      >
+        <grampsjs-icon
+          path="${mdiMagnifyMinus}"
+          color="currentColor"
+        ></grampsjs-icon>
+      </md-icon-button>
+      <grampsjs-tooltip for="btn-zoom-out" .appState="${this.appState}"
+        >${this._('Zoom out')}</grampsjs-tooltip
+      >
+      <md-icon-button
+        @click=${this._fitToView}
+        aria-label="${this._('Reset')}"
+        id="btn-reset"
+      >
+        <grampsjs-icon
+          path="${mdiArrowExpandHorizontal}"
+          color="currentColor"
+        ></grampsjs-icon>
+      </md-icon-button>
+      <grampsjs-tooltip for="btn-reset" .appState="${this.appState}"
+        >${this._('Reset')}</grampsjs-tooltip
+      >
+    `
   }
 
   renderControls() {
