@@ -10,8 +10,6 @@ import {fireEvent} from '../util.js'
 import '../components/GrampsjsTimeline.js'
 import '../components/GrampsjsFormSelectObject.js'
 
-const MIN_LABEL_WIDTH = 90
-
 function preprocessEvents(events) {
   return events.map(event => {
     const {date} = event
@@ -369,44 +367,66 @@ export class GrampsjsViewTimeline extends GrampsjsStaleDataMixin(GrampsjsView) {
     return this.renderRoot.querySelector('grampsjs-timeline')
   }
 
-  async _handleZoomEnd({detail: {handles, innerWidth}}) {
-    const threshold = Math.max(5, Math.floor(innerWidth / MIN_LABEL_WIDTH))
-    if (handles.length === 0 || handles.length > threshold) {
+  /* The handles arriving here are already capped and spread across the visible
+     range by the chart component. There is deliberately no "too many events, so
+     show nothing" rule any more: repositionDetails() places what fits over
+     several levels above and below the axis and hides only the labels it cannot
+     place, so thinning gracefully is its job. The old count threshold ran first
+     and threw every label away before it got the chance, which is why labels
+     vanished wholesale on a modest zoom-out or pan. */
+  async _handleZoomEnd({detail: {handles}}) {
+    const showCached = () =>
+      this._timelineEl()?.updateDetails(
+        Object.fromEntries(
+          handles
+            .filter(h => h in this._details)
+            .map(h => [h, this._details[h]])
+        )
+      )
+
+    if (handles.length === 0) {
       this._pendingHandlesKey = null
-      this._details = {}
       this._detailsLoading = false
       this._timelineEl()?.updateDetails(
         this._clickedDetail ? {[this._clickedHandle]: this._clickedDetail} : {}
       )
       return
     }
-    if (handles.every(h => h in this._details)) {
+
+    const missing = handles.filter(h => !(h in this._details))
+    if (missing.length === 0) {
       this._pendingHandlesKey = null
       this._detailsLoading = false
-      this._timelineEl()?.updateDetails(
-        Object.fromEntries(handles.map(h => [h, this._details[h]]))
-      )
+      showCached()
       return
     }
-    // Record which handles we're fetching; discard the result if the view
-    // has moved on by the time the response arrives.
-    const key = handles.join(',')
+
+    // Only the handles not already held, so panning back over ground already
+    // covered costs nothing. Record them to discard the result if the view has
+    // moved on by the time it arrives.
+    const key = missing.join(',')
     this._pendingHandlesKey = key
     this._detailsLoading = true
     const locale = this.appState.i18n.lang || 'en'
     const result = await this.appState.apiGet(
       `/api/events/?handles=${key}&profile=self&locale=${locale}`
     )
-    if (key === this._pendingHandlesKey) {
-      this._detailsLoading = false
-      if ('data' in result) {
-        this._details = Object.fromEntries(result.data.map(e => [e.handle, e]))
-        this._timelineEl()?.updateDetails(this._details)
-      } else {
-        this._details = {}
-        this._timelineEl()?.updateDetails({})
+    if (key !== this._pendingHandlesKey) {
+      return
+    }
+    this._detailsLoading = false
+    if ('data' in result) {
+      /* Merge, never replace. Replacing meant the cache only ever held the last
+         gesture's events, so the "already have them" path above almost never
+         hit and every zoom and pan went to the network — the labels churned
+         through a fade-out/fade-in on each one. The click path below always
+         merged; this one did not. */
+      this._details = {
+        ...this._details,
+        ...Object.fromEntries(result.data.map(e => [e.handle, e])),
       }
     }
+    showCached()
   }
 
   handleUpdateStaleData() {

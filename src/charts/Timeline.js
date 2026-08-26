@@ -76,6 +76,26 @@ export function normalizeLocale(locale) {
 }
 
 // Returns the initial [start, end] domain: Jan 1st 100 years ago to now
+/* An evenly spaced sample of at most `max` items, keeping the first and last.
+
+   Caps how many event labels the timeline asks the backend for when a wide range
+   is in view. Taking the first `max` instead would cluster every label at the
+   left of the chart and leave the rest of the range bare. Expects the items in
+   the order they should be spread over — for the timeline, by date. */
+export function sampleAcross(items, max) {
+  if (max <= 0) {
+    return []
+  }
+  if (items.length <= max) {
+    return [...items]
+  }
+  if (max === 1) {
+    return [items[0]]
+  }
+  const step = (items.length - 1) / (max - 1)
+  return Array.from({length: max}, (_, i) => items[Math.round(i * step)])
+}
+
 export function initialDomain(now = new Date()) {
   return [new Date(now.getFullYear() - 100, 0, 1), now]
 }

@@ -10,7 +10,7 @@ import {chartControlsStyles, sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import './GrampsjsIcon.js'
 import './GrampsjsTooltip.js'
-import {Timeline} from '../charts/Timeline.js'
+import {Timeline, sampleAcross} from '../charts/Timeline.js'
 import {fireEvent} from '../util.js'
 
 export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
@@ -164,10 +164,18 @@ export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
         onDetailClick: grampsId =>
           fireEvent(this, 'nav', {path: `event/${grampsId}`}),
         onZoomEnd: ([d0, d1], innerWidth) => {
-          const handles = this.events
+          const visible = this.events
             .filter(e => e.jsDate != null && e.jsDate >= d0 && e.jsDate <= d1)
-            .map(e => e.handle)
-          this._hasVisibleEvents = handles.length > 0
+            .sort((a, b) => a.jsDate - b.jsDate)
+          this._hasVisibleEvents = visible.length > 0
+          /* A budget, not a display limit: the chart stacks labels over several
+             levels above and below the axis and hides whatever cannot be placed,
+             so this only has to be comfortably more than fits. Scaled to the
+             chart so a narrow window does not fetch details it can never show,
+             and sampled across the range so a dense span still gets labels
+             spread over it rather than a clump at the left. */
+          const budget = Math.max(20, Math.round(innerWidth / 20))
+          const handles = sampleAcross(visible, budget).map(e => e.handle)
           fireEvent(this, 'timeline:zoom-end', {handles, innerWidth})
         },
       })
