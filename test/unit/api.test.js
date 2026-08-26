@@ -8,6 +8,8 @@ import {
   Auth,
   createFirstTree,
   updateTaskStatus,
+  getSettings,
+  updateSettings,
 } from '../../src/api.js'
 
 describe('apiGet authentication', () => {
@@ -496,5 +498,102 @@ describe('Auth.signout', () => {
 
     expect(fetch).not.toHaveBeenCalled()
     expect(events[0].detail.redirecting).toBe(false)
+  })
+})
+
+describe('per-user settings', () => {
+  const makeToken = claims => {
+    const encode = obj =>
+      btoa(JSON.stringify(obj))
+        .replace(/\+/g, '-')
+        .replace(/\//g, '_')
+        .replace(/=+$/, '')
+    return `${encode({alg: 'HS256', typ: 'JWT'})}.${encode(claims)}.signature`
+  }
+
+  const signIn = (tree, sub) =>
+    localStorage.setItem('access_token', makeToken({tree, sub}))
+
+  beforeEach(() => {
+    localStorage.clear()
+  })
+
+  afterEach(() => {
+    localStorage.clear()
+  })
+
+  it('keeps each user of a browser on their own home person', () => {
+    signIn('tree1', 'alice')
+    updateSettings({homePerson: 'I0001'}, true)
+    signIn('tree1', 'bob')
+    expect(getSettings().homePerson).toBeUndefined()
+
+    updateSettings({homePerson: 'I0002'}, true)
+    expect(getSettings().homePerson).toBe('I0002')
+
+    signIn('tree1', 'alice')
+    expect(getSettings().homePerson).toBe('I0001')
+  })
+
+  it('scopes a user by tree as well, keeping other buckets intact', () => {
+    signIn('tree1', 'alice')
+    updateSettings({homePerson: 'I0001'}, true)
+    signIn('tree2', 'alice')
+    updateSettings({homePerson: 'I0009'}, true)
+
+    signIn('tree1', 'alice')
+    expect(getSettings().homePerson).toBe('I0001')
+  })
+
+  it('does not scope browser preferences to the user', () => {
+    signIn('tree1', 'alice')
+    updateSettings({theme: 'dark'})
+    signIn('tree1', 'bob')
+    expect(getSettings().theme).toBe('dark')
+  })
+
+  it('reads nothing tree-scoped before sign-in', () => {
+    signIn('tree1', 'alice')
+    updateSettings({homePerson: 'I0001'}, true)
+    localStorage.removeItem('access_token')
+    expect(getSettings().homePerson).toBeUndefined()
+  })
+
+  it('hands settings saved before user scoping to the first user to read them', () => {
+    localStorage.setItem(
+      'grampsjs_settings_tree',
+      JSON.stringify({tree1: {homePerson: 'I0001'}, tree2: {homePerson: 'I07'}})
+    )
+
+    signIn('tree1', 'alice')
+    expect(getSettings().homePerson).toBe('I0001')
+
+    // Adopted, so the next user of the same browser starts clean...
+    signIn('tree1', 'bob')
+    expect(getSettings().homePerson).toBeUndefined()
+    // ...while a tree nobody has signed into yet still has its entry.
+    signIn('tree2', 'bob')
+    expect(getSettings().homePerson).toBe('I07')
+  })
+
+  it('leaves settings saved before user scoping alone on the login screen', () => {
+    localStorage.setItem(
+      'grampsjs_settings_tree',
+      JSON.stringify({tree1: {homePerson: 'I0001'}})
+    )
+
+    expect(getSettings().homePerson).toBeUndefined()
+    signIn('tree1', 'alice')
+    expect(getSettings().homePerson).toBe('I0001')
+  })
+
+  it('survives a corrupt store', () => {
+    localStorage.setItem('grampsjs_settings_user', 'not json')
+    localStorage.setItem('grampsjs_settings', '{{')
+    signIn('tree1', 'alice')
+
+    expect(getSettings()).toEqual({})
+    updateSettings({homePerson: 'I0001'}, true)
+    expect(getSettings().homePerson).toBe('I0001')
   })
 })

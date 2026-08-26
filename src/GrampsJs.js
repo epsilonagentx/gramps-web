@@ -6,13 +6,13 @@ import '@material/mwc-list/mwc-list-item'
 import '@material/mwc-menu'
 import '@material/mwc-snackbar'
 import '@material/mwc-textfield'
-import '@material/mwc-top-app-bar'
 import '@material/web/button/filled-button.js'
 import {mdiLogout} from '@mdi/js'
 import {LitElement, css, html} from 'lit'
 import {installMediaQueryWatcher} from 'pwa-helpers/media-query.js'
 import {installRouter} from 'pwa-helpers/router.js'
 import {
+  getAppName,
   getSettings,
   getTreeConfig,
   getTreeId,
@@ -124,6 +124,7 @@ export class GrampsJs extends LitElement {
       _homePersonDetails: {type: Object},
       _showShortcuts: {type: Boolean},
       _shortcutPressed: {type: String},
+      _navCollapsed: {type: Boolean},
       _firstRunToken: {type: String},
       _loadingStrings: {type: Boolean},
       reindexNeeded: {type: Boolean},
@@ -148,6 +149,7 @@ export class GrampsJs extends LitElement {
     this._reindexNeeded = false
     this._semanticIndexStale = false
     this._drawerWasOpen = false
+    this._navCollapsed = false
     this._metadataConfirmed = false
   }
 
@@ -178,7 +180,9 @@ export class GrampsJs extends LitElement {
         }
 
         mwc-drawer {
-          --mdc-drawer-width: 230px;
+          /* Wider than the old 230px: the sidebar now carries a search field
+             and an account card with an email address in it. */
+          --mdc-drawer-width: 268px;
           --mdc-typography-headline6-font-family: var(
             --grampsjs-heading-font-family
           );
@@ -186,8 +190,71 @@ export class GrampsJs extends LitElement {
           --mdc-typography-headline6-font-size: 19px;
         }
 
-        mwc-drawer[open]:not([type='modal']) {
-          --mdc-top-app-bar-width: calc(100% - var(--mdc-drawer-width, 256px));
+        /* Collapsed by the hamburger: wide enough for the row icons alone. The
+           same variable drives the app content's left margin, so the content
+           reclaims the difference. */
+        mwc-drawer.rail {
+          --mdc-drawer-width: 72px;
+        }
+
+        /* mwc-drawer's own content box is full height, so the sidebar can only
+           pin its account card to the bottom if this wrapper passes that height
+           through. */
+        .drawer-content {
+          height: 100%;
+        }
+
+        /* The page scrolls here rather than in mwc-drawer's own app content box
+           one level up, which is in its shadow root and so cannot have its
+           scrollbar styled. Being exactly as tall as that box, this element
+           takes over the overflow and leaves nothing for the outer one to
+           scroll. The app bar overlays the top of this scrollport — hence
+           scroll-padding-top, so anchors and scrollIntoView() do not land
+           behind it. */
+        [slot='appContent'] {
+          height: 100%;
+          box-sizing: border-box;
+          overflow-y: auto;
+          scroll-padding-top: var(--grampsjs-app-bar-height);
+        }
+
+        /* Firefox cannot inset a scrollbar track, so there the app bar overlaps
+           the top of it; it draws no stepper arrows, so nothing is lost. The
+           guard matters: setting scrollbar-color anywhere Chromium can see it
+           switches that element to the native scrollbar and makes it ignore
+           every ::-webkit-scrollbar rule below, arrows and inset included. */
+        @supports not selector(::-webkit-scrollbar-thumb) {
+          [slot='appContent'] {
+            scrollbar-color: var(--grampsjs-scrollbar-thumb-color) transparent;
+          }
+        }
+
+        [slot='appContent']::-webkit-scrollbar {
+          width: 12px;
+        }
+
+        /* The stepper arrows are the reason the track is inset at all: the top
+           one sat behind the app bar, out of reach. They are absent on most
+           platforms anyway, so drop them rather than shifting them down. */
+        [slot='appContent']::-webkit-scrollbar-button {
+          display: none;
+        }
+
+        /* Starts the scrollbar where the app bar ends. */
+        [slot='appContent']::-webkit-scrollbar-track {
+          margin-top: var(--grampsjs-app-bar-height);
+          background: transparent;
+        }
+
+        [slot='appContent']::-webkit-scrollbar-thumb {
+          border: 3px solid transparent;
+          border-radius: 6px;
+          background-color: var(--grampsjs-scrollbar-thumb-color);
+          background-clip: content-box;
+        }
+
+        [slot='appContent']::-webkit-scrollbar-thumb:hover {
+          background-color: var(--grampsjs-scrollbar-thumb-hover-color);
         }
 
         md-linear-progress {
@@ -198,15 +265,9 @@ export class GrampsJs extends LitElement {
 
         [slot='appContent'] md-linear-progress {
           position: sticky;
-          top: 64px;
+          top: var(--grampsjs-app-bar-height);
           z-index: 4;
           visibility: hidden;
-        }
-
-        @media (max-width: 599px) {
-          [slot='appContent'] md-linear-progress {
-            top: 56px;
-          }
         }
 
         [slot='appContent'] md-linear-progress.active {
@@ -501,8 +562,10 @@ export class GrampsJs extends LitElement {
   _renderNoConn() {
     return html`<div class="center-xy">
       <div>
-        No connection<br /><br />
-        <mwc-button raised @click=${this._handleReload}>Reload</mwc-button>
+        ${this._('No connection')}<br /><br />
+        <mwc-button raised @click=${this._handleReload}
+          >${this._('Reload')}</mwc-button
+        >
       </div>
     </div> `
   }
@@ -639,10 +702,14 @@ export class GrampsJs extends LitElement {
       <mwc-drawer
         type="${this.appState.screenSize !== 'small' ? 'dismissible' : 'modal'}"
         id="app-drawer"
+        class="${this._railed ? 'rail' : ''}"
         ?open="${this.appState.screenSize !== 'small'}"
       >
-        <div>
-          <grampsjs-main-menu .appState="${this.appState}"></grampsjs-main-menu>
+        <div class="drawer-content">
+          <grampsjs-main-menu
+            .appState="${this.appState}"
+            ?collapsed="${this._railed}"
+          ></grampsjs-main-menu>
         </div>
         <div slot="appContent">
           <grampsjs-app-bar
@@ -676,11 +743,34 @@ export class GrampsJs extends LitElement {
     `
   }
 
+  // Whether the sidebar is currently the icons-only rail. Never on small
+  // screens: there the drawer is a modal overlay, so the hamburger opens and
+  // closes it outright instead.
+  get _railed() {
+    return this._navCollapsed && this.appState.screenSize !== 'small'
+  }
+
   _toggleDrawer() {
-    const drawer = this.shadowRoot.getElementById('app-drawer')
-    if (drawer !== null) {
-      drawer.open = !drawer.open
+    if (this.appState.screenSize !== 'small') {
+      this._navCollapsed = !this._navCollapsed
+      return
     }
+    const drawer = this.shadowRoot.getElementById('app-drawer')
+    if (drawer === null) {
+      return
+    }
+    // MDC refuses to close the drawer while it still carries the classes from
+    // its opening animation, and those are only cleared by a transitionend on
+    // the drawer root. A click inside that 250 ms window — or a transitionend
+    // that never arrives because the drawer was hidden mid-animation — would
+    // otherwise leave the hamburger doing nothing at all. Clearing them first
+    // costs the animation, never the toggle.
+    if (drawer.open) {
+      drawer.shadowRoot
+        ?.querySelector('.mdc-drawer')
+        ?.classList.remove('mdc-drawer--animate', 'mdc-drawer--opening')
+    }
+    drawer.open = !drawer.open
   }
 
   _closeDrawer() {
@@ -882,6 +972,11 @@ export class GrampsJs extends LitElement {
         if (setReady) {
           this._setReady()
         }
+        // appState was built before sign-in, when the access token — and with
+        // it the tree and the user whose settings bucket to read — did not
+        // exist yet. Re-read it now that both are known, or a signed-in user's
+        // home person stays invisible until they set it again.
+        this._handleSettings()
         this._loadHomePersonInfo()
       }
     })
@@ -1048,7 +1143,7 @@ export class GrampsJs extends LitElement {
     const suffix =
       this.appState.treeConfig?.[TREE_CONFIG_APP_TITLE] ||
       this.appState.dbInfo?.database?.name ||
-      'Gramps Web'
+      getAppName()
     if (OBJECT_PAGES.has(page) && pageId) {
       document.title = `${pageId} · ${suffix}`
       return
@@ -1224,6 +1319,10 @@ export class GrampsJs extends LitElement {
 
   _handleLogout(e) {
     this._metadataConfirmed = false
+    // The tokens are already gone, so this re-reads the anonymous bucket and
+    // drops the settings that belonged to the user who just left — otherwise
+    // whoever signs in next inherits their home person and column choices.
+    this._handleSettings()
     // On an OIDC logout the browser is about to leave for the identity
     // provider; showing the login view here would re-enter the OIDC flow
     // before that happens (#1325).
@@ -1252,12 +1351,20 @@ export class GrampsJs extends LitElement {
 
   _handleSettings() {
     this._updateAppState({settings: getSettings()})
-    if (
-      this.appState.settings?.homePerson &&
-      this.appState.settings.homePerson !== this._homePersonDetails.gramps_id
-    ) {
+    const grampsId = this.appState.settings?.homePerson
+    if (!grampsId) {
+      // Either the setting was cleared or a different user signed in and has
+      // no home person of their own — drop the details rather than keep showing
+      // relationships to the previous user's home person.
+      this._forgetHomePerson()
+    } else if (grampsId !== this._homePersonDetails.gramps_id) {
       this._loadHomePersonInfo()
     }
+  }
+
+  _forgetHomePerson() {
+    this._homePersonDetails = {}
+    this._homePersonFetchingId = null
   }
 
   _handleKey(e) {

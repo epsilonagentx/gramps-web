@@ -5,6 +5,11 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="description" content="Gramps Web - research & organize your family tree together">
+  <!-- Keeps the login page out of search results. Only affects crawlers that
+       fetch the page and honour the tag — it is not access control, and the app
+       behind the login was never crawlable anyway. It applies to every route,
+       since the backend serves this one document for all of them. -->
+  <meta name="robots" content="noindex">
   <base href="/">
   <link rel="stylesheet" href="webawesome-styles/themes/default.css">
   <link rel="stylesheet" href="fonts/fonts.css">
@@ -19,7 +24,44 @@
   <meta name="apple-mobile-web-app-status-bar" content="#6D4C41">
   <meta name="apple-mobile-web-app-title" content="Gramps">
   <link rel="apple-touch-icon" sizes="192x192" href="images/icon192.png">
+  <!-- The fallback only. config.js is loaded as a classic script (so it runs
+       here, before the deferred module bundle) and the block below overwrites
+       these with its appName when one is set. Once the app boots, GrampsJs's
+       _updateTitle() takes over and prefers the tree's own frontend.appTitle
+       setting, then the database name. -->
+  <script src="config.js"></script>
   <title>Gramps Web</title>
+  <script>
+    // Runs before first paint, so the tab never shows the fallback name and
+    // then swaps. Kept to document.title and <meta> rather than rewriting
+    // index.html at build time, because that would need a rebuild per rename —
+    // and the service worker serves this document with cache:'no-cache'
+    // (sw.js), so a config.js edit is picked up on the next load.
+    ;(function () {
+      var name = (window.grampsjsConfig || {}).appName
+      if (!name) {
+        return
+      }
+      document.title = name
+      // Home-screen labels only. Chrome takes the installed name from
+      // manifest.json, which is a separate static file this cannot reach; iOS
+      // reads apple-mobile-web-app-title from the live DOM when the user taps
+      // "Add to Home Screen", so setting it here does take effect there.
+      //
+      // The description meta is deliberately left alone: it is not shown in the
+      // UI, only in link previews, and the page carries robots noindex anyway.
+      var metas = {
+        'application-name': name,
+        'apple-mobile-web-app-title': name,
+      }
+      Object.keys(metas).forEach(function (attr) {
+        var el = document.querySelector('meta[name="' + attr + '"]')
+        if (el) {
+          el.setAttribute('content', metas[attr])
+        }
+      })
+    })()
+  </script>
 </head>
 
 <body>

@@ -59,33 +59,114 @@ export function getPermissions() {
   }
 }
 
-// grampsjs_settings are tree-independent settings
-// grampsjs_settings_tree are tree-dependendent settings
-// this function returns all of them without distinguishing
-export function getSettings() {
+/* The signed-in user's identity, or null when nobody is signed in.
+
+   The access token's `sub` claim carries it — the user name for a local
+   account, the provider's subject for an OIDC one. Either way it is stable per
+   user, which is all a settings bucket needs. */
+export function getUserId() {
+  const accessToken = localStorage.getItem('access_token')
+  if (!accessToken || accessToken === '1') {
+    return null
+  }
   try {
-    const settingString = localStorage.getItem('grampsjs_settings')
-    const settings = JSON.parse(settingString) || {}
-    const settingStringTree = localStorage.getItem('grampsjs_settings_tree')
-    const treeId = getTreeId() || 'unknown'
-    const settingsTree = JSON.parse(settingStringTree)?.[treeId] || {}
-    return {...settings, ...settingsTree}
+    const claims = jwtDecode(accessToken) || {}
+    const userId = claims.sub ?? claims.identity ?? claims.user_name
+    return typeof userId === 'string' && userId ? userId : null
+  } catch (e) {
+    return null
+  }
+}
+
+// Settings live in localStorage under three keys:
+//
+//   grampsjs_settings      tree- and user-independent — preferences of the
+//                          browser itself (language, theme, chart options).
+//                          Also the only bucket readable before sign-in.
+//   grampsjs_settings_user scoped to a tree *and* the user signed into it, for
+//                          preferences that belong to the person rather than
+//                          the device: the home person, object-list columns.
+//                          Shape: {[treeId]: {[userId]: {...}}}
+//   grampsjs_settings_tree the pre-user-scoping shape of the above, keyed by
+//                          tree alone. Read once and migrated away, see below.
+const SETTINGS_KEY = 'grampsjs_settings'
+const SETTINGS_USER_KEY = 'grampsjs_settings_user'
+const SETTINGS_TREE_KEY_LEGACY = 'grampsjs_settings_tree'
+
+function readStore(key) {
+  try {
+    return JSON.parse(localStorage.getItem(key)) || {}
   } catch (e) {
     return {}
   }
 }
 
-// update the settings; if `tree` is true, update the tree-dependent settings
-// otherwise the tree-independent ones
+function writeUserSettings(treeId, userId, settings) {
+  const store = readStore(SETTINGS_USER_KEY)
+  // Merge, never replace: other trees and other users of this browser keep
+  // their own buckets.
+  store[treeId] = {...store[treeId], [userId]: settings}
+  localStorage.setItem(SETTINGS_USER_KEY, JSON.stringify(store))
+}
+
+/* Before per-user scoping, these settings were shared by everyone using the
+   browser. The first user to read them afterwards adopts them — on their
+   browser they are the ones who set them — and the shared entry is then
+   dropped so the next user starts from a clean slate rather than inheriting a
+   stranger's home person.
+
+   Only ever called with a known tree *and* user, so an anonymous read on the
+   login screen cannot consume the settings before their owner signs in. */
+function adoptLegacyTreeSettings(treeId, userId) {
+  const legacy = readStore(SETTINGS_TREE_KEY_LEGACY)
+  const inherited = legacy[treeId]
+  if (!inherited) {
+    return {}
+  }
+  writeUserSettings(treeId, userId, inherited)
+  delete legacy[treeId]
+  if (Object.keys(legacy).length) {
+    localStorage.setItem(SETTINGS_TREE_KEY_LEGACY, JSON.stringify(legacy))
+  } else {
+    localStorage.removeItem(SETTINGS_TREE_KEY_LEGACY)
+  }
+  return inherited
+}
+
+function getUserSettings() {
+  const treeId = getTreeId()
+  const userId = getUserId()
+  const own =
+    readStore(SETTINGS_USER_KEY)[treeId ?? 'unknown']?.[userId ?? 'anonymous']
+  if (own) {
+    return own
+  }
+  if (!treeId || !userId) {
+    return {}
+  }
+  return adoptLegacyTreeSettings(treeId, userId)
+}
+
+// Returns the browser's settings and the signed-in user's own, merged without
+// distinguishing between them; the user's win on a conflict.
+export function getSettings() {
+  return {...readStore(SETTINGS_KEY), ...getUserSettings()}
+}
+
+// update the settings; if `tree` is true, update the ones scoped to the tree
+// and the signed-in user, otherwise the tree- and user-independent ones
 export function updateSettings(settings, tree = false) {
-  const key = tree ? 'grampsjs_settings_tree' : 'grampsjs_settings'
-  const settingString = localStorage.getItem(key)
-  const parsedSettings = JSON.parse(settingString) || {}
-  const treeId = getTreeId() || 'unknown'
-  const existingSettings = tree ? parsedSettings?.[treeId] : parsedSettings
-  const finalSettings = {...existingSettings, ...settings}
-  const data = tree ? {[treeId]: finalSettings} : finalSettings
-  localStorage.setItem(key, JSON.stringify(data))
+  if (tree) {
+    writeUserSettings(getTreeId() || 'unknown', getUserId() || 'anonymous', {
+      ...getUserSettings(),
+      ...settings,
+    })
+  } else {
+    localStorage.setItem(
+      SETTINGS_KEY,
+      JSON.stringify({...readStore(SETTINGS_KEY), ...settings})
+    )
+  }
   fireEvent(window, 'settings:changed')
 }
 
@@ -117,6 +198,24 @@ export function saveMapViewport(lat, lng, zoom) {
   } catch (_) {
     // ignore
   }
+}
+
+/* Built-in default for the instance name — the last link in the chain, not
+   the setting. Deployments override it with `appName` in config.js, which is
+   excluded from the bundle and mounted over at run time; the signed-in app
+   prefers TREE_CONFIG_APP_TITLE below, then the family tree's own name.
+
+   Deliberately not run through _() — it is a title, so translating it would
+   rename the site per language. */
+const DEFAULT_APP_NAME = 'Gramps Web'
+
+/* A function, not a constant, so it is read when something renders rather than
+   when this module is first evaluated. config.js is imported before the app
+   either way (gramps-js.js:2), so both orders work today — but a constant would
+   quietly freeze the value, and a deployer editing config.js would have no way
+   to tell why nothing changed. */
+export function getAppName() {
+  return window.grampsjsConfig?.appName || DEFAULT_APP_NAME
 }
 
 export const TREE_CONFIG_APP_TITLE = 'frontend.appTitle'
@@ -602,8 +701,24 @@ export async function apiGetTokens(username, password) {
       },
       body: JSON.stringify({username, password}),
     })
-    if (resp.status === 401 || resp.status === 403) {
+    if (resp.status === 401) {
       throw new Error('Wrong username or password')
+    } else if (resp.status === 403) {
+      // The credentials were accepted, but this account may not log in - it is
+      // unconfirmed or disabled. Reporting "wrong password" here sends people
+      // off to reset a password that was never the problem, so pass on the
+      // server's own reason instead.
+      let resJson
+      try {
+        resJson = await resp.json()
+      } catch {
+        resJson = {}
+      }
+      throw new Error(
+        resJson?.error?.message ||
+          resJson?.message ||
+          'This account is not allowed to log in. It may be disabled or still awaiting confirmation.'
+      )
     } else if (resp.status !== 200) {
       let resJson
       try {
