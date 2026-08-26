@@ -2,7 +2,7 @@ import {min, max} from 'd3-array'
 import {create} from 'd3-selection'
 import {hierarchy, tree} from 'd3-hierarchy'
 import {curveBumpX, link, symbolTriangle, symbol} from 'd3-shape'
-import {zoom} from 'd3-zoom'
+import {attachZoom} from './zoomable.js'
 import {chartNameDisplayFormat, fireEvent} from '../util.js'
 import {appendAddPersonButton} from './addPersonButton.js'
 
@@ -364,21 +364,12 @@ function TreeChartCore(
 
 export function TreeChart(dataDescendants, dataAncestors, chartsettings) {
   const svg = create('svg')
-    .call(
-      zoom().on('zoom', e =>
-        svg.select('#chart-content').attr('transform', e.transform)
-      )
-    )
     .attr('font-family', 'Inter var')
     .attr('font-size', 13)
 
   const chartContent = svg.append('g').attr('id', 'chart-content')
 
-  // Restore zoom state from previous render if available
-  if (chartsettings.initialZoom) {
-    svg.node().__zoom = chartsettings.initialZoom
-    chartContent.attr('transform', chartsettings.initialZoom.toString())
-  }
+  attachZoom(svg, chartsettings.initialZoom)
 
   let width = 0
   let height = 0

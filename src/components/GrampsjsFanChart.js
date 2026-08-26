@@ -25,6 +25,11 @@ class GrampsjsFanChart extends GrampsjsChartBase {
     }
   }
 
+  // A different root person is a different chart, so it gets re-fitted.
+  static get viewResetProperties() {
+    return [...super.viewResetProperties, 'grampsId']
+  }
+
   constructor() {
     super()
     this.grampsId = ''
@@ -51,6 +56,7 @@ class GrampsjsFanChart extends GrampsjsChartBase {
         bboxHeight: this.containerHeight,
         nameDisplayFormat: this.nameDisplayFormat,
         strings: this.appState.i18n.strings,
+        initialZoom: this._savedZoom,
       })}
     `
   }

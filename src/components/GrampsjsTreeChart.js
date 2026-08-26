@@ -1,5 +1,4 @@
 import {html, css} from 'lit'
-import {zoomTransform} from 'd3-zoom'
 
 import '@material/mwc-menu'
 import '@material/mwc-list/mwc-list-item'
@@ -44,13 +43,25 @@ class GrampsjsTreeChart extends GrampsjsChartBase {
     }
   }
 
+  /* A different root person, or a switch between the ancestor and descendant
+     directions, is a different tree — so it gets re-fitted rather than
+     inheriting wherever the last one was panned to. Generation counts, spacing
+     and name format deliberately keep the current view. */
+  static get viewResetProperties() {
+    return [
+      ...super.viewResetProperties,
+      'grampsId',
+      'ancestors',
+      'descendants',
+    ]
+  }
+
   constructor() {
     super()
     this.grampsId = ''
     this.nAnc = 5
     this.nDesc = 5
     this.gapX = 30
-    this._savedZoom = null
   }
 
   render() {
@@ -65,15 +76,8 @@ class GrampsjsTreeChart extends GrampsjsChartBase {
     `
   }
 
-  willUpdate() {
-    // Save zoom transform before Lit replaces the SVG node
-    const svg = this.renderRoot
-      ?.getElementById('container')
-      ?.querySelector('svg')
-    this._savedZoom = svg ? zoomTransform(svg) : null
-  }
-
-  updated() {
+  updated(changed) {
+    super.updated(changed)
     this._updateMenuAnchor()
   }
 

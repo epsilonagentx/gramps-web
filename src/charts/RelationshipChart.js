@@ -1,5 +1,5 @@
 import {create, select} from 'd3-selection'
-import {zoom} from 'd3-zoom'
+import {attachZoom} from './zoomable.js'
 import {linkVertical} from 'd3-shape'
 import {Graphviz} from '@hpcc-js/wasm'
 import {chartNameDisplayFormat} from '../util.js'
@@ -647,20 +647,12 @@ export function RelationshipChart(
   const divhidden = resultnode.append('div').style('display', 'none')
   const svg = resultnode
     .append('svg')
-    .call(
-      zoom().on('zoom', e =>
-        svg.select('#chart-content').attr('transform', e.transform)
-      )
-    )
     .attr('font-family', 'Inter var')
     .attr('font-size', 13)
 
   const chartContent = svg.append('g').attr('id', 'chart-content')
 
-  if (initialZoom) {
-    svg.node().__zoom = initialZoom
-    chartContent.attr('transform', initialZoom.toString())
-  }
+  attachZoom(svg, initialZoom)
   const graph = new Relgraph(data, boxWidth, boxHeight, grampsId)
   const dot = graph.getDot()
   Graphviz.load().then(graphviz => {
@@ -693,6 +685,11 @@ export function RelationshipChart(
           .attr('width', bboxWidth)
       }
     }
+    /* Graphviz lays out asynchronously, so the content did not exist when Lit's
+       updated() ran and a pending fit had nothing to measure. Announce
+       completion so the component can fit now; the tree and fan charts are
+       synchronous and need no equivalent. */
+    svg.node().dispatchEvent(new CustomEvent('chart:rendered', {bubbles: true}))
   })
 
   return svg.node()

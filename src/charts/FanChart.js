@@ -7,7 +7,7 @@ import {
   schemeYlOrRd,
   schemeCategory10,
 } from 'd3-scale-chromatic'
-import {zoom} from 'd3-zoom'
+import {attachZoom} from './zoomable.js'
 import {LegendCategorical, LegendColorBar} from './util.js'
 import {chartNameDisplayFormat} from '../util.js'
 
@@ -228,6 +228,7 @@ export function FanChart(
     bboxHeight = 800,
     nameDisplayFormat = chartNameDisplayFormat.surnameThenGiven,
     strings = {},
+    initialZoom = null,
   } = {}
 ) {
   // determine function for coloring people
@@ -327,17 +328,14 @@ export function FanChart(
 
   const svg = create('svg')
     .attr('viewBox', [minX + xOffset, minY + yOffset, bboxWidth, bboxHeight])
-    .call(
-      zoom().on('zoom', e =>
-        svg.select('#chart-content').attr('transform', e.transform)
-      )
-    )
     .attr('style', 'max-width: 100%; height: auto;')
     .attr('font-family', 'Inter var')
     .attr('font-size', 12)
     .attr('text-anchor', 'middle')
 
   const chart = svg.append('g').attr('id', 'chart-content')
+
+  attachZoom(svg, initialZoom)
 
   const cell = chart.selectAll('a').data(root.descendants()).join('a')
 

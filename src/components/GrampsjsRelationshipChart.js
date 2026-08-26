@@ -1,5 +1,4 @@
 import {html, css} from 'lit'
-import {zoomTransform} from 'd3-zoom'
 
 import '@material/mwc-menu'
 import '@material/mwc-list/mwc-list-item'
@@ -38,19 +37,15 @@ class GrampsjsRelationshipChart extends GrampsjsChartBase {
     }
   }
 
+  // A different root person is a different chart, so it gets re-fitted.
+  static get viewResetProperties() {
+    return [...super.viewResetProperties, 'grampsId']
+  }
+
   constructor() {
     super()
     this.grampsId = ''
     this.gapX = 30
-    this._savedZoom = null
-  }
-
-  willUpdate() {
-    // Save zoom transform before Lit replaces the SVG node
-    const svg = this.renderRoot
-      ?.getElementById('container')
-      ?.querySelector('svg')
-    this._savedZoom = svg ? zoomTransform(svg) : null
   }
 
   renderChart() {
