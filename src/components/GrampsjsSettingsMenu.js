@@ -25,7 +25,7 @@ import './GrampsjsIcon.js'
 import {clickKeyHandler} from '../util.js'
 
 const menuItems = [
-  ['User settings', '/settings/user', mdiAccountCog, false],
+  ['Preferences', '/settings/user', mdiAccountCog, false],
   ['Administration', '/settings/administration', mdiWrench, true],
   ['Manage users', '/settings/users', mdiAccountMultiple, true],
   ['System Information', '/settings/info', mdiInformation, false],

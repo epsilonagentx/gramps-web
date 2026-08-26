@@ -730,7 +730,7 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
           <p>
             <mwc-textfield
               id="linkurl"
-              label="URL"
+              label="${this._('URL')}"
               style="width:100%"
             ></mwc-textfield>
           </p>

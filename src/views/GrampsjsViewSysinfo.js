@@ -12,7 +12,8 @@ export class GrampsjsViewSysinfo extends GrampsjsView {
       <grampsjs-sysinfo .appState="${this.appState}"></grampsjs-sysinfo>
       <h3>${this._('Tree Information')}</h3>
       <p class="small">
-        ID: <span class="monospace">${this.appState.auth.claims.tree}</span>
+        ${this._('ID')}:
+        <span class="monospace">${this.appState.auth.claims.tree}</span>
       </p>
       ${this.appState.dbInfo?.database?.name
         ? html`<p class="small">

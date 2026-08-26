@@ -181,7 +181,7 @@ export class GrampsjsViewDashboard extends GrampsjsView {
         this.appState.permissions.canEdit
           ? html`
               <div>
-                <h3>Get started</h3>
+                <h3>${this._('Get started')}</h3>
                 <p>
                   ${this._(
                     'To start building your family tree, add yourself as a person or import a family tree file.'

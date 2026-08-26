@@ -132,7 +132,7 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
             <mwc-button
               id="btn-details"
               @click="${() => this._clickDetails(this.source.gramps_id)}"
-              >Details</mwc-button
+              >${this._('Details')}</mwc-button
             >
           </div>
         </div>

@@ -17,7 +17,7 @@ const tabs = {
   repositories: 'Repositories',
   notes: 'Notes',
   settings: {
-    user: 'User settings',
+    user: 'Preferences',
     administration: 'Administration',
     users: 'Manage users',
     info: 'System Information',

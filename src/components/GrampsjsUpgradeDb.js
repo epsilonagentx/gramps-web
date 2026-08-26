@@ -7,17 +7,6 @@ import {sharedStyles} from '../SharedStyles.js'
 import {clickKeyHandler, fireEvent} from '../util.js'
 import '@material/mwc-button'
 
-function renderLogoutButton(appState) {
-  return html`
-    <mwc-button
-      outlined
-      label="logout"
-      icon="exit_to_app"
-      @click=${() => appState.signout()}
-    ></mwc-button>
-  `
-}
-
 class GrampsjsUpgradeDb extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
     return [
@@ -47,13 +36,26 @@ class GrampsjsUpgradeDb extends GrampsjsAppStateMixin(LitElement) {
     return this.renderNonOwner()
   }
 
+  /* Was a module-level function taking appState. It needs _() for its label,
+     and that lives on the mixin, so it has to be a method. */
+  _renderLogoutButton() {
+    return html`
+      <mwc-button
+        outlined
+        label="${this._('Log out')}"
+        icon="exit_to_app"
+        @click=${() => this.appState.signout()}
+      ></mwc-button>
+    `
+  }
+
   renderNonOwner() {
     return html`<div class="center-xy">
       <div>
         ${this._(
           'The Family Tree you are trying to load is in a schema version not supported by this version of Gramps Web. Therefore you cannot load this Family Tree until the tree administrator has upgraded its schema.'
         )}<br /><br />
-        ${renderLogoutButton(this.appState)}
+        ${this._renderLogoutButton()}
       </div>
     </div>`
   }
@@ -78,7 +80,7 @@ class GrampsjsUpgradeDb extends GrampsjsAppStateMixin(LitElement) {
           @task:complete="${this._handleUpgradeComplete}"
         ></grampsjs-task-progress-indicator>
         <br /><br />
-        ${renderLogoutButton(this.appState)}
+        ${this._renderLogoutButton()}
       </div>
     </div>`
   }

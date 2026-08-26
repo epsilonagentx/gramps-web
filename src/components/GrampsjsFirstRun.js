@@ -293,7 +293,7 @@ class GrampsjsFirstRun extends GrampsjsAppStateMixin(LitElement) {
           >
             <mwc-button
               raised
-              label="start"
+              label="${this._('Start')}"
               type="submit"
               id="start-btn"
               @click="${this._done}"
