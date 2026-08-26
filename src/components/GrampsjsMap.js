@@ -123,22 +123,33 @@ class GrampsjsMap extends GrampsjsAppStateMixin(LitElement) {
     this.layerSwitcher = false
     this._currentStyle = MAP_STYLE_BASE
     this._mediaQuery = undefined
+    this._appliedStyleUrl = undefined
   }
 
+  /* Two things can change which base style applies, and the media query is only
+     one of them: it fires when the OS flips, which matters solely for the
+     'system' setting. Choosing Light or Dark outright never touches it and
+     arrives as settings:changed instead, so without that listener the map kept
+     whatever style it was built with while the rest of the app switched. */
   connectedCallback() {
     super.connectedCallback()
     this._mediaQuery = window.matchMedia('(prefers-color-scheme: dark)')
     this._mediaQuery.addEventListener('change', this._onThemeChange)
+    window.addEventListener('settings:changed', this._onThemeChange)
   }
 
   disconnectedCallback() {
     this._mediaQuery?.removeEventListener('change', this._onThemeChange)
+    window.removeEventListener('settings:changed', this._onThemeChange)
     super.disconnectedCallback()
   }
 
   firstUpdated() {
     const mapel = this.shadowRoot.getElementById(this.mapid)
     const styleUrl = this._getStyleUrl(this._currentStyle)
+    // What _onThemeChange compares against, so the style the map is built with
+    // counts as applied without going through _handleStyleChange first.
+    this._appliedStyleUrl = styleUrl
     this._map = new maplibregl.Map({
       container: mapel,
       style: styleUrl,
@@ -319,7 +330,15 @@ class GrampsjsMap extends GrampsjsAppStateMixin(LitElement) {
     this._handleStyleChange(style)
   }
 
+  // settings:changed covers every setting, not just the theme, and the media
+  // query fires even when the theme is pinned to Light or Dark and so cannot
+  // follow the OS. Both would otherwise rebuild the map for nothing, and
+  // setStyle() reloads every source and layer — so act only when the style URL
+  // this resolves to has actually moved.
   _onThemeChange = () => {
+    if (this._getStyleUrl(this._currentStyle) === this._appliedStyleUrl) {
+      return
+    }
     this._handleStyleChange(this._currentStyle)
   }
 
@@ -340,6 +359,7 @@ class GrampsjsMap extends GrampsjsAppStateMixin(LitElement) {
   _handleStyleChange(style) {
     if (!this._map) return
     const styleUrl = this._getStyleUrl(style)
+    this._appliedStyleUrl = styleUrl
     const styleArg = this._prefetchedStyles?.get(styleUrl) ?? styleUrl
     const contributors = this._slottedChildren.filter(
       el => typeof el.getTransformStyleContribution === 'function'
