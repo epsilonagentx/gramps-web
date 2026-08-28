@@ -1,21 +1,19 @@
-import {html, css} from 'lit'
+import {html} from 'lit'
 
 import {GrampsjsViewTreeChartBase} from './GrampsjsViewTreeChartBase.js'
 import '../components/GrampsjsRelationshipChart.js'
 import '../components/GrampsjsTreeChartAddPerson.js'
 
+/* No styles override here on purpose. This view used to re-declare
+   `:host { margin: 0 }`, which duplicated the base's own `margin: 0` and — being
+   a shorthand in a later-cascading sheet — also reset the `margin-top: -4px` and
+   `margin-bottom: -25px` that follow it there. Those two were inert while the
+   host was display:inline, so the override looked harmless; once the base set
+   display:block they started applying, and cancelling them here left this view's
+   host 25px shorter than the other four charts'. #zoom-controls is positioned
+   with `bottom` against that host box, so the zoom overlay sat at a different
+   height on this chart alone. */
 export class GrampsjsViewRelationshipChart extends GrampsjsViewTreeChartBase {
-  static get styles() {
-    return [
-      super.styles,
-      css`
-        :host {
-          margin: 0;
-        }
-      `,
-    ]
-  }
-
   constructor() {
     super()
     this._setSep = true
