@@ -244,13 +244,26 @@ export function Timeline(
     }
   `)
 
-  svg
-    .append('defs')
+  const defs = svg.append('defs')
+
+  defs
     .append('clipPath')
     .attr('id', 'timeline-data-clip')
     .append('rect')
     .attr('width', innerWidth)
     .attr('height', height - MARGIN.bottom + DOT_RADIUS)
+
+  // The detail labels need a clip of their own. They reach well above and below
+  // the band the dots and the density curve live in, so sharing the data clip
+  // silently ate every label that stacked past it. This one spans the full
+  // height, and runs into the right margin so a label near the right edge is not
+  // cut mid-word.
+  defs
+    .append('clipPath')
+    .attr('id', 'timeline-label-clip')
+    .append('rect')
+    .attr('width', width - MARGIN.left)
+    .attr('height', height)
 
   const axisY = Math.round(height / 2)
   const dotY = axisY
@@ -258,6 +271,22 @@ export function Timeline(
   const densityTop = axisY - 48
   const labelAboveBase = densityTop - LABEL_LEVEL_GAP - LABEL_HEIGHT
   const labelBelowBase = axisY + 44 // 44px clears tick labels below axis
+  const LABEL_LEVEL_STEP = LABEL_HEIGHT + LABEL_LEVEL_GAP
+  // How many stacking levels actually fit on each side. Without a ceiling the
+  // placement loop below allocated a fresh level per label and walked straight
+  // off the top and bottom of the chart. A label's block runs from
+  // labelY - LABEL_FONT_SIZE (top of the first line) down by LABEL_HEIGHT.
+  //
+  // Counts, not maximum indices: on a short chart even level 0 can fail to fit,
+  // and a clamped index would still have permitted it.
+  const levelsThatFit = span =>
+    span < 0 ? 0 : Math.floor(span / LABEL_LEVEL_STEP) + 1
+  const aboveLevels = levelsThatFit(
+    labelAboveBase - LABEL_FONT_SIZE - MARGIN.top
+  )
+  const belowLevels = levelsThatFit(
+    height + LABEL_FONT_SIZE - LABEL_HEIGHT - labelBelowBase
+  )
   let timestamps = validEvents.map(e => e.jsDate.getTime())
   let eventByHandle = new Map(validEvents.map(e => [e.handle, e]))
 
@@ -276,7 +305,14 @@ export function Timeline(
       buildDensityPath(timestamps, x, densityBaseline, densityTop).path
     )
 
-  const detailGroup = dataGroup.append('g').attr('class', 'detail-group')
+  // A sibling of dataGroup rather than a child: clip paths intersect down the
+  // tree, so nesting this inside the data clip would reimpose it. Kept in the
+  // same document position so the labels still paint under the axis and dots.
+  const detailGroup = svg
+    .append('g')
+    .attr('class', 'detail-group')
+    .attr('transform', `translate(${MARGIN.left},0)`)
+    .attr('clip-path', 'url(#timeline-label-clip)')
 
   const axisGroup = svg
     .append('g')
@@ -327,40 +363,61 @@ export function Timeline(
       nodes.push({el: this, d, cx: xScale(event.jsDate)})
     })
 
+    // Right to left, so each level's occupied span grows leftwards and a new
+    // label only has to clear the left-most thing already on that level.
     nodes.sort((a, b) => b.cx - a.cx)
 
+    // Per level, the left edge of the run of labels placed there so far.
     const aboveEdge = []
     const belowEdge = []
 
     for (const {el, cx} of nodes) {
+      // Its dot has been panned out of the plot: the text would be left hanging
+      // at the edge with nothing to point at, so drop it. The view refetches
+      // details for the new domain once the gesture settles, but that is
+      // debounced and this runs on every frame.
+      if (cx < 0 || cx > innerWidth) {
+        select(el).style('display', 'none')
+        continue
+      }
       const textEl = select(el).select('text').node()
       const width = textEl ? textEl.getBBox().width || 0 : 0
-      const right = cx + 6 + width
+      // The label occupies cx (where its leader line drops) to the end of its
+      // text. It fits a level when its right end clears what is already there.
+      const labelRight = cx + 6 + width
+      const fits = edge => labelRight + LABEL_H_GAP <= (edge ?? Infinity)
 
       let chosenLevel = 0
       let chosenSide = 'above'
       let placed = false
-      const maxLvl = Math.max(aboveEdge.length, belowEdge.length) + 1
+      const levelCount = Math.max(aboveLevels, belowLevels)
 
-      for (let lvl = 0; lvl <= maxLvl && !placed; lvl++) {
-        if ((aboveEdge[lvl] ?? 0) + LABEL_H_GAP <= cx) {
+      for (let lvl = 0; lvl < levelCount && !placed; lvl++) {
+        if (lvl < aboveLevels && fits(aboveEdge[lvl])) {
           chosenLevel = lvl
           chosenSide = 'above'
           placed = true
-        } else if ((belowEdge[lvl] ?? 0) + LABEL_H_GAP <= cx) {
+        } else if (lvl < belowLevels && fits(belowEdge[lvl])) {
           chosenLevel = lvl
           chosenSide = 'below'
           placed = true
         }
       }
 
+      // Nowhere left to put it. Hiding beats drawing it on top of another label
+      // or off the edge of the chart, which is what used to happen.
+      select(el).style('display', placed ? null : 'none')
+      if (!placed) {
+        continue
+      }
+
       const labelY =
         chosenSide === 'above'
-          ? labelAboveBase - chosenLevel * (LABEL_HEIGHT + LABEL_LEVEL_GAP)
-          : labelBelowBase + chosenLevel * (LABEL_HEIGHT + LABEL_LEVEL_GAP)
+          ? labelAboveBase - chosenLevel * LABEL_LEVEL_STEP
+          : labelBelowBase + chosenLevel * LABEL_LEVEL_STEP
 
-      if (chosenSide === 'above') aboveEdge[chosenLevel] = right
-      else belowEdge[chosenLevel] = right
+      if (chosenSide === 'above') aboveEdge[chosenLevel] = cx
+      else belowEdge[chosenLevel] = cx
 
       select(el)
         .select('.detail-line')

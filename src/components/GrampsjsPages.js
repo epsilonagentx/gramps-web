@@ -416,6 +416,7 @@ class GrampsjsPages extends GrampsjsAppStateMixin(LitElement) {
       <grampsjs-view-timeline
         class="page"
         ?active=${this.appState.path.page === 'timeline'}
+        .homePersonDetails=${this.homePersonDetails}
         .appState="${this.appState}"
       ></grampsjs-view-timeline>
     `

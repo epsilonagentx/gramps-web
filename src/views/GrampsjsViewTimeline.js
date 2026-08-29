@@ -68,6 +68,10 @@ export class GrampsjsViewTimeline extends GrampsjsStaleDataMixin(GrampsjsView) {
   static get properties() {
     return {
       ...super.properties,
+      // Fetched once by GrampsJs and handed down through GrampsjsPages, so the
+      // default filter below costs no request of its own. It arrives after the
+      // first render, hence the check in updated() rather than firstUpdated().
+      homePersonDetails: {type: Object},
       _data: {type: Array},
       _activeFilter: {type: Object},
       _personFilterMode: {type: String},
@@ -80,6 +84,8 @@ export class GrampsjsViewTimeline extends GrampsjsStaleDataMixin(GrampsjsView) {
 
   constructor() {
     super()
+    this.homePersonDetails = {}
+    this._homeFilterApplied = false
     this._data = []
     this._details = {}
     this._clickedHandle = null
@@ -117,6 +123,29 @@ export class GrampsjsViewTimeline extends GrampsjsStaleDataMixin(GrampsjsView) {
   }
 
   _handleExternalPersonSelected({detail: {object}}) {
+    this._selectPerson(object)
+  }
+
+  /* Opening the timeline with a home person set shows that person's events
+     rather than every event in the tree, which is what the page used to open
+     with and is rarely what you want first.
+
+     Applied at most once. An explicit Clear has to stick, and so does a person
+     picked from a person page, so this must not keep reasserting itself. The
+     object already carries event_ref_list and profile, which is everything
+     _filteredData and the filter chip need. */
+  _applyHomePersonFilter() {
+    if (this._homeFilterApplied || this._activeFilter) {
+      return
+    }
+    if (!this.homePersonDetails?.handle) {
+      return
+    }
+    this._homeFilterApplied = true
+    this._selectPerson(this.homePersonDetails)
+  }
+
+  _selectPerson(object) {
     this._activeFilter = {object_type: 'person', object}
     this._personFilterMode = 'self'
     this._placeFilterMode = 'exact'
@@ -204,6 +233,11 @@ export class GrampsjsViewTimeline extends GrampsjsStaleDataMixin(GrampsjsView) {
       this._filterPlaceHandles = new Set()
       fireEvent(this, 'grampsjs:error', {message: result.error})
     }
+  }
+
+  updated(changed) {
+    super.updated(changed)
+    this._applyHomePersonFilter()
   }
 
   firstUpdated() {
