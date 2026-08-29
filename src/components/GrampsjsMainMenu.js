@@ -80,9 +80,9 @@ const ADD_COMMANDS = addMenuItems.map(([label, href, icon, keys]) => ({
 }))
 
 // The destinations that used to be rows of their own and now sit inside the
-// Show / Activity / Notes menus. `keys` mirrors the existing g-prefixed
+// View / Activity / Notes menus. `keys` mirrors the existing g-prefixed
 // shortcuts, so the menu doubles as the place you learn them.
-const SHOW_ITEMS = [
+const VIEW_ITEMS = [
   {
     label: 'Blog',
     href: '/blog',
@@ -201,7 +201,7 @@ const NAV_GROUPS = [
       menu: true,
       show: el => el.appState.permissions.canAdd,
     },
-    {label: 'Show', icon: mdiEyeOutline, submenu: SHOW_ITEMS},
+    {label: 'View', icon: mdiEyeOutline, submenu: VIEW_ITEMS},
     {
       label: 'Assistant',
       href: '/chat',
