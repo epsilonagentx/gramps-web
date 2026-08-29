@@ -2,6 +2,7 @@
 
 ## local, machine-specific settings
 .env.local
+/CHANGES_GRAMPS_WEB.md
 
 ## editors
 /.idea
