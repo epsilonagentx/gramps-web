@@ -126,17 +126,10 @@ export class GrampsjsViewTree extends GrampsjsView {
     }
   }
 
+  /* Rendered whether or not a home person is set: with none, each chart shows
+     its control strip over an empty canvas, which is where the person gets
+     chosen. Nothing here has to special-case that. */
   renderContent() {
-    if (this.grampsId === '') {
-      return html`
-        <div class="with-margin">
-          <p>
-            ${this._('No Home Person set.')}
-            <a href="/">${this._('Home')}</a>
-          </p>
-        </div>
-      `
-    }
     return html`
       <div id="tabs">${this.renderTabs()}</div>
       ${this._currentTabId === 0 ? this._renderPedigree() : ''}
@@ -204,6 +197,7 @@ export class GrampsjsViewTree extends GrampsjsView {
         @tree:back="${this._prevPerson}"
         @tree:person="${this._goToPerson}"
         @tree:home="${this._backToHomePerson}"
+        @tree:set-home-person="${this._handleSetHomePerson}"
         grampsId=${this.grampsId}
         ?active=${this.active}
         .appState="${this.appState}"
@@ -221,6 +215,7 @@ export class GrampsjsViewTree extends GrampsjsView {
         @tree:back="${this._prevPerson}"
         @tree:person="${this._goToPerson}"
         @tree:home="${this._backToHomePerson}"
+        @tree:set-home-person="${this._handleSetHomePerson}"
         grampsId=${this.grampsId}
         ?active=${this.active}
         .appState="${this.appState}"
@@ -238,6 +233,7 @@ export class GrampsjsViewTree extends GrampsjsView {
         @tree:back="${this._prevPerson}"
         @tree:person="${this._goToPerson}"
         @tree:home="${this._backToHomePerson}"
+        @tree:set-home-person="${this._handleSetHomePerson}"
         grampsId=${this.grampsId}
         ?active=${this.active}
         .appState="${this.appState}"
@@ -255,6 +251,7 @@ export class GrampsjsViewTree extends GrampsjsView {
         @tree:back="${this._prevPerson}"
         @tree:person="${this._goToPerson}"
         @tree:home="${this._backToHomePerson}"
+        @tree:set-home-person="${this._handleSetHomePerson}"
         grampsId=${this.grampsId}
         ?active=${this.active}
         .appState="${this.appState}"
@@ -272,6 +269,7 @@ export class GrampsjsViewTree extends GrampsjsView {
         @tree:back="${this._prevPerson}"
         @tree:person="${this._goToPerson}"
         @tree:home="${this._backToHomePerson}"
+        @tree:set-home-person="${this._handleSetHomePerson}"
         grampsId=${this.grampsId}
         ?active=${this.active}
         .appState="${this.appState}"
@@ -290,6 +288,18 @@ export class GrampsjsViewTree extends GrampsjsView {
 
   _backToHomePerson() {
     this.grampsId = this.settings.homePerson
+  }
+
+  /* The control strip's set-home-person button writes the setting rather than
+     only rooting this one chart: every chart's home button and the person
+     page's "relationship to home person" read it, so a chart rooted at someone
+     who is not the home person would leave all of those dead. The write comes
+     back down as grampsId, which is what fills an empty chart and what
+     re-roots a drawn one. */
+  _handleSetHomePerson(e) {
+    if (e.detail.grampsId) {
+      this.appState.updateSettings({homePerson: e.detail.grampsId}, true)
+    }
   }
 
   _goToPerson() {

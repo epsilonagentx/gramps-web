@@ -13,10 +13,12 @@ import {
   mdiArrowLeft,
   mdiCog,
   mdiHomeAccount,
+  mdiHomeEdit,
   mdiMagnifyMinus,
   mdiMagnifyPlus,
   mdiPencil,
 } from '@mdi/js'
+import '../components/GrampsjsFormSelectObject.js'
 import '../components/GrampsjsIcon.js'
 import {GrampsjsView} from './GrampsjsView.js'
 import {GrampsjsStaleDataMixin} from '../mixins/GrampsjsStaleDataMixin.js'
@@ -72,6 +74,21 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
           margin-left: -40px;
           margin-right: -40px;
           margin-bottom: -25px;
+        }
+
+        /* Quiet on purpose: the sentence says why the page is empty, and the
+           lit-up icon in the strip above says what to do about it. */
+        #chart.no-home-person {
+          display: flex;
+          align-items: center;
+          justify-content: center;
+          color: var(--grampsjs-body-font-color-50);
+        }
+
+        /* With nothing set, set-home-person is the only control that can do
+           anything, so it is the only one wearing the accent colour. */
+        #controls md-icon-button.accented {
+          --grampsjs-icon-button-color: var(--md-sys-color-primary);
         }
 
         /* Bottom-right, the corner a map puts its zoom in, stacked vertically.
@@ -138,6 +155,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
       _setDesc: {type: Boolean},
       _setMaxImages: {type: Boolean},
       _editMode: {type: Boolean},
+      _homePersonSelectMounted: {type: Boolean},
     }
   }
 
@@ -159,6 +177,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
     this._setSep = false
     this._setMaxImages = false
     this._editMode = false
+    this._homePersonSelectMounted = false
     this._boundToggleEditMode = this._toggleEditMode.bind(this)
     this._boundDisableEditMode = this._disableEditMode.bind(this)
   }
@@ -191,7 +210,20 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
     return this.defaults.nameDisplayFormat
   }
 
+  /* With no home person set the page keeps its furniture — the tab bar above
+     and the control strip — so the one control that can do something about it,
+     set-home-person, sits where it will sit ever after instead of the page
+     being replaced by a screen of its own. Zoom and the edit FAB would act on a
+     chart that is not there, so they stay out. */
   renderContent() {
+    if (!this.grampsId) {
+      return html`<div style="position: relative;">
+        <div id="controls">${this.renderControls()}</div>
+        <div id="chart" class="no-home-person">
+          <p>${this._('No Home Person set.')}</p>
+        </div>
+      </div>`
+    }
     return html`<div style="position: relative;">
         <div id="controls">${this.renderControls()}</div>
         <div
@@ -336,7 +368,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         <md-icon-button
           @click=${this._backToHomePerson}
           style="margin-bottom:-10px;"
-          ?disabled=${this.disableHome}
+          ?disabled=${this.disableHome || !this.grampsId}
           aria-label="${this._('Home Person')}"
           id="button-home"
         ><grampsjs-icon path="${mdiHomeAccount}" color="currentColor"
@@ -346,8 +378,36 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
           .appState="${this.appState}"
         >${this._('Home Person')}</grampsjs-tooltip>
         <md-icon-button
+          @click=${this._openHomePersonSelect}
+          style="margin-bottom:-10px;"
+          class="${this.grampsId ? '' : 'accented'}"
+          aria-label="${this._('Set _Home Person')}"
+          id="btn-set-home"
+        ><grampsjs-icon path="${mdiHomeEdit}" color="currentColor"
+          ></grampsjs-icon></md-icon-button>
+        <grampsjs-tooltip
+          for="btn-set-home"
+          .appState="${this.appState}"
+        >${this._('Set _Home Person')}</grampsjs-tooltip>
+        ${
+          /* Mounted on the first click, not with the strip: the picker's dialog
+             holds an md-tabs, which emits `change` as it settles on its initial
+             tab, and that fetches a page of search results — a request every
+             visit to this page would otherwise pay for a button most visits
+             never press. */
+          this._homePersonSelectMounted
+            ? html`<grampsjs-form-select-object
+                @select-object:changed=${this._handleSelectHomePerson}
+                objectType="person"
+                .appState="${this.appState}"
+                id="homeperson-select"
+                hideButton
+              ></grampsjs-form-select-object>`
+            : ''
+        }
+        <md-icon-button
           @click=${this._handleBack}
-          ?disabled=${this.disableBack}
+          ?disabled=${this.disableBack || !this.grampsId}
           style="margin-bottom:-10px;"
           aria-label="${this._('_Back')}"
           id="btn-back"
@@ -359,6 +419,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         >${this._('_Back')}</grampsjs-tooltip>
         <md-icon-button
           @click=${this._goToPerson}
+          ?disabled=${!this.grampsId}
           aria-label="${this._('Person Details')}"
           id="btn-person"
         ><grampsjs-icon path="${mdiAccountDetails}" color="currentColor"
@@ -488,6 +549,26 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
     fireEvent(this, 'tree:home')
   }
 
+  async _openHomePersonSelect() {
+    this._homePersonSelectMounted = true
+    await this.updateComplete
+    const select = this.renderRoot.querySelector('#homeperson-select')
+    // Its dialog only exists once it has rendered, and open() reaches for it.
+    await select?.updateComplete
+    select?.open()
+  }
+
+  /* The picker only reports the choice; GrampsjsViewTree owns the setting, the
+     same way it owns where the other control-strip buttons navigate to. */
+  _handleSelectHomePerson(e) {
+    const grampsId = e.detail.objects[0]?.object?.gramps_id
+    if (grampsId) {
+      fireEvent(this, 'tree:set-home-person', {grampsId})
+    }
+    e.preventDefault()
+    e.stopPropagation()
+  }
+
   _prevPerson() {
     fireEvent(this, 'tree:back')
   }
@@ -523,6 +604,13 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
   }
 
   async _fetchData(grampsId) {
+    // No home person set: the rules below would filter on an empty gramps id,
+    // so there is nothing to ask for.
+    if (!grampsId) {
+      this._data = []
+      this.loading = false
+      return
+    }
     this.loading = true
     const rules = this._getPersonRules(grampsId)
     const data = await this.appState.apiGet(
