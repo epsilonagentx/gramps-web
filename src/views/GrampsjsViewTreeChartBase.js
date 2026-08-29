@@ -9,11 +9,11 @@ import '@material/web/iconbutton/icon-button.js'
 
 import {
   mdiAccountDetails,
+  mdiAccountSearch,
   mdiArrowExpandHorizontal,
   mdiArrowLeft,
   mdiCog,
   mdiHomeAccount,
-  mdiHomeEdit,
   mdiMagnifyMinus,
   mdiMagnifyPlus,
   mdiPencil,
@@ -86,7 +86,11 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         }
 
         /* With nothing set, set-home-person is the only control that can do
-           anything, so it is the only one wearing the accent colour. */
+           anything, so it is the only one wearing the accent colour — and the
+           only visible cue on an otherwise empty page. Its glyph is a person
+           being searched for, not a second house: mdiHomeEdit sat next to
+           mdiHomeAccount and, at 20px, the pencil badge vanished and the two
+           read as the same icon twice. */
         #controls md-icon-button.accented {
           --grampsjs-icon-button-color: var(--md-sys-color-primary);
         }
@@ -383,7 +387,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
           class="${this.grampsId ? '' : 'accented'}"
           aria-label="${this._('Set _Home Person')}"
           id="btn-set-home"
-        ><grampsjs-icon path="${mdiHomeEdit}" color="currentColor"
+        ><grampsjs-icon path="${mdiAccountSearch}" color="currentColor"
           ></grampsjs-icon></md-icon-button>
         <grampsjs-tooltip
           for="btn-set-home"
