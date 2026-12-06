@@ -4,12 +4,14 @@ import '@material/web/list/list-item'
 
 import '../components/GrampsjsTimedelta.js'
 import {GrampsjsConnectedComponent} from '../components/GrampsjsConnectedComponent.js'
+import {cardStyles} from '../SharedStyles.js'
 import {eventTitleFromProfile, fireEvent} from '../util.js'
 
 export class GrampsjsViewAnniversaries extends GrampsjsConnectedComponent {
   static get styles() {
     return [
       super.styles,
+      cardStyles,
       css`
         .date {
           font-size: 0.9em;
@@ -19,10 +21,6 @@ export class GrampsjsViewAnniversaries extends GrampsjsConnectedComponent {
         .title {
           margin-top: 0.4em;
           margin-bottom: 0.7em;
-        }
-
-        h3 {
-          margin-bottom: 15px;
         }
 
         .years {

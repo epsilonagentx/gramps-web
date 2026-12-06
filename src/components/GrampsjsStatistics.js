@@ -1,7 +1,7 @@
 import {html, css} from 'lit'
 
-import {classMap} from 'lit/directives/class-map.js'
 import {GrampsjsTableBase} from './GrampsjsTableBase.js'
+import {cardStyles} from '../SharedStyles.js'
 import {fireEvent} from '../util.js'
 
 const _classes = [
@@ -21,29 +21,48 @@ export class GrampsjsStatistics extends GrampsjsTableBase {
   static get styles() {
     return [
       super.styles,
+      cardStyles,
       css`
-        :host {
-          margin-bottom: 5em;
+        .tiles {
+          display: grid;
+          grid-template-columns: repeat(auto-fill, minmax(8.5em, 1fr));
+          gap: 8px;
         }
 
-        th,
-        td {
-          border-bottom: none;
-          padding-top: 6px;
-          padding-bottom: 6px;
-          padding-left: 10px;
-          padding-right: 10px;
-        }
-
-        th {
+        .tile {
+          display: flex;
+          flex-direction: column;
+          align-items: flex-start;
+          gap: 2px;
+          padding: 10px 14px;
+          font: inherit;
+          color: inherit;
           text-align: left;
+          background: none;
+          border: 1px solid var(--grampsjs-card-border-color);
+          border-radius: calc(var(--grampsjs-card-radius) - 4px);
+          cursor: pointer;
         }
 
-        td {
-          font-size: 1.2em;
-          text-align: right;
-          color: var(--grampsjs-body-font-color-70);
+        .tile:hover {
+          background-color: var(--grampsjs-card-hover-background-color);
+        }
+
+        .tile:focus-visible {
+          outline: 2px solid var(--md-sys-color-primary);
+          outline-offset: 2px;
+        }
+
+        .count {
+          font-size: 1.6em;
           font-weight: 450;
+          line-height: 1.2;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .label {
+          font-size: 0.9em;
+          color: var(--grampsjs-body-font-color-60);
         }
       `,
     ]
@@ -52,22 +71,21 @@ export class GrampsjsStatistics extends GrampsjsTableBase {
   render() {
     return html`
       <h3>${this._('Statistics')}</h3>
-      <table>
+      <div class="tiles">
         ${_classes.map(key => {
           if (!(key in this.data)) {
             return ''
           }
           return html`
-            <tr
-              class="${classMap({link: key !== 'tags'})}"
-              @click=${() => this._handleClick(key)}
-            >
-              <td>${this.data[key]}</td>
-              <th>${this._(key.charAt(0).toUpperCase() + key.slice(1))}</th>
-            </tr>
+            <button class="tile" @click=${() => this._handleClick(key)}>
+              <span class="count">${this.data[key]}</span>
+              <span class="label"
+                >${this._(key.charAt(0).toUpperCase() + key.slice(1))}</span
+              >
+            </button>
           `
         }, this)}
-      </table>
+      </div>
     `
   }
 

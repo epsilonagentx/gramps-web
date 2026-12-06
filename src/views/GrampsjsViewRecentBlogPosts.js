@@ -2,21 +2,19 @@ import {html, css} from 'lit'
 
 import {GrampsjsConnectedComponent} from '../components/GrampsjsConnectedComponent.js'
 import '../components/GrampsjsSearchResultList.js'
+import {cardStyles} from '../SharedStyles.js'
 import {fireEvent} from '../util.js'
 
 export class GrampsjsViewRecentBlogPosts extends GrampsjsConnectedComponent {
   static get styles() {
     return [
       super.styles,
+      cardStyles,
       css`
         .change {
           font-size: 0.8em;
           color: var(--grampsjs-body-font-color-50);
           margin-top: 0.3em;
-        }
-
-        h3 {
-          margin-bottom: 15px;
         }
       `,
     ]

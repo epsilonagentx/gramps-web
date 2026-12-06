@@ -1,9 +1,15 @@
 import {html} from 'lit'
 
+import {cardStyles} from '../SharedStyles.js'
+
 import {GrampsjsConnectedComponent} from '../components/GrampsjsConnectedComponent.js'
 import '../components/GrampsjsSearchResultList.js'
 
 export class GrampsjsViewRecentlyChanged extends GrampsjsConnectedComponent {
+  static get styles() {
+    return [super.styles, cardStyles]
+  }
+
   renderContent() {
     return html` <h3>${this._('Recently changed objects')}</h3>
       ${this._data?.data === undefined || this._data?.data?.length === 0

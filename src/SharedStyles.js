@@ -1,5 +1,37 @@
 import {css} from 'lit'
 
+/*
+ * A card: a framed block that groups one part of a page. `cardSurface` is the
+ * frame alone, for a plain element; `cardStyles` makes a component's own host
+ * the card and sets its heading to fit inside one.
+ */
+export const cardSurface = css`
+  box-sizing: border-box;
+  padding: 20px 24px;
+  background-color: var(--grampsjs-card-background-color);
+  border: 1px solid var(--grampsjs-card-border-color);
+  border-radius: var(--grampsjs-card-radius);
+`
+
+export const cardHeading = css`
+  h3 {
+    margin: 0 0 14px;
+    font-size: 1.1em;
+    font-weight: 550;
+  }
+`
+
+export const cardStyles = css`
+  :host {
+    display: block;
+    ${cardSurface}
+    /* The card is the surface; lists inside it sit directly on it. */
+    --md-list-container-color: transparent;
+  }
+
+  ${cardHeading}
+`
+
 export const sharedStyles = css`
   :host {
     line-height: 1.6;

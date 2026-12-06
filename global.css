@@ -145,6 +145,8 @@ body {
        md-*-button, md-chip and the tabs are unaffected - those size their own
        slot, and the button tokens carry the size there. */
     --grampsjs-icon-size: 20px;
+    /* Cards: a framed surface grouping one block of a page (Home, ...). */
+    --grampsjs-card-radius: 12px;
 }
 
 @media (max-width: 599px) {
@@ -224,6 +226,9 @@ body {
     --grampsjs-color-ytree-expand-font: #555;
     --grampsjs-color-ytree-default-person-icon-background: #bbb;
     --grampsjs-note-color: #333;
+    --grampsjs-card-background-color: #fff;
+    --grampsjs-card-border-color: rgba(0, 0, 0, 0.1);
+    --grampsjs-card-hover-background-color: rgba(0, 0, 0, 0.04);
     /* Login card. In light mode the M3 surface tokens are all white (see
        applyColors()), so the page gets a tinted backdrop and the card keeps its
        own border to stay legible against it. */
@@ -313,6 +318,9 @@ body {
     --grampsjs-color-ytree-default-person-icon-background: var(--md-sys-color-surface-container);
     --grampsjs-note-color: #ccc;
     --grampsjs-map-marker-color: #bb1f11;
+    --grampsjs-card-background-color: var(--md-sys-color-surface-container-low);
+    --grampsjs-card-border-color: rgba(255, 255, 255, 0.08);
+    --grampsjs-card-hover-background-color: rgba(255, 255, 255, 0.05);
     /* Login card: the card sits one step above the page, the fields one step
        below the card, so the form reads as recessed. */
     --grampsjs-login-background-color: var(--md-sys-color-background);

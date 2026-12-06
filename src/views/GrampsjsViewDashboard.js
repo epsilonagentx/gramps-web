@@ -3,6 +3,7 @@ import {html, css} from 'lit'
 import '@material/web/button/text-button'
 import '@material/web/button/outlined-button'
 
+import {cardSurface} from '../SharedStyles.js'
 import {GrampsjsView} from './GrampsjsView.js'
 import './GrampsjsViewRecentlyChanged.js'
 import './GrampsjsViewRecentBlogPosts.js'
@@ -36,19 +37,32 @@ export class GrampsjsViewDashboard extends GrampsjsView {
     return [
       super.styles,
       css`
+        .columns {
+          display: grid;
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+          gap: 20px;
+          align-items: start;
+        }
+
         .column {
-          float: left;
-          width: 50%;
-          overflow-x: hidden;
+          display: flex;
+          flex-direction: column;
+          gap: 20px;
+          min-width: 0;
         }
 
-        .column:first-child {
-          width: calc(50% - 2em);
-          padding-right: 2em;
+        .card {
+          ${cardSurface}
         }
 
-        .column > div {
-          margin-bottom: 1.5em;
+        .card h3 {
+          margin: 0 0 14px;
+          font-size: 1.1em;
+          font-weight: 550;
+        }
+
+        .card > :last-child {
+          margin-bottom: 0;
         }
 
         .buttons {
@@ -61,9 +75,8 @@ export class GrampsjsViewDashboard extends GrampsjsView {
         .home-page-block {
           width: 100%;
           margin-top: 2em;
-          margin-bottom: 1em;
+          margin-bottom: 1.5em;
           overflow: hidden;
-          clear: both;
         }
 
         .home-page-block:not(.home-page-block-combined) {
@@ -95,10 +108,8 @@ export class GrampsjsViewDashboard extends GrampsjsView {
         }
 
         @media screen and (max-width: 768px) {
-          .column,
-          .column:first-child {
-            width: 100%;
-            padding-right: 0;
+          .columns {
+            grid-template-columns: minmax(0, 1fr);
           }
 
           .home-page-block-combined {
@@ -176,30 +187,31 @@ export class GrampsjsViewDashboard extends GrampsjsView {
   renderContent() {
     return html`
       ${this._renderHomePageBlock()}
-      <div class="column">
-        ${this.appState.dbInfo?.object_counts?.people === 0 &&
-        this.appState.permissions.canEdit
-          ? html`
-              <div>
-                <h3>${this._('Get started')}</h3>
-                <p>
-                  ${this._(
-                    'To start building your family tree, add yourself as a person or import a family tree file.'
-                  )}
-                </p>
-                <div class="buttons">
-                  <md-outlined-button href="/new_person"
-                    >${this._('New Person')}</md-outlined-button
-                  ><md-outlined-button href="/settings/administration"
-                    >${this._('Import Family Tree')}</md-outlined-button
-                  >
+      <div class="columns">
+        <div class="column">
+          ${this.appState.dbInfo?.object_counts?.people === 0 &&
+          this.appState.permissions.canEdit
+            ? html`
+                <div class="card">
+                  <h3>${this._('Get started')}</h3>
+                  <p>
+                    ${this._(
+                      'To start building your family tree, add yourself as a person or import a family tree file.'
+                    )}
+                  </p>
+                  <div class="buttons">
+                    <md-outlined-button href="/new_person"
+                      >${this._('New Person')}</md-outlined-button
+                    ><md-outlined-button href="/settings/administration"
+                      >${this._('Import Family Tree')}</md-outlined-button
+                    >
+                  </div>
                 </div>
-              </div>
-            `
-          : ''}
-        ${this.appState.dbInfo?.object_counts?.people || this.homePersonGrampsId
-          ? html`
-              <div>
+              `
+            : ''}
+          ${this.appState.dbInfo?.object_counts?.people ||
+          this.homePersonGrampsId
+            ? html`
                 <grampsjs-home-person
                   id="homeperson"
                   .appState="${this.appState}"
@@ -207,38 +219,30 @@ export class GrampsjsViewDashboard extends GrampsjsView {
                   .homePersonGrampsId=${this.homePersonGrampsId}
                 >
                 </grampsjs-home-person>
-              </div>
-            `
-          : ''}
-        ${this.appState.dbInfo?.object_counts?.events
-          ? html`
-              <div>
+              `
+            : ''}
+          ${this.appState.dbInfo?.object_counts?.events
+            ? html`
                 <grampsjs-view-anniversaries
                   id="anniversaries"
                   .appState="${this.appState}"
                 >
                 </grampsjs-view-anniversaries>
-              </div>
-            `
-          : ''}
-        <div>
+              `
+            : ''}
           <grampsjs-view-recently-changed
             id="recently-changed"
             .appState="${this.appState}"
           >
           </grampsjs-view-recently-changed>
         </div>
-      </div>
-      <div class="column">
-        ${this._renderHomePageImage()}
-        <div>
+        <div class="column">
+          ${this._renderHomePageImage()}
           <grampsjs-view-recent-blog-posts
             id="recent-blog"
             .appState="${this.appState}"
           >
           </grampsjs-view-recent-blog-posts>
-        </div>
-        <div>
           <grampsjs-statistics
             .data="${this.dbInfo?.object_counts || {}}"
             id="statistics"

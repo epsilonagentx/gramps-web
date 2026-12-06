@@ -1,23 +1,16 @@
-import {LitElement, css, html} from 'lit'
+import {LitElement, html} from 'lit'
 
 import '@material/web/button/text-button'
 import {mdiPencil} from '@mdi/js'
 
-import {sharedStyles} from '../SharedStyles.js'
+import {sharedStyles, cardStyles} from '../SharedStyles.js'
 import './GrampsjsSearchResultList.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import './GrampsjsFormSelectObject.js'
 
 export class GrampsjsHomePerson extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
-    return [
-      sharedStyles,
-      css`
-        h3 {
-          margin-bottom: 15px;
-        }
-      `,
-    ]
+    return [sharedStyles, cardStyles]
   }
 
   static get properties() {
