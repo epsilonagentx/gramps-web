@@ -1,8 +1,8 @@
-import {html, css, LitElement} from 'lit'
+import {html, css, nothing, LitElement} from 'lit'
 
-import '@material/mwc-button'
+import '@material/web/button/text-button.js'
 
-import {mdiDotsHorizontal} from '@mdi/js'
+import {mdiDotsHorizontal, mdiChevronLeft, mdiChevronRight} from '@mdi/js'
 
 import './GrampsjsIcon.js'
 import {sharedStyles} from '../SharedStyles.js'
@@ -14,28 +14,57 @@ class GrampsjsPagination extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       css`
         .paging {
-          font-size: 14px;
-          font-size: 14px;
-          margin-top: 50px;
-          text-align: center;
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: center;
+          gap: 4px;
+          margin-top: 24px;
         }
 
-        .span {
-          color: var(--grampsjs-body-font-color-90);
-          padding: 0 0.5em;
+        .page {
+          box-sizing: border-box;
+          min-width: 36px;
+          height: 36px;
+          padding: 0 8px;
+          font: inherit;
+          font-variant-numeric: tabular-nums;
+          color: var(--md-sys-color-on-surface-variant);
+          background: none;
+          border: 1px solid transparent;
+          border-radius: 8px;
+          cursor: pointer;
         }
 
-        mwc-button {
-          --mdc-ripple-focus-opacity: 0;
-          --mdc-theme-primary: var(--grampsjs-body-font-color-70);
+        .page:hover:not([aria-current]) {
+          background-color: var(--grampsjs-card-hover-background-color);
         }
 
-        .pagebtn {
-          --mdc-button-horizontal-padding: 0;
+        .page:focus-visible {
+          outline: 2px solid var(--md-sys-color-primary);
+          outline-offset: 1px;
+        }
+
+        .page[aria-current] {
+          color: var(--md-sys-color-on-surface);
+          border-color: var(--grampsjs-card-border-color);
+          background-color: var(--grampsjs-card-background-color);
+          font-weight: 550;
+          cursor: default;
+        }
+
+        md-text-button {
+          --md-text-button-label-text-color: var(
+            --md-sys-color-on-surface-variant
+          );
+          --md-text-button-hover-label-text-color: var(
+            --md-sys-color-on-surface
+          );
+          --md-text-button-icon-color: var(--md-sys-color-on-surface-variant);
         }
 
         grampsjs-icon.more {
-          color: var(--grampsjs-body-font-color-20);
+          color: var(--md-sys-color-outline);
         }
       `,
     ]
@@ -96,40 +125,49 @@ class GrampsjsPagination extends GrampsjsAppStateMixin(LitElement) {
 
   _renderPageBtn(page) {
     return html`
-      <mwc-button
-        width="30px"
-        class="pagebtn"
-        ?disabled=${this.page === page}
-        ?unelevated=${this.page === page}
+      <button
+        class="page"
+        aria-current="${this.page === page ? 'page' : nothing}"
+        aria-label="${this._('Page')} ${page}"
         @click="${() => this._changePage(page)}"
-        label="${page}"
       >
-      </mwc-button>
+        ${page}
+      </button>
     `
   }
 
   _renderPrevBtn() {
     return html`
-      <mwc-button
-        icon="navigate_before"
+      <md-text-button
         ?disabled=${this.page === 1}
         @click="${() => this._changePage(this.page - 1)}"
-        label="${this._('Previous')}"
       >
-      </mwc-button>
+        <grampsjs-icon
+          slot="icon"
+          .path="${mdiChevronLeft}"
+          height="20"
+          color="currentColor"
+        ></grampsjs-icon>
+        ${this._('Previous')}
+      </md-text-button>
     `
   }
 
   _renderNextBtn() {
     return html`
-      <mwc-button
-        icon="navigate_next"
+      <md-text-button
+        trailing-icon
         ?disabled=${this.page === this.pages}
         @click="${() => this._changePage(this.page + 1)}"
-        label="${this._('Next')}"
-        trailingIcon
       >
-      </mwc-button>
+        <grampsjs-icon
+          slot="icon"
+          .path="${mdiChevronRight}"
+          height="20"
+          color="currentColor"
+        ></grampsjs-icon>
+        ${this._('Next')}
+      </md-text-button>
     `
   }
 

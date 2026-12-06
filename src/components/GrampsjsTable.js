@@ -23,9 +23,17 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           display: block;
         }
 
+        /* The table is a framed card. Separate borders, so the frame can
+           round and clip the rows; row rules live on the cells. */
         table {
-          border-collapse: collapse;
+          border-collapse: separate;
+          border-spacing: 0;
           font-weight: 300;
+          font-variant-numeric: tabular-nums;
+          background-color: var(--grampsjs-card-background-color);
+          border: 1px solid var(--grampsjs-card-border-color);
+          border-radius: var(--grampsjs-card-radius);
+          overflow: hidden;
         }
 
         thead {
@@ -35,13 +43,13 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
         tbody tr {
           display: grid;
           gap: 0.75em;
-          border-top: 1px solid var(--grampsjs-body-font-color-10);
+          border-top: 1px solid var(--grampsjs-card-border-color);
           grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
           padding: 10px 0;
         }
 
-        tbody tr:last-child {
-          border-bottom: 1px solid var(--grampsjs-body-font-color-10);
+        tbody tr:first-child {
+          border-top: none;
         }
 
         tbody td {
@@ -50,15 +58,15 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           padding: 0 10px;
           border: none;
           position: relative;
-          font-size: 16px;
+          font-size: 1.05em;
         }
 
         tbody td::before {
           content: attr(data-label);
           display: block;
           margin-bottom: 5px;
-          font-size: 14px;
-          color: var(--grampsjs-body-font-color-50);
+          font-size: 0.9em;
+          color: var(--md-sys-color-on-surface-variant);
           font-weight: 400;
         }
 
@@ -67,7 +75,7 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
         }
 
         table.linked tbody tr:not(.selected):hover {
-          background-color: var(--grampsjs-color-shade-240);
+          background-color: var(--grampsjs-card-hover-background-color);
         }
 
         /* Wide table */
@@ -78,12 +86,14 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
 
         table.wide thead th {
           text-align: left;
-          padding: 20px 20px;
-          font-size: 14px;
-          color: var(--grampsjs-body-font-color-50);
-          font-weight: 400;
+          padding: 12px 16px;
+          font-size: 0.9em;
+          color: var(--md-sys-color-on-surface-variant);
+          font-weight: 450;
           vertical-align: middle;
           white-space: nowrap;
+          background-color: var(--grampsjs-card-hover-background-color);
+          border-bottom: 1px solid var(--grampsjs-card-border-color);
         }
 
         table.wide tbody tr {
@@ -92,15 +102,16 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           padding: 0;
         }
 
-        table.wide thead tr {
-          border-bottom: 1px solid var(--grampsjs-body-font-color-10);
-        }
-
         table.wide tbody td {
           display: table-cell;
-          padding: 14px 20px;
+          padding: 11px 16px;
           border: none;
-          font-size: 15px;
+          border-top: 1px solid var(--grampsjs-card-border-color);
+          font-size: 1em;
+        }
+
+        table.wide tbody tr:first-child td {
+          border-top: none;
         }
 
         tbody td > .cell-content {

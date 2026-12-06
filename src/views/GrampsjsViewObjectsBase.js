@@ -12,7 +12,7 @@ import '@material/web/button/filled-button.js'
 import '@material/web/dialog/dialog.js'
 import '@material/web/button/text-button.js'
 import '@material/web/checkbox/checkbox.js'
-import '@material/web/select/filled-select.js'
+import '@material/web/select/outlined-select.js'
 import '@material/web/select/select-option.js'
 import '../components/GrampsjsIcon.js'
 import '../components/GrampsjsTable.js'
@@ -33,7 +33,18 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
       super.styles,
       css`
         grampsjs-table {
-          margin-top: 20px;
+          margin-top: 16px;
+        }
+
+        .toolbar {
+          display: flex;
+          align-items: flex-start;
+          gap: 8px;
+        }
+
+        .toolbar grampsjs-filters {
+          flex: 1;
+          min-width: 0;
         }
 
         md-fab {
@@ -47,11 +58,13 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
         }
 
         .viewbtn {
-          float: right;
+          display: flex;
+          align-items: center;
+          flex: none;
+          min-height: 40px;
         }
 
         .batch-toolbar {
-          clear: both;
           display: flex;
           align-items: center;
           flex-wrap: wrap;
@@ -65,10 +78,8 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
           color: var(--grampsjs-body-font-color-70);
         }
 
-        .batch-toolbar md-filled-select {
-          --md-filled-select-text-field-container-height: 36px;
-          --md-filled-select-text-field-top-space: 0px;
-          --md-filled-select-text-field-bottom-space: 0px;
+        .batch-toolbar md-outlined-select {
+          --md-outlined-select-text-field-container-shape: 8px;
         }
 
         .column-picker-row {
@@ -216,52 +227,54 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
 
   _renderFilter() {
     return html`
-      <grampsjs-filters
-        @filters:changed="${this._handleFiltersChanged}"
-        .appState="${this.appState}"
-        objectType="${this._objectsName}"
-        ?errorGql="${this.error}"
-      >
-        ${this.appState.permissions.canEdit
-          ? this._selectionMode
-            ? html`<md-filled-button
-                slot="leading"
-                @click="${this._toggleSelectionMode}"
-              >
-                <grampsjs-icon
-                  slot="icon"
-                  .path="${mdiCheckboxMultipleOutline}"
-                  height="20"
-                  color="var(--md-filled-button-label-text-color, var(--mdc-theme-on-primary))"
-                ></grampsjs-icon>
-                ${this._('Select')}
-              </md-filled-button>`
-            : html`<md-outlined-button
-                slot="leading"
-                @click="${this._toggleSelectionMode}"
-              >
-                <grampsjs-icon
-                  slot="icon"
-                  .path="${mdiCheckboxMultipleOutline}"
-                  height="20"
-                  color="var(--mdc-theme-primary)"
-                ></grampsjs-icon>
-                ${this._('Select')}
-              </md-outlined-button>`
-          : ''}
-        ${this.renderFilters()}
-      </grampsjs-filters>
-      <div class="viewbtn">
-        ${this._renderViewButton()}
-        <md-icon-button
-          title="${this._('Columns')}"
-          aria-label="${this._('Columns')}"
-          @click="${() => {
-            this._showColumnPicker = true
-          }}"
+      <div class="toolbar">
+        <grampsjs-filters
+          @filters:changed="${this._handleFiltersChanged}"
+          .appState="${this.appState}"
+          objectType="${this._objectsName}"
+          ?errorGql="${this.error}"
         >
-          <grampsjs-icon .path="${mdiCog}" height="22"></grampsjs-icon>
-        </md-icon-button>
+          ${this.appState.permissions.canEdit
+            ? this._selectionMode
+              ? html`<md-filled-button
+                  slot="leading"
+                  @click="${this._toggleSelectionMode}"
+                >
+                  <grampsjs-icon
+                    slot="icon"
+                    .path="${mdiCheckboxMultipleOutline}"
+                    height="20"
+                    color="var(--md-filled-button-label-text-color, var(--mdc-theme-on-primary))"
+                  ></grampsjs-icon>
+                  ${this._('Select')}
+                </md-filled-button>`
+              : html`<md-outlined-button
+                  slot="leading"
+                  @click="${this._toggleSelectionMode}"
+                >
+                  <grampsjs-icon
+                    slot="icon"
+                    .path="${mdiCheckboxMultipleOutline}"
+                    height="20"
+                    color="var(--mdc-theme-primary)"
+                  ></grampsjs-icon>
+                  ${this._('Select')}
+                </md-outlined-button>`
+            : ''}
+          ${this.renderFilters()}
+        </grampsjs-filters>
+        <div class="viewbtn">
+          ${this._renderViewButton()}
+          <md-icon-button
+            title="${this._('Columns')}"
+            aria-label="${this._('Columns')}"
+            @click="${() => {
+              this._showColumnPicker = true
+            }}"
+          >
+            <grampsjs-icon .path="${mdiCog}" height="22"></grampsjs-icon>
+          </md-icon-button>
+        </div>
       </div>
 
       <div
@@ -277,7 +290,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
         <span class="selection-count">
           ${this._('%s selected', this._selectedHandles.length)}
         </span>
-        <md-filled-select
+        <md-outlined-select
           .value="${this._currentAction}"
           label="${this._('Action')}"
           style="min-width:140px"
@@ -295,7 +308,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
                 ${this._('Delete')}
               </md-select-option>`
             : ''}
-        </md-filled-select>
+        </md-outlined-select>
         <md-outlined-button
           ?disabled="${!this._currentAction}"
           @click="${this._handleApplyAction}"
