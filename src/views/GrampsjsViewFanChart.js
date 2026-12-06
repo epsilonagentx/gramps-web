@@ -27,9 +27,6 @@ export class GrampsjsViewFanChart extends GrampsjsViewTreeChartBase {
       super.styles,
       css`
         :host {
-          margin: 0;
-          margin-top: -4px;
-          margin-bottom: -25px;
           --md-menu-item-one-line-container-height: 48px;
         }
 
