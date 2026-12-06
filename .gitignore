@@ -21,6 +21,9 @@
 ## temp folders
 /.tmp/
 
+## local working files (plans, notes, scratch output)
+/.local/
+
 # build
 /_site/
 /dist/
