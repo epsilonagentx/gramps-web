@@ -24,7 +24,7 @@ export class GrampsjsViewEvents extends GrampsjsViewObjectsBase {
     this._columns = [
       {name: 'Gramps ID', key: 'grampsId', sortKey: 'gramps_id'},
       {name: 'Event Type', key: 'type', sortKey: 'type'},
-      {name: 'Date', key: 'date', sortKey: 'date'},
+      {name: 'Date', key: 'date', sortKey: 'date', noWrap: true},
       {name: 'Place', key: 'place', sortKey: 'place'},
       {name: 'Participants', key: 'participants'},
       {name: 'Description', key: 'description', defaultVisible: false},

@@ -126,6 +126,18 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           border-top: none;
         }
 
+        /* Columns flagged noWrap (dates) keep their full text on one line. */
+        table.wide td.nowrap {
+          white-space: nowrap;
+        }
+
+        /* Set from updated() only while the table is wider than the page.
+           It cannot be on all the time: a scroll container would take the
+           sticky header away from the page scroll. */
+        .table-container.scrolls {
+          overflow-x: auto;
+        }
+
         tbody td > .cell-content {
           display: -webkit-box;
           -webkit-box-orient: vertical;
@@ -280,6 +292,7 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
     if (changed.has('selectionKey')) {
       this._selectedIndices = new Set()
     }
+    this._updateScrolls()
   }
 
   get _isWide() {
@@ -318,7 +331,9 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
                   </th>`
                 : ''}
               ${this.columns.map(
-                (column, columnIndex) => html`<th>
+                (column, columnIndex) => html`<th
+                  class="${column.noWrap ? 'nowrap' : ''}"
+                >
                   ${this._colLabel(column.name)}
                   ${this.sortable ? this._renderSortBtn(columnIndex) : ''}
                 </th>`
@@ -350,6 +365,7 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
                   ${item.map(
                     (value, colIndex) => html`
                       <td
+                        class="${this.columns[colIndex].noWrap ? 'nowrap' : ''}"
                         data-label="${this._colLabel(
                           this.columns[colIndex].name
                         )}"
@@ -554,6 +570,14 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
     fireEvent(this, 'table:row-click', {rowNumber: originalIndex})
   }
 
+  _updateScrolls() {
+    const container = this.renderRoot.querySelector('.table-container')
+    const table = container?.querySelector('table')
+    if (!table) return
+    const wider = table.offsetWidth > container.clientWidth + 1
+    container.classList.toggle('scrolls', wider)
+  }
+
   firstUpdated() {
     const container = this.renderRoot.querySelector('.table-container')
     this._resizeObserver = new ResizeObserver(() => this.handleResize())
@@ -570,6 +594,7 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
     const container = this.renderRoot.querySelector('.table-container')
     if (container) {
       this._containerWidth = container.offsetWidth
+      this._updateScrolls()
     }
   }
 }

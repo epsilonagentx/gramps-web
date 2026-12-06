@@ -17,7 +17,7 @@ export class GrampsjsViewFamilies extends GrampsjsViewObjectsBase {
       {name: 'Father', key: 'father', sortKey: 'surname'},
       {name: 'Mother', key: 'mother'},
       {name: 'Relationship type:', key: 'relationship', defaultVisible: false},
-      {name: 'Marriage Date', key: 'marriageDate'},
+      {name: 'Marriage Date', key: 'marriageDate', noWrap: true},
       {name: 'Marriage place', key: 'marriagePlace', defaultVisible: false},
       {name: 'Number of Children', key: 'children', defaultVisible: false},
       {name: 'Last changed', key: 'change', sortKey: 'change'},
