@@ -24,6 +24,22 @@ export class GrampsjsEvents extends GrampsjsEditableList {
           --md-list-item-top-space: 16px;
           --md-list-item-bottom-space: 16px;
         }
+
+        /* The age at the event, as a small pill rather than loose text. */
+        span[slot='trailing-supporting-text'] {
+          padding: 2px 10px;
+          font-size: 0.9em;
+          font-variant-numeric: tabular-nums;
+          white-space: nowrap;
+          color: var(--md-sys-color-on-surface-variant);
+          background-color: var(--grampsjs-card-hover-background-color);
+          border: 1px solid var(--grampsjs-card-border-color);
+          border-radius: 999px;
+        }
+
+        span[slot='supporting-text'] {
+          font-variant-numeric: tabular-nums;
+        }
       `,
     ]
   }
@@ -91,7 +107,8 @@ export class GrampsjsEvents extends GrampsjsEditableList {
         )}
         ${!this.hideAge &&
         objProfile.profile?.age &&
-        /\d/.test(objProfile.profile.age)
+        /\d/.test(objProfile.profile.age) &&
+        !/^0\D/.test(objProfile.profile.age)
           ? html`<span slot="trailing-supporting-text"
               >${objProfile.profile.age}</span
             >`

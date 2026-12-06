@@ -8,7 +8,7 @@ import '@material/web/button/outlined-button.js'
 import '@material/web/iconbutton/icon-button.js'
 import '@material/web/dialog/dialog.js'
 
-import {sharedStyles} from '../SharedStyles.js'
+import {sharedStyles, cardSurface, cardHeading} from '../SharedStyles.js'
 import '../views/GrampsjsViewObjectNotes.js'
 import '../views/GrampsjsViewSourceCitations.js'
 import './GrampsjsAddresses.js'
@@ -219,35 +219,30 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
         .sections {
           display: flex;
           flex-direction: column;
-          gap: 2rem;
+          gap: 20px;
           width: 100%;
         }
 
         .row {
           display: flex;
           flex-wrap: wrap;
-          padding-bottom: 1rem;
           max-width: 100%;
           min-width: 0;
           flex-shrink: 1;
         }
 
+        /* Each section is a card, headed the way the Home cards are. */
         .section {
+          ${cardSurface}
+          --md-list-container-color: transparent;
           flex: 1 1 200px;
           scroll-margin-top: 100px;
-          margin-right: 20px;
           max-width: 100%;
           min-width: 0;
           flex-shrink: 1;
         }
 
-        .sections h3 {
-          margin-top: 0;
-          margin-bottom: 1.5rem;
-          font-size: 24px;
-          padding-bottom: 12px;
-          border-bottom: 1px solid var(--md-sys-color-outline-variant);
-        }
+        ${cardHeading}
 
         .section * {
           min-width: 0;
@@ -315,9 +310,10 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .toc-button {
-          position: relative;
-          top: 4px;
-          padding-left: 8px;
+          --md-icon-button-state-layer-height: 28px;
+          --md-icon-button-state-layer-width: 28px;
+          vertical-align: middle;
+          margin-left: 4px;
         }
 
         @container (min-width: 1200px) {
@@ -354,9 +350,8 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
             margin: 4px 0 16px;
           }
 
-          .sections h3 {
-            font-size: 17px;
-            margin-bottom: 12px;
+          .section {
+            padding: 16px;
           }
         }
       `,
@@ -572,6 +567,7 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
                 : html`
                     <md-icon-button
                       class="toc-button"
+                      aria-label="${this._('Table Of Contents')}"
                       @click="${this._openTocDialog}"
                     >
                       <grampsjs-icon
