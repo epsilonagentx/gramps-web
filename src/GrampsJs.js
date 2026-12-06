@@ -19,7 +19,6 @@ import {
   cleanOldDrafts,
   TREE_CONFIG_APP_TITLE,
   TREE_CONFIG_PRIMARY_COLOR,
-  TREE_CONFIG_SECONDARY_COLOR,
 } from './api.js'
 import './dayjs_locales.js'
 import {
@@ -57,7 +56,7 @@ import './components/GrampsjsObjectLink.js'
 import './components/GrampsjsObjectPreview.js'
 import '@material/web/dialog/dialog.js'
 import {sharedStyles} from './SharedStyles.js'
-import {applyScheme, DEFAULT_PRIMARY, DEFAULT_SECONDARY} from './theme.js'
+import {applyScheme, DEFAULT_PRIMARY} from './theme.js'
 import {handleOIDCCallback, handleOIDCComplete} from './oidc.js'
 
 const BASE_DIR = ''
@@ -855,15 +854,10 @@ export class GrampsJs extends LitElement {
     try {
       applyScheme(
         treeConfig[TREE_CONFIG_PRIMARY_COLOR] || DEFAULT_PRIMARY,
-        treeConfig[TREE_CONFIG_SECONDARY_COLOR] || DEFAULT_SECONDARY,
         this.appState.settings.theme
       )
     } catch {
-      applyScheme(
-        DEFAULT_PRIMARY,
-        DEFAULT_SECONDARY,
-        this.appState.settings.theme
-      )
+      applyScheme(DEFAULT_PRIMARY, this.appState.settings.theme)
     }
   }
 

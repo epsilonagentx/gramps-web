@@ -9,7 +9,6 @@ import {
 } from '@material/material-color-utilities'
 
 export const DEFAULT_PRIMARY = '#6d4c41'
-export const DEFAULT_SECONDARY = '#0277bd'
 
 export function getSystemTheme() {
   return window.matchMedia('(prefers-color-scheme: dark)').matches
@@ -25,17 +24,8 @@ function toKebabCase(str) {
   return str.replace(/([a-z])([A-Z])/g, '$1-$2').toLowerCase()
 }
 
-export function applyColors(
-  primaryHex = DEFAULT_PRIMARY,
-  secondaryHex = DEFAULT_SECONDARY,
-  isDark = false
-) {
+export function applyColors(primaryHex = DEFAULT_PRIMARY, isDark = false) {
   const primaryHct = Hct.fromInt(argbFromHex(primaryHex))
-  const secondaryHct = Hct.fromInt(argbFromHex(secondaryHex))
-  const secondaryPalette = TonalPalette.fromHueAndChroma(
-    secondaryHct.hue,
-    secondaryHct.chroma
-  )
 
   const primaryPalette = TonalPalette.fromHueAndChroma(
     primaryHct.hue,
@@ -49,7 +39,9 @@ export function applyColors(
     contrastLevel: 0,
     // Preserve the seed's own hue+chroma rather than TONAL_SPOT's fixed values.
     primaryPalette,
-    secondaryPalette,
+    // One accent: the secondary roles come from the same hue, so edit/add
+    // actions and the floating buttons match everything else.
+    secondaryPalette: primaryPalette,
     // Chroma 0 → pure neutral grays; no hue tint bleeds into surfaces.
     neutralPalette: TonalPalette.fromHueAndChroma(primaryHct.hue, 0),
     neutralVariantPalette: TonalPalette.fromHueAndChroma(primaryHct.hue, 0),
@@ -69,10 +61,8 @@ export function applyColors(
   const primaryTone = isDark
     ? Math.min(80, Math.max(60, Math.round(primaryHct.tone)))
     : Math.min(50, Math.max(30, Math.round(primaryHct.tone)))
-  root.style.setProperty(
-    '--md-sys-color-primary',
-    hexFromArgb(primaryPalette.tone(primaryTone))
-  )
+  const accent = hexFromArgb(primaryPalette.tone(primaryTone))
+  root.style.setProperty('--md-sys-color-primary', accent)
 
   // M3 achromatic tones 90-98 are darker than expected for a web app.
   // Override light-mode surfaces to lighter neutrals.
@@ -92,27 +82,17 @@ export function applyColors(
     )
   }
 
-  // Action color for edit/add/delete buttons: clamp tone to a readable range
-  // so very light or very dark seeds still contrast against their background.
-  const actionTone = isDark
-    ? Math.min(80, Math.max(60, Math.round(secondaryHct.tone)))
-    : Math.min(55, Math.max(30, Math.round(secondaryHct.tone)))
-  root.style.setProperty(
-    '--mdc-theme-secondary',
-    hexFromArgb(secondaryPalette.tone(actionTone))
-  )
+  // Action color for edit/add/delete buttons: the accent itself, so the tone
+  // clamp above already keeps it readable against the background.
+  root.style.setProperty('--mdc-theme-secondary', accent)
   root.style.setProperty(
     '--mdc-theme-on-secondary',
-    actionTone < 60 ? 'rgba(255, 255, 255, 0.95)' : 'rgba(0, 0, 0, 0.87)'
+    primaryTone < 60 ? 'rgba(255, 255, 255, 0.95)' : 'rgba(0, 0, 0, 0.87)'
   )
 }
 
-export function applyScheme(
-  primaryHex = DEFAULT_PRIMARY,
-  secondaryHex = DEFAULT_SECONDARY,
-  theme
-) {
+export function applyScheme(primaryHex = DEFAULT_PRIMARY, theme) {
   const isDark = getCurrentTheme(theme) === 'dark'
   document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light')
-  applyColors(primaryHex, secondaryHex, isDark)
+  applyColors(primaryHex, isDark)
 }

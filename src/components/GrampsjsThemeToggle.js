@@ -25,14 +25,14 @@ import '@material/web/menu/menu-item'
 
 import {mdiWeatherNight, mdiWeatherSunny, mdiMonitor} from '@mdi/js'
 
-import {TREE_CONFIG_PRIMARY_COLOR, TREE_CONFIG_SECONDARY_COLOR} from '../api.js'
+import {TREE_CONFIG_PRIMARY_COLOR} from '../api.js'
 import {
   sharedStyles,
   appBarIconButtonStyles,
   shellMenuStyles,
 } from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
-import {applyScheme, DEFAULT_PRIMARY, DEFAULT_SECONDARY} from '../theme.js'
+import {applyScheme, DEFAULT_PRIMARY} from '../theme.js'
 import {renderIconSvg} from '../icons.js'
 import {clickKeyHandler} from '../util.js'
 import './GrampsjsIcon.js'
@@ -237,12 +237,10 @@ class GrampsjsThemeToggle extends GrampsjsAppStateMixin(LitElement) {
       applyScheme(
         this.appState.treeConfig?.[TREE_CONFIG_PRIMARY_COLOR] ||
           DEFAULT_PRIMARY,
-        this.appState.treeConfig?.[TREE_CONFIG_SECONDARY_COLOR] ||
-          DEFAULT_SECONDARY,
         theme
       )
     } catch {
-      applyScheme(DEFAULT_PRIMARY, DEFAULT_SECONDARY, theme)
+      applyScheme(DEFAULT_PRIMARY, theme)
     }
   }
 }

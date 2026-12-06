@@ -21,13 +21,9 @@ import '../components/GrampsjsUsers.js'
 import {GrampsjsView} from './GrampsjsView.js'
 
 import {mdiCheck, mdiContentCopy} from '@mdi/js'
-import {
-  __APIHOST__,
-  TREE_CONFIG_PRIMARY_COLOR,
-  TREE_CONFIG_SECONDARY_COLOR,
-} from '../api.js'
+import {__APIHOST__, TREE_CONFIG_PRIMARY_COLOR} from '../api.js'
 import {apiVersionAtLeast, fireEvent} from '../util.js'
-import {applyScheme, DEFAULT_PRIMARY, DEFAULT_SECONDARY} from '../theme.js'
+import {applyScheme, DEFAULT_PRIMARY} from '../theme.js'
 import {DEFAULT_TREE_VIEW, TREE_VIEWS} from '../treeDefaults.js'
 
 const PERSISTENT_ACCESS_TOKEN_SCOPES = [
@@ -289,12 +285,10 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
       applyScheme(
         this.appState.treeConfig?.[TREE_CONFIG_PRIMARY_COLOR] ||
           DEFAULT_PRIMARY,
-        this.appState.treeConfig?.[TREE_CONFIG_SECONDARY_COLOR] ||
-          DEFAULT_SECONDARY,
         theme
       )
     } catch {
-      applyScheme(DEFAULT_PRIMARY, DEFAULT_SECONDARY, theme)
+      applyScheme(DEFAULT_PRIMARY, theme)
     }
   }
 

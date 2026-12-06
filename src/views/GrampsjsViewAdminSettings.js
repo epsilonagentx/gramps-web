@@ -17,11 +17,10 @@ import {fireEvent, makeHandle} from '../util.js'
 import {
   TREE_CONFIG_APP_TITLE,
   TREE_CONFIG_PRIMARY_COLOR,
-  TREE_CONFIG_SECONDARY_COLOR,
   TREE_CONFIG_HOME_PAGE_NOTE,
   TREE_CONFIG_HOME_PAGE_IMAGE,
 } from '../api.js'
-import {DEFAULT_PRIMARY, DEFAULT_SECONDARY} from '../theme.js'
+import {DEFAULT_PRIMARY} from '../theme.js'
 import {
   mdiAlertCircle,
   mdiAlertOutline,
@@ -234,7 +233,6 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
       _buttonUpdateSearchSemanticDisabled: {type: Boolean},
       _treeName: {type: String},
       _primaryColor: {type: String},
-      _secondaryColor: {type: String},
       _importDialogOpen: {type: Boolean},
       _importFileReady: {type: Boolean},
       _homePageNoteGrampsId: {},
@@ -264,7 +262,6 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
     this._buttonUpdateSearchSemanticDisabled = false
     this._treeName = ''
     this._primaryColor = DEFAULT_PRIMARY
-    this._secondaryColor = DEFAULT_SECONDARY
     this._importDialogOpen = false
     this._importFileReady = false
     this._homePageNoteGrampsId = null
@@ -420,16 +417,6 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
               .value="${this._primaryColor}"
               @change="${e => {
                 this._primaryColor = e.target.value
-              }}"
-            ></wa-color-picker>
-          </div>
-          <div class="color-row">
-            <span class="color-label">${this._('Accent color')}</span>
-            <wa-color-picker
-              format="hex"
-              .value="${this._secondaryColor}"
-              @change="${e => {
-                this._secondaryColor = e.target.value
               }}"
             ></wa-color-picker>
           </div>
@@ -1223,7 +1210,6 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
   async _saveColors() {
     const data = await this.appState.updateTreeConfig({
       [TREE_CONFIG_PRIMARY_COLOR]: this._primaryColor,
-      [TREE_CONFIG_SECONDARY_COLOR]: this._secondaryColor,
     })
     if (data && 'error' in data) {
       fireEvent(this, 'grampsjs:error', {message: data.error})
@@ -1233,13 +1219,11 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
   async _resetColors() {
     const data = await this.appState.updateTreeConfig({
       [TREE_CONFIG_PRIMARY_COLOR]: '',
-      [TREE_CONFIG_SECONDARY_COLOR]: '',
     })
     if (data && 'error' in data) {
       fireEvent(this, 'grampsjs:error', {message: data.error})
     } else {
       this._primaryColor = DEFAULT_PRIMARY
-      this._secondaryColor = DEFAULT_SECONDARY
     }
   }
 
@@ -1440,16 +1424,11 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
       const prev = changed.get('appState')
       if (
         prev?.treeConfig?.[TREE_CONFIG_PRIMARY_COLOR] !==
-          this.appState.treeConfig?.[TREE_CONFIG_PRIMARY_COLOR] ||
-        prev?.treeConfig?.[TREE_CONFIG_SECONDARY_COLOR] !==
-          this.appState.treeConfig?.[TREE_CONFIG_SECONDARY_COLOR]
+        this.appState.treeConfig?.[TREE_CONFIG_PRIMARY_COLOR]
       ) {
         this._primaryColor =
           this.appState.treeConfig?.[TREE_CONFIG_PRIMARY_COLOR] ||
           DEFAULT_PRIMARY
-        this._secondaryColor =
-          this.appState.treeConfig?.[TREE_CONFIG_SECONDARY_COLOR] ||
-          DEFAULT_SECONDARY
       }
       if (
         prev?.treeConfig?.[TREE_CONFIG_HOME_PAGE_NOTE] !==
