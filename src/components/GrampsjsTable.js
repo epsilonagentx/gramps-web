@@ -33,7 +33,9 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           background-color: var(--grampsjs-card-background-color);
           border: 1px solid var(--grampsjs-card-border-color);
           border-radius: var(--grampsjs-card-radius);
-          overflow: hidden;
+          /* clip, not hidden: hidden makes the table the scroll container
+             and the sticky header below would pin to it instead of the page. */
+          overflow: clip;
         }
 
         thead {
@@ -92,8 +94,18 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           font-weight: 450;
           vertical-align: middle;
           white-space: nowrap;
-          background-color: var(--grampsjs-card-hover-background-color);
+          /* The tint is translucent, so it sits over the opaque card colour
+             or rows would show through the pinned header. */
+          background-color: var(--grampsjs-card-background-color);
+          background-image: linear-gradient(
+            var(--grampsjs-card-hover-background-color),
+            var(--grampsjs-card-hover-background-color)
+          );
           border-bottom: 1px solid var(--grampsjs-card-border-color);
+          position: sticky;
+          /* Clears the fixed 32px app bar the page scrolls under. */
+          top: 32px;
+          z-index: 1;
         }
 
         table.wide tbody tr {
@@ -133,6 +145,10 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           --md-icon-button-icon-size: 18px;
           --md-icon-button-container-height: 20px;
           --md-icon-button-container-width: 20px;
+          /* The host box follows the state layer, which defaults to 40px
+             and made every header row 65px tall. */
+          --md-icon-button-state-layer-height: 24px;
+          --md-icon-button-state-layer-width: 24px;
         }
 
         th md-icon-button {

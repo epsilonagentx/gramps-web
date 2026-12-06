@@ -33,6 +33,19 @@ export const cardStyles = css`
 `
 
 export const sharedStyles = css`
+  /* The floating action button: one place for every view that has one. */
+  md-fab {
+    position: fixed;
+    bottom: 24px;
+    right: 24px;
+    /* Above the sticky pagination bar, which runs under it. */
+    z-index: 3;
+    --md-fab-container-width: 40px;
+    --md-fab-container-height: 40px;
+    --md-fab-container-shape: 12px;
+    --md-fab-icon-size: 20px;
+  }
+
   :host {
     line-height: 1.6;
     --grampsjs-body-font-family: 'Inter var', sans-serif;

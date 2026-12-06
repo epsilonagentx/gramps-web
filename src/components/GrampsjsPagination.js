@@ -8,11 +8,46 @@ import './GrampsjsIcon.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 
-class GrampsjsPagination extends GrampsjsAppStateMixin(LitElement) {
+export class GrampsjsPagination extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
     return [
       sharedStyles,
       css`
+        /* Pinned to the bottom of the scrolling page while the list is on
+           screen. It runs the full width of the page (the view's 40px side
+           margins undone) and fades in over the rows beneath it, so it reads
+           as a footer rather than a box cutting the table. The right padding
+           keeps the pager clear of the floating button. */
+        :host([sticky]) {
+          display: block;
+          position: sticky;
+          bottom: 0;
+          z-index: 2;
+          margin: 0 -40px;
+          padding: 24px 96px 12px 40px;
+          background-image: linear-gradient(
+            transparent,
+            var(--md-sys-color-surface) 24px
+          );
+        }
+
+        :host([sticky]) .paging {
+          margin-top: 0;
+        }
+
+        @media (max-width: 768px) {
+          :host([sticky]) {
+            position: static;
+            margin: 0;
+            padding: 0;
+            background-image: none;
+          }
+
+          :host([sticky]) .paging {
+            margin-top: 24px;
+          }
+        }
+
         .paging {
           display: flex;
           flex-wrap: wrap;
@@ -75,6 +110,7 @@ class GrampsjsPagination extends GrampsjsAppStateMixin(LitElement) {
       page: {type: Number},
       pages: {type: Number},
       link: {type: String},
+      sticky: {type: Boolean, reflect: true},
     }
   }
 
@@ -90,37 +126,41 @@ class GrampsjsPagination extends GrampsjsAppStateMixin(LitElement) {
     }
     return html`
       <div class="paging">
-        ${this._renderPrevBtn()} ${this._renderPageBtn(1)}
-        ${this.pages > 1 ? this._renderPageBtn(2) : ''}
-        ${this.page - 1 > 3
-          ? html`<grampsjs-icon
-              class="more"
-              path="${mdiDotsHorizontal}"
-              color="currentColor"
-            ></grampsjs-icon>`
-          : ''}
-        ${this.page - 1 > 2 && this.page - 1 < this.pages - 1
-          ? this._renderPageBtn(this.page - 1)
-          : ''}
-        ${this.page > 2 && this.page < this.pages - 1
-          ? this._renderPageBtn(this.page)
-          : ''}
-        ${this.page + 1 > 2 && this.page + 1 < this.pages - 1
-          ? this._renderPageBtn(this.page + 1)
-          : ''}
-        ${this.page + 1 < this.pages - 2
-          ? html`<grampsjs-icon
-              class="more"
-              path="${mdiDotsHorizontal}"
-              color="currentColor"
-            ></grampsjs-icon>`
-          : ''}
-        ${this.pages > 3 ? this._renderPageBtn(this.pages - 1) : ''}
-        ${this.pages > 2 ? this._renderPageBtn(this.pages) : ''}
+        ${this._renderPrevBtn()}
+        ${this._pageList().map((page, i, list) => {
+          const gap = i > 0 && page - list[i - 1] > 1
+          return html`${gap
+            ? html`<grampsjs-icon
+                class="more"
+                path="${mdiDotsHorizontal}"
+                color="currentColor"
+              ></grampsjs-icon>`
+            : nothing}${this._renderPageBtn(page)}`
+        })}
         ${this._renderNextBtn()}
-        <div></div>
       </div>
     `
+  }
+
+  /**
+   * The first two and last two pages and the current one with its
+   * neighbours, in order. A gap of exactly one page shows that page
+   * rather than an ellipsis standing in for a single number.
+   */
+  _pageList() {
+    const {page, pages} = this
+    const wanted = new Set([1, 2, pages - 1, pages, page - 1, page, page + 1])
+    const list = [...wanted]
+      .filter(p => p >= 1 && p <= pages)
+      .sort((a, b) => a - b)
+    const result = []
+    list.forEach((p, i) => {
+      if (i > 0 && p - list[i - 1] === 2) {
+        result.push(p - 1)
+      }
+      result.push(p)
+    })
+    return result
   }
 
   _renderPageBtn(page) {

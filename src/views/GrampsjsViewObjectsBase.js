@@ -47,12 +47,6 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
           min-width: 0;
         }
 
-        md-fab {
-          position: fixed;
-          bottom: 32px;
-          right: 32px;
-        }
-
         .hidden {
           display: none;
         }
@@ -206,6 +200,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
             ></grampsjs-table>
           `}
       <grampsjs-pagination
+        sticky
         page="${this._page}"
         pages="${this._pages}"
         @page:changed="${this._handlePageChanged}"

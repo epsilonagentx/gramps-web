@@ -44,12 +44,6 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
           outline: 2px solid var(--grampsjs-body-font-color-10);
           border-radius: 5px;
         }
-
-        md-fab {
-          position: fixed;
-          bottom: 32px;
-          right: 32px;
-        }
       `,
     ]
   }

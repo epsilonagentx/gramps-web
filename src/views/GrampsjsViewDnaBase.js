@@ -23,12 +23,6 @@ export class GrampsjsViewDnaBase extends GrampsjsStaleDataMixin(GrampsjsView) {
     return [
       super.styles,
       css`
-        md-fab {
-          position: fixed;
-          bottom: 32px;
-          right: 32px;
-        }
-
         md-tabs {
           margin-bottom: 40px;
           width: max-content;

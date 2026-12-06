@@ -104,12 +104,6 @@ export class GrampsjsViewObject extends GrampsjsView {
       css`
         :host {
         }
-
-        md-fab {
-          position: fixed;
-          bottom: 32px;
-          right: 32px;
-        }
       `,
     ]
   }

@@ -135,12 +135,6 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         #menu-controls mwc-textfield {
           width: 6em;
         }
-
-        md-fab {
-          position: fixed;
-          bottom: 32px;
-          right: 32px;
-        }
       `,
     ]
   }

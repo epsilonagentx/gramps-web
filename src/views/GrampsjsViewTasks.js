@@ -1,4 +1,4 @@
-import {css, html} from 'lit'
+import {html} from 'lit'
 import {mdiPlus} from '@mdi/js'
 
 import '@material/web/fab/fab.js'
@@ -10,19 +10,6 @@ import {GrampsjsStaleDataMixin} from '../mixins/GrampsjsStaleDataMixin.js'
 import {fireEvent} from '../util.js'
 
 export class GrampsjsViewTasks extends GrampsjsStaleDataMixin(GrampsjsView) {
-  static get styles() {
-    return [
-      super.styles,
-      css`
-        md-fab {
-          position: fixed;
-          bottom: 32px;
-          right: 32px;
-        }
-      `,
-    ]
-  }
-
   static get properties() {
     return {
       _data: {type: Array},
