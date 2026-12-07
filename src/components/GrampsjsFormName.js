@@ -4,12 +4,14 @@ element for editing a name
 
 import {html, css, LitElement} from 'lit'
 import '@material/web/iconbutton/icon-button.js'
+import '@material/web/button/text-button.js'
 
 import {
   mdiArrowDown,
   mdiArrowUp,
+  mdiChevronDown,
+  mdiChevronUp,
   mdiDelete,
-  mdiDotsHorizontal,
   mdiPlus,
 } from '@mdi/js'
 
@@ -191,29 +193,20 @@ class GrampsjsFormName extends GrampsjsAppStateMixin(LitElement) {
         </md-icon-button>
       </p>
 
-      ${this.showMore
-        ? ''
-        : html`
-            <md-icon-button
-              class="edit"
-              id="button-show-more"
-              aria-label="${this._('Show more')}"
-              @click="${this._handleShowMore}"
-            >
-              <grampsjs-icon path="${mdiDotsHorizontal}" color="currentColor">
-              </grampsjs-icon>
-            </md-icon-button>
-            <grampsjs-tooltip
-              for="button-show-more"
-              .appState="${this.appState}"
-              >${this._('Show more')}</grampsjs-tooltip
-            >
-          `}
+      <md-text-button trailing-icon @click="${this._handleShowMore}">
+        <grampsjs-icon
+          slot="icon"
+          .path="${this.showMore ? mdiChevronUp : mdiChevronDown}"
+          height="20"
+          color="currentColor"
+        ></grampsjs-icon>
+        ${this.showMore ? this._('Show less') : this._('Show more')}
+      </md-text-button>
     `
   }
 
   _handleShowMore() {
-    this.showMore = true
+    this.showMore = !this.showMore
   }
 
   reset() {

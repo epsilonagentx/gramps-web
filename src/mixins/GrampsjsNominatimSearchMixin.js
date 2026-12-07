@@ -1,9 +1,10 @@
 import {html, css} from 'lit'
 
 import '@material/web/iconbutton/icon-button.js'
+import '@material/web/button/text-button.js'
 import '@material/web/progress/circular-progress.js'
 
-import {mdiDotsHorizontal, mdiMagnify} from '@mdi/js'
+import {mdiChevronDown, mdiChevronUp, mdiMagnify} from '@mdi/js'
 
 import {queryNominatim} from '../api.js'
 
@@ -91,7 +92,7 @@ export const GrampsjsNominatimSearchMixin = superclass =>
     }
 
     _handleShowMore() {
-      this.showMore = true
+      this.showMore = !this.showMore
     }
 
     // Override in subclass to handle a selected Nominatim result.
@@ -143,15 +144,18 @@ export const GrampsjsNominatimSearchMixin = superclass =>
               </div>
             `
           )}
-        ${this.showMore || this.searchRes.length <= 3
+        ${this.searchRes.length <= 3
           ? ''
           : html`
-              <md-icon-button
-                @click="${this._handleShowMore}"
-                aria-label="${this._('Show more')}"
-              >
-                <grampsjs-icon path="${mdiDotsHorizontal}"></grampsjs-icon>
-              </md-icon-button>
+              <md-text-button trailing-icon @click="${this._handleShowMore}">
+                <grampsjs-icon
+                  slot="icon"
+                  .path="${this.showMore ? mdiChevronUp : mdiChevronDown}"
+                  height="20"
+                  color="currentColor"
+                ></grampsjs-icon>
+                ${this.showMore ? this._('Show less') : this._('Show more')}
+              </md-text-button>
             `}
         <div class="attribution">
           <a href="https://nominatim.openstreetmap.org/"
