@@ -34,7 +34,7 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
     return html`
       <h2>${this._('New Place')}</h2>
 
-      <h3 class="label">${this._('Name')}</h3>
+      <h4 class="label">${this._('Name')}</h4>
       <p>
         <mwc-textfield
           required
@@ -45,7 +45,7 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
         ></mwc-textfield>
       </p>
 
-      <h3 class="label">${this._('Type')}</h3>
+      <h4 class="label">${this._('Type')}</h4>
       <grampsjs-form-select-type
         required
         noheading
@@ -59,7 +59,7 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
       >
       </grampsjs-form-select-type>
 
-      <h3 class="label">${this._('Enclosed By')}</h3>
+      <h4 class="label">${this._('Enclosed By')}</h4>
       <grampsjs-form-select-object-list
         id="enclosed"
         multiple
@@ -67,7 +67,7 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
         .appState="${this.appState}"
       ></grampsjs-form-select-object-list>
 
-      <h3 class="label">${this._('Coordinates')}</h3>
+      <h4 class="label">${this._('Coordinates')}</h4>
       <div style="display:flex;flex-wrap:wrap;gap:16px;align-items:center;">
         <grampsjs-form-string
           id="lat"
@@ -109,7 +109,7 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
       ${this._renderCitationForm()} ${this._renderTagsForm()}
 
       <div class="spacer"></div>
-      <h3 class="label">${this._('Privacy')}</h3>
+      <h4 class="label">${this._('Privacy')}</h4>
       <grampsjs-form-private
         id="private"
         .appState="${this.appState}"

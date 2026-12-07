@@ -146,9 +146,14 @@ export const sharedStyles = css`
     font-size: 16px;
   }
 
+  /* The label over a form field or group: small and muted, so the fields
+     themselves carry the weight of the form. */
   h4.label {
+    margin: 1.6em 0 0.5em;
     font-family: var(--grampsjs-body-font-family);
-    font-size: 16px;
+    font-size: 0.9em;
+    font-weight: 500;
+    color: var(--grampsjs-body-font-color-60);
   }
 
   b,

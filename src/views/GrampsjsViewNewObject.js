@@ -19,16 +19,17 @@ export class GrampsjsViewNewObject extends GrampsjsNewObjectTagsMixin(
     return [
       super.styles,
       css`
+        /* A form reads best at a measure, not stretched across a wide screen. */
+        :host {
+          max-width: 640px;
+        }
+
         div.spacer {
           margin-top: 2em;
         }
 
         p.right {
           text-align: right;
-        }
-
-        h3 {
-          font-size: 1.35em;
         }
       `,
     ]
@@ -153,7 +154,7 @@ export class GrampsjsViewNewObject extends GrampsjsNewObjectTagsMixin(
 
   _renderCitationForm() {
     return html`
-      <h3>${this._('Citation')}</h3>
+      <h4 class="label">${this._('Citation')}</h4>
 
       <grampsjs-form-select-object-list
         multiple

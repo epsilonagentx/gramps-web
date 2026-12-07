@@ -11,7 +11,7 @@ export const GrampsjsNewEventMixin = superClass =>
   class extends superClass {
     renderForm() {
       return html`
-        <h3 class="label">${this._('Type')}</h3>
+        <h4 class="label">${this._('Type')}</h4>
         <grampsjs-form-select-type
           required
           noheading
@@ -24,13 +24,13 @@ export const GrampsjsNewEventMixin = superClass =>
         >
         </grampsjs-form-select-type>
 
-        <h3 class="label">${this._('Date')}</h3>
+        <h4 class="label">${this._('Date')}</h4>
         <p>
           <grampsjs-form-select-date id="date" .appState="${this.appState}">
           </grampsjs-form-select-date>
         </p>
 
-        <h3 class="label">${this._('Description')}</h3>
+        <h4 class="label">${this._('Description')}</h4>
         <p>
           <grampsjs-form-string
             fullwidth
@@ -42,7 +42,7 @@ export const GrampsjsNewEventMixin = superClass =>
           </grampsjs-form-string>
         </p>
 
-        <h3 class="label">${this._('Place')}</h3>
+        <h4 class="label">${this._('Place')}</h4>
         <grampsjs-form-select-object-list
           fixedMenuPosition
           id="place"
