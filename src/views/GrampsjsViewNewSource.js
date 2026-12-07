@@ -1,7 +1,7 @@
 import {html, css} from 'lit'
 import {classMap} from 'lit/directives/class-map.js'
 
-import '@material/mwc-textfield'
+import '@material/web/textfield/outlined-text-field.js'
 
 import {GrampsjsViewNewObject} from './GrampsjsViewNewObject.js'
 import '../components/GrampsjsFormString.js'
@@ -35,13 +35,14 @@ export class GrampsjsViewNewSource extends GrampsjsViewNewObject {
 
       <h4 class="label">${this._('Title')}</h4>
       <p>
-        <mwc-textfield
+        <md-outlined-text-field
           required
-          validationMessage="${this._('This field is mandatory')}"
+          error-text="${this._('This field is mandatory')}"
           style="width:100%;"
           @input="${this.handleName}"
+          @blur="${this._validateRequired}"
           id="source-name"
-        ></mwc-textfield>
+        ></md-outlined-text-field>
       </p>
 
       <h4 class="label">${this._('Author')}</h4>
@@ -80,29 +81,28 @@ export class GrampsjsViewNewSource extends GrampsjsViewNewObject {
 
         <h4 class="label">${this._('_Media Type:').replace(':', '')}</h4>
 
-          <grampsjs-form-select-type
-            ?disabled="${!this._hasRepoRef()}"
-            id="source-media-type"
-            heading=" "
-            .appState="${this.appState}"
-            ?loadingTypes="${this.loadingTypes}"
-            typeName="source_media_types"
-            defaultValue="Unknown"
-            .types="${this.types}"
-            .typesLocale="${this.typesLocale}"
-          >
-          </grampsjs-form-select-type>
-        </div>
-        ${this._renderTagsForm()}
-
-        <div class="spacer"></div>
-        <grampsjs-form-private
-          id="private"
+        <grampsjs-form-select-type
+          ?disabled="${!this._hasRepoRef()}"
+          id="source-media-type"
+          heading=" "
           .appState="${this.appState}"
-        ></grampsjs-form-private>
+          ?loadingTypes="${this.loadingTypes}"
+          typeName="source_media_types"
+          defaultValue="Unknown"
+          .types="${this.types}"
+          .typesLocale="${this.typesLocale}"
+        >
+        </grampsjs-form-select-type>
+      </div>
+      ${this._renderTagsForm()}
 
-        ${this.renderButtons()}
-      </h4>
+      <div class="spacer"></div>
+      <grampsjs-form-private
+        id="private"
+        .appState="${this.appState}"
+      ></grampsjs-form-private>
+
+      ${this.renderButtons()}
     `
     // <pre>${JSON.stringify(this.data, null, 2)}</pre>
   }
@@ -112,6 +112,7 @@ export class GrampsjsViewNewSource extends GrampsjsViewNewObject {
   }
 
   handleName(e) {
+    this._validateRequired(e)
     this.checkFormValidity()
     this.data = {...this.data, title: e.target.value.trim()}
   }
@@ -157,7 +158,6 @@ export class GrampsjsViewNewSource extends GrampsjsViewNewObject {
 
   checkFormValidity() {
     const name = this.shadowRoot.getElementById('source-name')
-    name.reportValidity()
     try {
       this.isFormValid = name?.validity?.valid
     } catch {

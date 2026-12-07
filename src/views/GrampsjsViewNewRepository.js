@@ -1,10 +1,6 @@
 import {html} from 'lit'
 
-import '@material/mwc-select'
-import '@material/mwc-list/mwc-list-item'
-import '@material/mwc-textfield'
-import '@material/mwc-button'
-import '@material/mwc-circular-progress'
+import '@material/web/textfield/outlined-text-field.js'
 
 import {GrampsjsViewNewObject} from './GrampsjsViewNewObject.js'
 import '../components/GrampsjsFormSelectObject.js'
@@ -27,13 +23,14 @@ export class GrampsjsViewNewRepository extends GrampsjsViewNewObject {
 
       <h4 class="label">${this._('Name')}</h4>
       <p>
-        <mwc-textfield
+        <md-outlined-text-field
           required
-          validationMessage="${this._('This field is mandatory')}"
+          error-text="${this._('This field is mandatory')}"
           style="width:100%;"
           @input="${this.handleName}"
+          @blur="${this._validateRequired}"
           id="repository-name"
-        ></mwc-textfield>
+        ></md-outlined-text-field>
       </p>
 
       <grampsjs-form-select-type
@@ -61,6 +58,7 @@ export class GrampsjsViewNewRepository extends GrampsjsViewNewObject {
   }
 
   handleName(e) {
+    this._validateRequired(e)
     this.checkFormValidity()
     this.data = {...this.data, name: e.target.value.trim()}
   }

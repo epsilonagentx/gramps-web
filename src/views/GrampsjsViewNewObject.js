@@ -84,11 +84,25 @@ export class GrampsjsViewNewObject extends GrampsjsNewObjectTagsMixin(
         ].join(', ')
       )
       .forEach(element => element.reset())
-    this.shadowRoot.querySelectorAll('mwc-textfield').forEach(element => {
-      // eslint-disable-next-line no-param-reassign
-      element.value = ''
-    })
+    this.shadowRoot
+      .querySelectorAll('md-outlined-text-field')
+      .forEach(element => {
+        // eslint-disable-next-line no-param-reassign
+        element.value = ''
+        // eslint-disable-next-line no-param-reassign
+        element.error = false
+      })
     this.isFormValid = false
+  }
+
+  // A required text field shows the form's own message rather than the
+  // browser's: once it has been left empty, and until it has text again.
+  // eslint-disable-next-line class-methods-use-this
+  _validateRequired(e) {
+    const field = e.target
+    if (e.type === 'blur' || field.error) {
+      field.error = !field.validity.valid
+    }
   }
 
   _submit() {

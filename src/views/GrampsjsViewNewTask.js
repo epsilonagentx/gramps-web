@@ -1,6 +1,6 @@
 import {html} from 'lit'
 
-import '@material/mwc-textfield'
+import '@material/web/textfield/outlined-text-field.js'
 import '@material/mwc-select'
 
 import '../components/GrampsjsEditor.js'
@@ -40,13 +40,14 @@ export class GrampsjsViewNewTask extends GrampsjsViewNewSource {
 
       <h4 class="label">${this._('Title')}</h4>
       <p>
-        <mwc-textfield
+        <md-outlined-text-field
           required
-          validationMessage="${this._('This field is mandatory')}"
+          error-text="${this._('This field is mandatory')}"
           style="width:100%;"
           @input="${this.handleName}"
+          @blur="${this._validateRequired}"
           id="source-name"
-        ></mwc-textfield>
+        ></md-outlined-text-field>
       </p>
 
       <h4 class="label">${this._('Description')}</h4>
@@ -87,6 +88,7 @@ export class GrampsjsViewNewTask extends GrampsjsViewNewSource {
   }
 
   handleName(e) {
+    this._validateRequired(e)
     this.checkFormValidity()
     this.data = {...this.data, title: e.target.value.trim()}
   }
@@ -110,7 +112,6 @@ export class GrampsjsViewNewTask extends GrampsjsViewNewSource {
 
   checkFormValidity() {
     const name = this.shadowRoot.getElementById('source-name')
-    name.reportValidity()
     try {
       this.isFormValid = name?.validity?.valid
     } catch {

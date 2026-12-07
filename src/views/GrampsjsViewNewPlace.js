@@ -1,6 +1,6 @@
 import {html} from 'lit'
 
-import '@material/mwc-textfield'
+import '@material/web/textfield/outlined-text-field.js'
 import '@material/web/button/outlined-button.js'
 
 import {mdiMapMarker} from '@mdi/js'
@@ -36,13 +36,14 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
 
       <h4 class="label">${this._('Name')}</h4>
       <p>
-        <mwc-textfield
+        <md-outlined-text-field
           required
-          validationMessage="${this._('This field is mandatory')}"
+          error-text="${this._('This field is mandatory')}"
           style="width:100%;"
           @input="${this.handleName}"
+          @blur="${this._validateRequired}"
           id="place-name"
-        ></mwc-textfield>
+        ></md-outlined-text-field>
       </p>
 
       <h4 class="label">${this._('Type')}</h4>
@@ -120,6 +121,7 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
   }
 
   handleName(e) {
+    this._validateRequired(e)
     this.checkFormValidity()
     this.data = {
       ...this.data,
