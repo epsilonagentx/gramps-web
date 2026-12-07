@@ -1,7 +1,8 @@
 import {html} from 'lit'
 
 import '@material/web/textfield/outlined-text-field.js'
-import '@material/mwc-select'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
 
 import '../components/GrampsjsEditor.js'
 import '../components/GrampsjsFormString.js'
@@ -32,9 +33,14 @@ export class GrampsjsViewNewTask extends GrampsjsViewNewSource {
   }
 
   renderContent() {
-    const priority = this.data.attribute_list.filter(
-      att => att.type === 'Priority'
-    )[0]?.value
+    const priority = Number(
+      this.data.attribute_list.filter(att => att.type === 'Priority')[0]
+        ?.value ?? 5
+    )
+    // Gramps priorities run 1 (high) to 9 (low); the form offers three steps.
+    let priorityStep = '5'
+    if (priority < 4) priorityStep = '1'
+    else if (priority > 5) priorityStep = '9'
     return html`
       <h2>${this._('New Task')}</h2>
 
@@ -60,19 +66,22 @@ export class GrampsjsViewNewTask extends GrampsjsViewNewSource {
       </p>
 
       <h4 class="label">${this._('Priority')}</h4>
-      <p>
-        <mwc-select @change="${this.handlePriority}">
-          <mwc-list-item ?selected="${priority < 4}" value="1"
-            >${this._('High')}</mwc-list-item
-          >
-          <mwc-list-item ?selected="${priority === '5'}" value="5"
-            >${this._('Medium')}</mwc-list-item
-          >
-          <mwc-list-item ?selected="${priority > 5}" value="9"
-            >${this._('Low')}</mwc-list-item
-          >
-        </mwc-select>
-      </p>
+      <div>
+        <md-outlined-select
+          .value="${priorityStep}"
+          @change="${this.handlePriority}"
+        >
+          <md-select-option value="1">
+            <div slot="headline">${this._('High')}</div>
+          </md-select-option>
+          <md-select-option value="5">
+            <div slot="headline">${this._('Medium')}</div>
+          </md-select-option>
+          <md-select-option value="9">
+            <div slot="headline">${this._('Low')}</div>
+          </md-select-option>
+        </md-outlined-select>
+      </div>
 
       ${this._renderTagsForm()}
 

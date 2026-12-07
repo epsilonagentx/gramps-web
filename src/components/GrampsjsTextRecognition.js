@@ -1,4 +1,5 @@
 import {html, LitElement, css} from 'lit'
+import '@material/mwc-select'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {sharedStyles} from '../SharedStyles.js'
 

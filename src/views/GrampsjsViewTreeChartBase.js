@@ -2,6 +2,7 @@ import {css, html} from 'lit'
 import {map} from 'lit/directives/map.js'
 
 import '@material/mwc-textfield'
+import '@material/mwc-select'
 import '@material/web/dialog/dialog.js'
 import '@material/web/button/text-button.js'
 import '@material/web/fab/fab.js'

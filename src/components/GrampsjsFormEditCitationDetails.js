@@ -3,6 +3,7 @@ Form for adding a new event reference
 */
 
 import {html} from 'lit'
+import '@material/mwc-select'
 
 import './GrampsjsFormSelectDate.js'
 import './GrampsjsFormSelectObjectList.js'
