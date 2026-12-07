@@ -1380,7 +1380,11 @@ export class GrampsJs extends LitElement {
     if (
       e
         .composedPath()
-        .some(el => el.tagName?.toLowerCase() === 'md-filled-select')
+        .some(el =>
+          ['md-filled-select', 'md-outlined-select'].includes(
+            el.tagName?.toLowerCase()
+          )
+        )
     ) {
       return
     }

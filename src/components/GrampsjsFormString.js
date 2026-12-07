@@ -1,9 +1,9 @@
 /*
-Element for selecting a Gramps type
+Element for a single line of text
 */
 
 import {html, css, LitElement} from 'lit'
-import '@material/mwc-textfield'
+import '@material/web/textfield/outlined-text-field.js'
 
 import {sharedStyles} from '../SharedStyles.js'
 import {fireEvent} from '../util.js'
@@ -14,7 +14,7 @@ class GrampsjsFormString extends GrampsjsAppStateMixin(LitElement) {
     return [
       sharedStyles,
       css`
-        mwc-textfield.fullwidth {
+        md-outlined-text-field.fullwidth {
           width: 100%;
         }
       `,
@@ -44,31 +44,31 @@ class GrampsjsFormString extends GrampsjsAppStateMixin(LitElement) {
 
   render() {
     return html`
-      <mwc-textfield
+      <md-outlined-text-field
         @input="${this.handleChange}"
         label="${this.label}"
-        value="${this.value}"
+        .value="${this.value ?? ''}"
         type="${this.type}"
         ?disabled="${this.disabled}"
         ?required="${this.required}"
         class="${this.fullwidth ? 'fullwidth' : ''}"
-      ></mwc-textfield>
+      ></md-outlined-text-field>
     `
   }
 
   reset() {
-    this.shadowRoot.querySelector('mwc-textfield').value = ''
+    this.shadowRoot.querySelector('md-outlined-text-field').value = ''
   }
 
   handleChange() {
-    const el = this.shadowRoot.querySelector('mwc-textfield')
+    const el = this.shadowRoot.querySelector('md-outlined-text-field')
     if (el !== null) {
       fireEvent(this, 'formdata:changed', {data: el.value})
     }
   }
 
   isValid() {
-    const el = this.shadowRoot.querySelector('mwc-textfield')
+    const el = this.shadowRoot.querySelector('md-outlined-text-field')
     if (el !== null) {
       if (el?.validity?.valid) {
         return true

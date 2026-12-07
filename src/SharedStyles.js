@@ -58,6 +58,17 @@ export const sharedStyles = css`
        still being worked through. */
     --grampsjs-body-font-size: 14.5px;
     font-size: var(--grampsjs-body-font-size);
+    /* Form fields write at the body size rather than M3's 16px. Set here, not
+       with the other field tokens in global.css, because the body size is only
+       defined on the host: a :root token referring to it would resolve empty. */
+    --md-outlined-text-field-input-text-size: var(--grampsjs-body-font-size);
+    --md-outlined-text-field-label-text-size: var(--grampsjs-body-font-size);
+    --md-outlined-select-text-field-input-text-size: var(
+      --grampsjs-body-font-size
+    );
+    --md-outlined-select-text-field-label-text-size: var(
+      --grampsjs-body-font-size
+    );
     font-family: var(--grampsjs-body-font-family);
     --grampsjs-body-font-weight: 340;
     font-weight: var(--grampsjs-body-font-weight);

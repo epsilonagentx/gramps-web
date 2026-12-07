@@ -158,6 +158,24 @@ body {
     --md-filter-chip-container-shape: 8px;
     --md-filter-chip-outline-color: var(--grampsjs-card-border-color);
     --md-filter-chip-label-text-color: var(--md-sys-color-on-surface-variant);
+    /* Form fields: one outlined style for text fields and selects alike, on
+       the same 8px corner as the buttons and a neutral outline that only takes
+       the accent on focus. The field tokens are the shared base both elements
+       read, so a select and a text field side by side come out the same
+       height; the text field's own spacing tokens default past them and are
+       set too. 12px above and below gives a 48px field rather than M3's 56px. */
+    --md-outlined-field-top-space: 12px;
+    --md-outlined-field-bottom-space: 12px;
+    --md-outlined-text-field-top-space: 12px;
+    --md-outlined-text-field-bottom-space: 12px;
+    --md-outlined-text-field-container-shape: 8px;
+    --md-outlined-text-field-outline-color: var(--grampsjs-field-outline-color);
+    --md-outlined-text-field-hover-outline-color: var(--grampsjs-field-hover-outline-color);
+    --md-outlined-text-field-focus-outline-width: 2px;
+    --md-outlined-select-text-field-container-shape: 8px;
+    --md-outlined-select-text-field-outline-color: var(--grampsjs-field-outline-color);
+    --md-outlined-select-text-field-hover-outline-color: var(--grampsjs-field-hover-outline-color);
+    --md-outlined-select-text-field-focus-outline-width: 2px;
 }
 
 @media (max-width: 599px) {
@@ -240,6 +258,10 @@ body {
     --grampsjs-card-background-color: #fff;
     --grampsjs-card-border-color: rgba(0, 0, 0, 0.1);
     --grampsjs-card-hover-background-color: rgba(0, 0, 0, 0.04);
+    /* Form field outlines: firmer than a card border, since an empty field has
+       nothing else to show where it is. */
+    --grampsjs-field-outline-color: rgba(0, 0, 0, 0.2);
+    --grampsjs-field-hover-outline-color: rgba(0, 0, 0, 0.38);
     /* Login card. In light mode the M3 surface tokens are all white (see
        applyColors()), so the page gets a tinted backdrop and the card keeps its
        own border to stay legible against it. */
@@ -332,6 +354,8 @@ body {
     --grampsjs-card-background-color: var(--md-sys-color-surface-container-low);
     --grampsjs-card-border-color: rgba(255, 255, 255, 0.08);
     --grampsjs-card-hover-background-color: rgba(255, 255, 255, 0.05);
+    --grampsjs-field-outline-color: rgba(255, 255, 255, 0.16);
+    --grampsjs-field-hover-outline-color: rgba(255, 255, 255, 0.32);
     /* Login card: the card sits one step above the page, the fields one step
        below the card, so the form reads as recessed. */
     --grampsjs-login-background-color: var(--md-sys-color-background);
