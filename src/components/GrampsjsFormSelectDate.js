@@ -1,11 +1,11 @@
 /*
-Element for selecting a Gramps type
+Element for entering a Gramps date
 */
 
 import {html, css, LitElement} from 'lit'
-import '@material/mwc-textfield'
-import '@material/mwc-select'
-import '@material/mwc-list/mwc-list-item'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
+import '@material/web/textfield/outlined-text-field.js'
 import '@material/web/iconbutton/icon-button.js'
 
 import {mdiCalendar} from '@mdi/js'
@@ -52,24 +52,68 @@ class GrampsjsFormSelectDate extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       iconButtonColorStyles,
       css`
-        p {
+        /* One wrapping row: type and quality, then the date itself. Wide
+           enough, everything sits on one line; a range's second date, or a
+           narrow screen, wraps the next group onto its own. */
+        .row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: flex-start;
+          gap: 8px 12px;
           margin: 7px 0;
         }
 
+        .dateform {
+          display: inline-flex;
+          align-items: flex-start;
+          gap: 8px;
+          white-space: nowrap;
+        }
+
+        /* md-outlined-select is at least 210px wide unless told otherwise. */
+        md-outlined-select {
+          min-width: 0;
+        }
+
+        #select-modifier,
+        #select-quality {
+          width: 9em;
+        }
+
+        .year {
+          width: 6em;
+        }
+
+        /* Narrow selects: M3 spends 52px on the arrow and the padding either
+           side of it, which leaves "Month" no room. Tighter padding gives the
+           label the space instead of widening the field. */
+        .month,
+        .day {
+          --md-outlined-field-leading-space: 12px;
+          --md-outlined-field-content-space: 4px;
+          --md-outlined-field-with-trailing-content-trailing-space: 6px;
+        }
+
+        .month {
+          width: 6.5em;
+        }
+
+        .day {
+          width: 5.5em;
+        }
+
+        .dash {
+          align-self: center;
+          color: var(--grampsjs-body-font-color-50);
+        }
+
         md-icon-button {
+          align-self: center;
           --grampsjs-icon-button-color: var(--grampsjs-body-font-color-50);
           --grampsjs-icon-button-disabled-color: var(
             --grampsjs-body-font-color-25
           );
           --grampsjs-icon-button-disabled-opacity: 1;
-        }
-
-        span.dateform {
-          white-space: nowrap;
-        }
-
-        span.dateform mwc-textfield {
-          margin-bottom: 10px;
         }
       `,
     ]
@@ -90,192 +134,119 @@ class GrampsjsFormSelectDate extends GrampsjsAppStateMixin(LitElement) {
 
   render() {
     return html`
-    <p>
-      <mwc-select
-        id="select-modifier"
-        label="${this._('Type')}"
-        @change="${this.handleType}"
-        fixedMenuPosition
-      >
-        ${Object.keys(modifiers).map(
-          modifier => html`
-            <mwc-list-item
-              value="${modifier}"
-              ?selected="${
-                // eslint-disable-next-line eqeqeq
-                modifier == (this.data.modifier || 0)
-              }"
-              >${this._(modifiers[modifier])}</mwc-list-item
-            >
-          `
-        )}
-      </mwc-select>
+      <div class="row">
+        <md-outlined-select
+          id="select-modifier"
+          label="${this._('Type')}"
+          .value="${String(this.data.modifier || 0)}"
+          @change="${this.handleType}"
+        >
+          ${Object.keys(modifiers).map(
+            modifier => html`
+              <md-select-option value="${modifier}">
+                <div slot="headline">${this._(modifiers[modifier])}</div>
+              </md-select-option>
+            `
+          )}
+        </md-outlined-select>
 
-      <mwc-select
-        id="select-quality"
-        label="${this._('Quality')}"
-        @change="${this.handleQuality}"
-        fixedMenuPosition
-      >
-        ${Object.keys(qualifiers).map(
-          qualifier => html`
-            <mwc-list-item
-              value="${qualifier}"
-              ?selected="${
-                // eslint-disable-next-line eqeqeq
-                qualifier == (this.data.quality || 0)
-              }"
-              >${this._(qualifiers[qualifier])}</mwc-list-item
-            >
-          `
-        )}
-      </mwc-select>
-    </p>
-    <p>
-    <span class="dateform">
-      <mwc-textfield
-        @change="${this.handleYear1}"
-        id="year1"
-        label="${this._('Year')}"
-        type="number"
-        style="width: 6em;"
-        value="${this.data.dateval[2] || ''}"
-      ></mwc-textfield>
-      <mwc-select
-        @change="${this.handleMonth1}"
-        id="month1"
-        label="${this._('Month')}"
-        style="width: 6em;"
-        fixedMenuPosition
-      >${[...Array(13).keys()].map(
-        idx => html`
-          <mwc-list-item
-            value="${idx}"
-            ?selected="${
-              // eslint-disable-next-line eqeqeq
-              idx == (this.data.dateval[1] || 0)
-            }"
-          >
-            ${idx === 0 ? '' : idx}
-          </mwc-list-item>
-        `
-      )}
-      </mwc-select>
-      <mwc-select
-        @change="${this.handleDay1}"
-        id="day1"
-        label="${this._('Day')}"
-        style="width: 6em;"
-        fixedMenuPosition
-      >${[...Array(32).keys()].map(
-        idx => html`
-          <mwc-list-item
-            value="${idx}"
-            ?selected="${
-              // eslint-disable-next-line eqeqeq
-              idx == (this.data.dateval[0] || 0)
-            }"
-          >
-            ${idx === 0 ? '' : idx}
-          </mwc-list-item>
-        `
-      )}
-      </mwc-select>
+        <md-outlined-select
+          id="select-quality"
+          label="${this._('Quality')}"
+          .value="${String(this.data.quality || 0)}"
+          @change="${this.handleQuality}"
+        >
+          ${Object.keys(qualifiers).map(
+            qualifier => html`
+              <md-select-option value="${qualifier}">
+                <div slot="headline">${this._(qualifiers[qualifier])}</div>
+              </md-select-option>
+            `
+          )}
+        </md-outlined-select>
 
-      <input
-        type="date"
-        id="input-date1"
-        style="visibility: hidden; position: absolute;"
-        @change="${this.handleDate1}"
-      >
-      </input>
+        ${this._renderDate(1)}
+        ${this._hasSecondDate() ? this._renderDate(2) : ''}
+      </div>
+    `
+  }
 
-      <md-icon-button
-        aria-label="${this._('Select date')}"
-        ?disabled="${this.data.calendar !== 0}"
-        @click=${this._openDatePicker1}
-      >
-        <grampsjs-icon path="${mdiCalendar}" color="currentColor"></grampsjs-icon>
-      </md-icon-button>
-      </span>
-
-      ${
-        this._hasSecondDate()
-          ? html`
+  /* One date of the pair. dateval holds [day, month, year, slash] for the
+     first date and the same four again from index 4 for the second. */
+  _renderDate(n) {
+    const offset = n === 1 ? 0 : 4
+    const dateval = this.data.dateval || []
+    const day = dateval[offset] || 0
+    const month = dateval[offset + 1] || 0
+    const year = dateval[offset + 2] || ''
+    return html`
       <span class="dateform">
-      &nbsp;&nbsp;&ndash;&nbsp;&nbsp;
+        ${n === 2 ? html`<span class="dash">&ndash;</span>` : ''}
+        <md-outlined-text-field
+          @change="${n === 1 ? this.handleYear1 : this.handleYear2}"
+          id="year${n}"
+          class="year"
+          label="${this._('Year')}"
+          type="number"
+          no-spinner
+          .value="${String(year)}"
+        ></md-outlined-text-field>
+        <md-outlined-select
+          @change="${n === 1 ? this.handleMonth1 : this.handleMonth2}"
+          id="month${n}"
+          class="month"
+          label="${this._('Month')}"
+          .value="${month ? String(month) : ''}"
+        >
+          ${this._renderNumberOptions(12)}
+        </md-outlined-select>
+        <md-outlined-select
+          @change="${n === 1 ? this.handleDay1 : this.handleDay2}"
+          id="day${n}"
+          class="day"
+          label="${this._('Day')}"
+          .value="${day ? String(day) : ''}"
+        >
+          ${this._renderNumberOptions(31)}
+        </md-outlined-select>
 
-      <mwc-textfield
-        @change="${this.handleYear2}"
-        id="year2"
-        label="${this._('Year')}"
-        type="number"
-        style="width: 6em;"
-        value="${this.data.dateval[6] || ''}"
-      ></mwc-textfield>
-      <mwc-select
-        @change="${this.handleMonth2}"
-        id="month2"
-        label="${this._('Month')}"
-        style="width: 6em;"
-        fixedMenuPosition
-      >${[...Array(13).keys()].map(
-        idx => html`
-          <mwc-list-item
-            value="${idx}"
-            ?selected="${
-              // eslint-disable-next-line eqeqeq
-              idx == (this.data.dateval[5] || 0)
-            }"
-          >
-            ${idx === 0 ? '' : idx}
-          </mwc-list-item>
-        `
-      )}
-      </mwc-select>
-      <mwc-select
-        @change="${this.handleDay2}"
-        id="day2"
-        label="${this._('Day')}"
-        style="width: 6em;"
-        fixedMenuPosition
-      >${[...Array(32).keys()].map(
-        idx => html`
-          <mwc-list-item
-            value="${idx}"
-            ?selected="${
-              // eslint-disable-next-line eqeqeq
-              idx == (this.data.dateval[4] || 0)
-            }"
-          >
-            ${idx === 0 ? '' : idx}
-          </mwc-list-item>
-        `
-      )}
-      </mwc-select>
+        <input
+          type="date"
+          id="input-date${n}"
+          style="visibility: hidden; position: absolute;"
+          @change="${n === 1 ? this.handleDate1 : this.handleDate2}"
+        />
 
-      <input
-        type="date"
-        id="input-date2"
-        style="visibility: hidden; position: absolute;"
-        @change="${this.handleDate2}"
-      >
-      </input>
-
-      <md-icon-button
-        aria-label="${this._('Select date')}"
-        ?disabled="${this.data.calendar !== 0}"
-        @click=${this._openDatePicker2}
-      >
-        <grampsjs-icon path="${mdiCalendar}" color="currentColor"></grampsjs-icon>
-      </md-icon-button>
+        <md-icon-button
+          aria-label="${this._('Select date')}"
+          ?disabled="${this.data.calendar !== 0}"
+          @click=${n === 1 ? this._openDatePicker1 : this._openDatePicker2}
+        >
+          <grampsjs-icon
+            path="${mdiCalendar}"
+            color="currentColor"
+          ></grampsjs-icon>
+        </md-icon-button>
       </span>
-    </p>
-      `
-          : ''
-      }
+    `
+  }
 
-      `
+  /* An empty first option, value '', so a month or day can be cleared again;
+     the handlers read it back as 0. */
+  // eslint-disable-next-line class-methods-use-this
+  _renderNumberOptions(count) {
+    return html`
+      <md-select-option value="">
+        <div slot="headline"></div>
+      </md-select-option>
+      ${[...Array(count).keys()].map(
+        i => html`
+          <md-select-option value="${i + 1}">
+            <div slot="headline">${i + 1}</div>
+          </md-select-option>
+        `
+      )}
+    `
   }
 
   _hasSecondDate() {
@@ -284,13 +255,18 @@ class GrampsjsFormSelectDate extends GrampsjsAppStateMixin(LitElement) {
 
   reset() {
     this.data = dataDefault
-    this.shadowRoot.querySelectorAll('mwc-textfield').forEach(element => {
+    this.shadowRoot
+      .querySelectorAll('md-outlined-text-field')
+      .forEach(element => {
+        // eslint-disable-next-line no-param-reassign
+        element.value = ''
+      })
+    this.shadowRoot.querySelectorAll('md-outlined-select').forEach(element => {
       // eslint-disable-next-line no-param-reassign
-      element.value = ''
-    })
-    this.shadowRoot.querySelectorAll('mwc-select').forEach(element => {
-      // eslint-disable-next-line no-param-reassign
-      element.value = 0
+      element.value =
+        element.classList.contains('month') || element.classList.contains('day')
+          ? ''
+          : '0'
     })
   }
 
