@@ -16,6 +16,7 @@ import {
   normalizeRect,
   isValidRect,
   apiVersionAtLeast,
+  taskPriorityStep,
 } from '../../src/util.js'
 
 // Helpers
@@ -394,5 +395,31 @@ describe('apiVersionAtLeast', () => {
 
   it('defaults patch to 0 when not specified', () => {
     expect(apiVersionAtLeast(dbInfo('3.9.0'), 3, 9)).to.be.true
+  })
+})
+
+describe('taskPriorityStep', () => {
+  it('puts priorities below 5 on High', () => {
+    expect(taskPriorityStep('1')).toBe('1')
+    expect(taskPriorityStep('4')).toBe('1')
+    expect(taskPriorityStep(3)).toBe('1')
+  })
+
+  it('puts 5 on Medium, however it is written', () => {
+    expect(taskPriorityStep('5')).toBe('5')
+    expect(taskPriorityStep(5)).toBe('5')
+    expect(taskPriorityStep('5.0')).toBe('5')
+  })
+
+  it('puts priorities above 5 on Low', () => {
+    expect(taskPriorityStep('6')).toBe('9')
+    expect(taskPriorityStep('9')).toBe('9')
+  })
+
+  it('returns nothing for a missing or non-numeric priority', () => {
+    expect(taskPriorityStep(undefined)).toBe('')
+    expect(taskPriorityStep(null)).toBe('')
+    expect(taskPriorityStep('')).toBe('')
+    expect(taskPriorityStep('high')).toBe('')
   })
 })

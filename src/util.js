@@ -123,6 +123,29 @@ export function reportSelectItemValue(optionString) {
   return parts[0].replace(/:\s*$/, '')
 }
 
+/**
+ * Returns the step a task priority is shown on: '1' (High), '5' (Medium) or
+ * '9' (Low). Gramps priorities run 1 (high) to 9 (low): below 5 is High, 5 is
+ * Medium, above 5 is Low. Returns '' when there is no numeric priority.
+ */
+export function taskPriorityStep(priority) {
+  if (
+    priority === undefined ||
+    priority === null ||
+    `${priority}`.trim() === ''
+  ) {
+    return ''
+  }
+  const value = Number(priority)
+  if (Number.isNaN(value)) {
+    return ''
+  }
+  if (value < 5) {
+    return '1'
+  }
+  return value === 5 ? '5' : '9'
+}
+
 export function familyTitleFromProfile(familyProfile) {
   if (!familyProfile.father && !familyProfile.mother) {
     return ''

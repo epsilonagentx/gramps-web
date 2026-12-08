@@ -9,7 +9,7 @@ import '../components/GrampsjsFormString.js'
 import '../components/GrampsjsFormPrivate.js'
 import {GrampsjsViewNewSource} from './GrampsjsViewNewSource.js'
 
-import {makeHandle, fireEvent} from '../util.js'
+import {makeHandle, fireEvent, taskPriorityStep} from '../util.js'
 
 const dataDefault = {
   _class: 'Source',
@@ -33,14 +33,10 @@ export class GrampsjsViewNewTask extends GrampsjsViewNewSource {
   }
 
   renderContent() {
-    const priority = Number(
+    const priorityStep = taskPriorityStep(
       this.data.attribute_list.filter(att => att.type === 'Priority')[0]
         ?.value ?? 5
     )
-    // Gramps priorities run 1 (high) to 9 (low); the form offers three steps.
-    let priorityStep = '5'
-    if (priority < 4) priorityStep = '1'
-    else if (priority > 5) priorityStep = '9'
     return html`
       <h2>${this._('New Task')}</h2>
 

@@ -24,7 +24,7 @@ import './GrampsjsNoteContent.js'
 import './GrampsjsConnectedNote.js'
 import './GrampsjsBreadcrumbs.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
-import {debounce, fireEvent} from '../util.js'
+import {debounce, fireEvent, taskPriorityStep} from '../util.js'
 
 export class GrampsjsTask extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
@@ -289,17 +289,8 @@ export class GrampsjsTask extends GrampsjsAppStateMixin(LitElement) {
       ?.value
   }
 
-  // The select offers three steps; any stored Gramps priority (1 high to 9
-  // low) lands on one of them: below 5 High, 5 Medium, above 5 Low.
   get _priorityStep() {
-    const prio = Number(this._priority)
-    if (this._priority === undefined || Number.isNaN(prio)) {
-      return ''
-    }
-    if (prio < 5) {
-      return '1'
-    }
-    return prio === 5 ? '5' : '9'
+    return taskPriorityStep(this._priority)
   }
 
   _handleEditGallery() {

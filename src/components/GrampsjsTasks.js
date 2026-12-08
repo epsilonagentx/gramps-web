@@ -27,7 +27,7 @@ import './GrampsjsTagsSmall.js'
 import './GrampsjsIcon.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
-import {clickKeyHandler, fireEvent} from '../util.js'
+import {clickKeyHandler, fireEvent, taskPriorityStep} from '../util.js'
 
 class GrampsjsTasks extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
@@ -387,14 +387,8 @@ class GrampsjsTasks extends GrampsjsAppStateMixin(LitElement) {
   // eslint-disable-next-line class-methods-use-this
   _priorityIcon(priority, handle) {
     const id = `priority-icon-${handle}`
-    let label = ''
-    if (priority > 5) {
-      label = 'Low'
-    } else if (priority === '5') {
-      label = 'Medium'
-    } else if (priority < 5) {
-      label = 'High'
-    } else {
+    const label = {1: 'High', 5: 'Medium', 9: 'Low'}[taskPriorityStep(priority)]
+    if (!label) {
       return ''
     }
     const icons = {
