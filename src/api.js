@@ -1123,6 +1123,7 @@ export async function apiPutPostDelete(
   {isJson = true, dbChanged = true, requireFresh = false, skipAuth = false} = {}
 ) {
   let resJson
+  let resText = ''
   let status
   try {
     let headers = {}
@@ -1145,8 +1146,11 @@ export async function apiPutPostDelete(
       headers,
       body: isJson ? JSON.stringify(payload) : payload,
     })
+    // Some endpoints answer with plain text (text recognition, for one), so
+    // keep the body as text alongside the parsed JSON.
+    resText = await resp.text()
     try {
-      resJson = await resp.json()
+      resJson = JSON.parse(resText)
     } catch (error) {
       resJson = {}
     }
@@ -1178,6 +1182,7 @@ export async function apiPutPostDelete(
     }
     return {
       data: resJson,
+      text: resText,
       total_count: resp.headers.get('X-Total-Count'),
       etag: resp.headers.get('ETag'),
     }

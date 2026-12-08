@@ -5,6 +5,7 @@ import {
   apiRegisterUser,
   apiResetPassword,
   apiGetOIDCConfig,
+  apiPutPostDelete,
   Auth,
   createFirstTree,
   updateTaskStatus,
@@ -60,6 +61,86 @@ describe('apiGet authentication', () => {
 
     expect(result.error).toBeDefined()
     expect(result.error).to.be.a('string')
+  })
+})
+
+describe('apiPutPostDelete response body', () => {
+  const respond = (status, body) =>
+    vi.stubGlobal(
+      'fetch',
+      vi.fn().mockResolvedValue({
+        status,
+        statusText: '',
+        text: () => Promise.resolve(body),
+        headers: {get: () => null},
+      })
+    )
+
+  afterEach(() => {
+    vi.unstubAllGlobals()
+  })
+
+  it('parses a JSON body into data and keeps the text', async () => {
+    respond(201, '{"a": 1}')
+    const result = await apiPutPostDelete(
+      null,
+      'POST',
+      '/api/x/',
+      {},
+      {
+        skipAuth: true,
+        dbChanged: false,
+      }
+    )
+    expect(result.data).toEqual({a: 1})
+    expect(result.text).toBe('{"a": 1}')
+  })
+
+  it('keeps a plain-text body as text', async () => {
+    respond(201, 'Recognised text')
+    const result = await apiPutPostDelete(
+      null,
+      'POST',
+      '/api/x/',
+      {},
+      {
+        skipAuth: true,
+        dbChanged: false,
+      }
+    )
+    expect(result.data).toEqual({})
+    expect(result.text).toBe('Recognised text')
+  })
+
+  it('treats an empty body as empty data', async () => {
+    respond(201, '')
+    const result = await apiPutPostDelete(
+      null,
+      'POST',
+      '/api/x/',
+      {},
+      {
+        skipAuth: true,
+        dbChanged: false,
+      }
+    )
+    expect(result.data).toEqual({})
+    expect(result.text).toBe('')
+  })
+
+  it('reads the error message from a JSON error body', async () => {
+    respond(400, '{"error": {"message": "Bad input"}}')
+    const result = await apiPutPostDelete(
+      null,
+      'POST',
+      '/api/x/',
+      {},
+      {
+        skipAuth: true,
+        dbChanged: false,
+      }
+    )
+    expect(result.error).toBe('Bad input')
   })
 })
 

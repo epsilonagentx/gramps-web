@@ -315,16 +315,26 @@ export class GrampsjsTextRecognition extends GrampsjsAppStateMixin(LitElement) {
         })
       }
     } else {
-      // eagerly executed task
-      this._string = data.data || ''
+      // eagerly executed task: the recognised text comes back as plain text
+      this._string = data.text || ''
       prog.setComplete()
     }
   }
 
   _handleTaskComplete(e) {
     const {status} = e.detail
-    const result = JSON.parse(status.result || {})
-    this._string = result || ''
+    // The indicator also reports completion of a run that answered directly;
+    // that carries no result, and the text is already shown.
+    if (!status?.result) {
+      return
+    }
+    let result
+    try {
+      result = JSON.parse(status.result)
+    } catch (error) {
+      result = status.result
+    }
+    this._string = typeof result === 'string' ? result : ''
   }
 
   async _handleSaveAsNote() {
