@@ -87,8 +87,12 @@ export class GrampsjsFilterYears extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _checkValid() {
+    // The fields hold strings; compare them as numbers, or "999" would come
+    // after "1800".
     const isValid =
-      !!this._yearFrom && !!this._yearUntil && this._yearUntil >= this._yearFrom
+      !!this._yearFrom &&
+      !!this._yearUntil &&
+      Number(this._yearUntil) >= Number(this._yearFrom)
     if (isValid) {
       this.applyFilter()
     }
