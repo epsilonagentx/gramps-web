@@ -3,7 +3,8 @@ Form for adding a new event reference
 */
 
 import {html} from 'lit'
-import '@material/mwc-select'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
 
 import './GrampsjsFormSelectDate.js'
 import './GrampsjsFormSelectObjectList.js'
@@ -64,24 +65,19 @@ class GrampsjsFormEditCitationDetails extends GrampsjsObjectForm {
       </p>
 
       <h4 class="label">${this._('Confidence')}</h4>
-      <mwc-select
+      <md-outlined-select
         id="select-confidence"
+        .value="${String(this.data.confidence ?? 2)}"
         @change="${this.handleConfidence}"
-        fixedMenuPosition
       >
         ${Object.keys(confidence).map(
           conf => html`
-            <mwc-list-item
-              value="${conf}"
-              ?selected="${
-                // eslint-disable-next-line eqeqeq
-                conf == this.data.confidence
-              }"
-              >${this._(confidence[conf])}</mwc-list-item
-            >
+            <md-select-option value="${conf}">
+              <div slot="headline">${this._(confidence[conf])}</div>
+            </md-select-option>
           `
         )}
-      </mwc-select>
+      </md-outlined-select>
     `
   }
 

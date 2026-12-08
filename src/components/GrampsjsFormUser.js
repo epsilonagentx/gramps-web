@@ -3,8 +3,8 @@ Element for selecting a Gramps type
 */
 
 import {html, css, LitElement} from 'lit'
-import '@material/mwc-textfield'
-import '@material/mwc-select'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
 
 import {sharedStyles} from '../SharedStyles.js'
 import './GrampsjsFormString.js'
@@ -26,10 +26,6 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
     return [
       sharedStyles,
       css`
-        mwc-textfield.fullwidth {
-          width: 100%;
-        }
-
         .hide {
           display: none;
         }
@@ -103,11 +99,11 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
           value="${this.data.email || ''}"
         ></grampsjs-form-string>
       </p>
-      <p>
-        <mwc-select
-          fixedMenuPosition
-          @selected="${this._handleRoleChange}"
+      <div>
+        <md-outlined-select
+          @change="${this._handleRoleChange}"
           id="role"
+          .value="${String(this.data.role ?? 0)}"
           style="width: 100%;"
         >
           ${Object.keys(userRoles)
@@ -116,17 +112,13 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
             .filter(x => x <= 4 || this.ismulti)
             .map(
               role => html`
-                <mwc-list-item
-                  value="${role}"
-                  ?selected="${this.data.role === undefined
-                    ? role === 0
-                    : role === this.data.role}"
-                  >${this._(userRoles[role])}
-                </mwc-list-item>
+                <md-select-option value="${role}">
+                  <div slot="headline">${this._(userRoles[role])}</div>
+                </md-select-option>
               `
             )}
-        </mwc-select>
-      </p>
+        </md-outlined-select>
+      </div>
     `
   }
 
@@ -144,11 +136,7 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _handleRoleChange(e) {
-    const i = e.detail.index
-    const roleKeys = Object.keys(userRoles)
-      .map(Number)
-      .sort((a, b) => a - b)
-    const role = roleKeys[i]
+    const role = Number(e.target.value)
     this.data = {...this.data, role}
     this._checkFormValid()
   }
