@@ -1,5 +1,7 @@
 import {html, LitElement, css} from 'lit'
-import '@material/mwc-select'
+import '@material/web/button/filled-button.js'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {sharedStyles} from '../SharedStyles.js'
 
@@ -186,6 +188,10 @@ export class GrampsjsTextRecognition extends GrampsjsAppStateMixin(LitElement) {
     return [
       sharedStyles,
       css`
+        .language {
+          margin: 1em 0;
+        }
+
         .result {
           font-family: var(
             --grampsjs-note-font-family,
@@ -219,29 +225,28 @@ export class GrampsjsTextRecognition extends GrampsjsAppStateMixin(LitElement) {
 
   render() {
     return html`
-      <p>
-        <mwc-select
-          outlined
+      <div class="language">
+        <md-outlined-select
           label="${this._('Language')}"
           @change="${this._handleLangChange}"
         >
           ${this.languages.map(
             lang => html`
-              <mwc-list-item
+              <md-select-option
                 value="${lang}"
-                ?selected=${lang === this.options.lang}
-                >${tesseractLanguages[lang] || lang}</mwc-list-item
+                ?selected="${lang === this.options.lang}"
               >
+                <div slot="headline">${tesseractLanguages[lang] || lang}</div>
+              </md-select-option>
             `
           )}
-        </mwc-select>
-      </p>
+        </md-outlined-select>
+      </div>
       <p>
-        <mwc-button
-          raised
+        <md-filled-button
           @click="${this._handleRun}"
           ?disabled="${this._isDisabled()}"
-          >${this._('Run')}</mwc-button
+          >${this._('Run')}</md-filled-button
         >
         <grampsjs-task-progress-indicator
           id="indicator-ocr"
@@ -257,8 +262,8 @@ export class GrampsjsTextRecognition extends GrampsjsAppStateMixin(LitElement) {
       ${this._string && this.appState.permissions.canEdit
         ? html`
             <p>
-              <mwc-button raised @click="${this._handleSaveAsNote}"
-                >${this._('Save as Note')}</mwc-button
+              <md-filled-button @click="${this._handleSaveAsNote}"
+                >${this._('Save as Note')}</md-filled-button
               >
             </p>
           `

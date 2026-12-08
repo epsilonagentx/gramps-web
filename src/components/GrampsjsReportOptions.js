@@ -1,7 +1,7 @@
 import {LitElement, css, html} from 'lit'
-import '@material/mwc-select'
-import '@material/mwc-textfield'
-import '@material/mwc-list/mwc-list-item'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
+import '@material/web/textfield/outlined-text-field.js'
 import '@material/web/switch/switch'
 
 import {sharedStyles} from '../SharedStyles.js'
@@ -37,8 +37,8 @@ export class GrampsjsReportOptions extends GrampsjsAppStateMixin(LitElement) {
           vertical-align: middle;
         }
 
-        mwc-textfield,
-        mwc-select {
+        md-outlined-text-field,
+        md-outlined-select {
           min-width: 20em;
           max-width: 100%;
         }
@@ -129,15 +129,16 @@ export class GrampsjsReportOptions extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _renderArrayOption(key) {
+    const selected = this._selectedValue(key)
     return html`
       <div class="option">
         <span class="label">${this._(this.optionsHelp[key][1]) || key}</span>
         <span class="form">
-          <mwc-select id="${key}" @change="${this._handleSelect}">
+          <md-outlined-select id="${key}" @change="${this._handleSelect}">
             ${this.optionsHelp[key][2].map(item =>
-              this._renderSelectItem(item, this.optionsDict[key])
+              this._renderSelectItem(item, selected)
             )}
-          </mwc-select>
+          </md-outlined-select>
         </span>
       </div>
     `
@@ -150,28 +151,41 @@ export class GrampsjsReportOptions extends GrampsjsAppStateMixin(LitElement) {
       <div class="option">
         <span class="label">${label}</span>
         <span class="form">
-          <mwc-textfield
+          <md-outlined-text-field
             @input="${this._handleText}"
             id="${key}"
             .value="${String(this._options[key] ?? '')}"
-            helper="${this._(helper)}"
-            helperPersistent
+            supporting-text="${this._(helper)}"
             type="${helper.includes('A number') ? 'number' : 'text'}"
-          ></mwc-textfield>
+          ></md-outlined-text-field>
         </span>
       </div>
     `
   }
 
-  // eslint-disable-next-line class-methods-use-this
-  _renderSelectItem(key, value) {
+  // The item shown at first: the one matching the report's default, or PDF
+  // where the list offers it; the last match wins.
+  _selectedValue(key) {
+    const value = `${this.optionsDict[key]}`
+    return this.optionsHelp[key][2]
+      .map(item => reportSelectItemValue(item))
+      .reduce(
+        (selected, itemValue) =>
+          itemValue === value || itemValue === 'pdf' ? itemValue : selected,
+        ''
+      )
+  }
+
+  _renderSelectItem(key, selected) {
     const itemValue = reportSelectItemValue(key)
-    const selected = itemValue === `${value}` || itemValue === 'pdf'
     const label = reportSelectItemLabel(key, item => this._(item))
     return html`
-      <mwc-list-item value="${itemValue}" ?selected=${selected}
-        >${label}</mwc-list-item
+      <md-select-option
+        value="${itemValue}"
+        ?selected="${itemValue === selected}"
       >
+        <div slot="headline">${label}</div>
+      </md-select-option>
     `
   }
 

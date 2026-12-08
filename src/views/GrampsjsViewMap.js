@@ -1,5 +1,4 @@
 import {html, css} from 'lit'
-import '@material/mwc-textfield'
 
 import {GrampsjsView} from './GrampsjsView.js'
 import '../components/GrampsjsMap.js'

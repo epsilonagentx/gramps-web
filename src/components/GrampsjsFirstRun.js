@@ -1,7 +1,7 @@
 import {html, css, LitElement} from 'lit'
 
-import '@material/mwc-button'
-import '@material/mwc-textfield'
+import '@material/web/button/filled-button.js'
+import '@material/web/textfield/outlined-text-field.js'
 import '@material/mwc-circular-progress'
 
 import {mdiCheckCircle} from '@mdi/js'
@@ -47,7 +47,7 @@ class GrampsjsFirstRun extends GrampsjsAppStateMixin(LitElement) {
           padding: 3em 1.5em;
         }
 
-        mwc-textfield {
+        md-outlined-text-field {
           width: 100%;
           margin-bottom: 0.7em;
         }
@@ -129,40 +129,33 @@ class GrampsjsFirstRun extends GrampsjsAppStateMixin(LitElement) {
 
           <p>${this._('Enter the details for the admin user.')}</p>
 
-          <mwc-textfield
+          <md-outlined-text-field
             @input="${this.checkValidity}"
-            outlined
             required
-            autocapitalize="off"
             id="username"
             label="${this._('Username')}"
             type="text"
-          ></mwc-textfield>
-          <mwc-textfield
+          ></md-outlined-text-field>
+          <md-outlined-text-field
             @input="${this.checkValidity}"
-            outlined
             required
-            autocapitalize="off"
             id="password"
             label="${this._('Password')}"
             type="password"
-          ></mwc-textfield>
-          <mwc-textfield
+          ></md-outlined-text-field>
+          <md-outlined-text-field
             @input="${this.checkValidity}"
-            outlined
             required
-            autocapitalize="off"
             id="email"
             label="${this._('E-mail')}"
             type="email"
-          ></mwc-textfield>
-          <mwc-textfield
+          ></md-outlined-text-field>
+          <md-outlined-text-field
             @input="${this.checkValidity}"
-            outlined
             id="full_name"
             label="${this._('Full Name')}"
             type="text"
-          ></mwc-textfield>
+          ></md-outlined-text-field>
 
           ${this._tree
             ? ''
@@ -173,13 +166,12 @@ class GrampsjsFirstRun extends GrampsjsAppStateMixin(LitElement) {
                     'Choose a name for your family tree. You can change this later.'
                   )}
                 </p>
-                <mwc-textfield
-                  outlined
+                <md-outlined-text-field
                   id="tree_name"
                   label="${this._('Tree name')}"
                   type="text"
                   value="${this._('My Family Tree')}"
-                ></mwc-textfield>
+                ></md-outlined-text-field>
               `}
           ${this._tree
             ? ''
@@ -204,63 +196,55 @@ class GrampsjsFirstRun extends GrampsjsAppStateMixin(LitElement) {
                   )}
                 </p>
 
-                <mwc-textfield
+                <md-outlined-text-field
                   @input="${this.checkValidity}"
-                  outlined
                   id="email_host"
                   label="${this._('SMTP host')}"
                   type="text"
-                ></mwc-textfield>
-                <mwc-textfield
+                ></md-outlined-text-field>
+                <md-outlined-text-field
                   @input="${this.checkValidity}"
-                  outlined
                   id="email_port"
                   label="${this._('SMTP port')}"
                   type="text"
                   pattern="[0-9]+"
-                ></mwc-textfield>
-                <mwc-textfield
+                ></md-outlined-text-field>
+                <md-outlined-text-field
                   @input="${this.checkValidity}"
-                  outlined
                   id="email_user"
                   label="${this._('SMTP user')}"
                   type="text"
-                ></mwc-textfield>
-                <mwc-textfield
+                ></md-outlined-text-field>
+                <md-outlined-text-field
                   @input="${this.checkValidity}"
-                  outlined
                   id="email_pw"
                   label="${this._('SMTP password')}"
                   type="password"
-                ></mwc-textfield>
-                <mwc-textfield
+                ></md-outlined-text-field>
+                <md-outlined-text-field
                   @input="${this.checkValidity}"
-                  outlined
                   id="email_from"
                   label="${this._('From address')}"
                   type="email"
-                ></mwc-textfield>
-                <mwc-textfield
+                ></md-outlined-text-field>
+                <md-outlined-text-field
                   @input="${this.checkValidity}"
-                  outlined
                   id="base_url"
                   label="${this._('Gramps Web base URL')}"
                   type="url"
                   placeholder="https://grampsweb.mydomain.com"
-                ></mwc-textfield>
+                ></md-outlined-text-field>
               `}
 
           <h3>${this._('Submit')}</h3>
 
-          <mwc-button
-            raised
-            label="${this._('Submit')}"
+          <md-filled-button
             type="submit"
             @click="${this._submit}"
             ?disabled=${this.stateUser !== STATE_READY &&
             this.stateUser !== STATE_ERROR}
+            >${this._('Submit')}</md-filled-button
           >
-          </mwc-button>
 
           <p>
             ${this._showProgress(
@@ -291,18 +275,26 @@ class GrampsjsFirstRun extends GrampsjsAppStateMixin(LitElement) {
               ? 'visible'
               : 'hidden'};"
           >
-            <mwc-button
-              raised
-              label="${this._('Start')}"
+            <md-filled-button
               type="submit"
               id="start-btn"
               @click="${this._done}"
+              >${this._('Start')}</md-filled-button
             >
-            </mwc-button>
           </div>
         </div>
       </div>
     `
+  }
+
+  // md-outlined-text-field does not pass autocapitalize on to its input, and
+  // a phone keyboard would otherwise capitalise the username.
+  async firstUpdated() {
+    const field = this.renderRoot.querySelector('#username')
+    await field?.updateComplete
+    field?.renderRoot
+      ?.querySelector('input')
+      ?.setAttribute('autocapitalize', 'off')
   }
 
   // eslint-disable-next-line class-methods-use-this

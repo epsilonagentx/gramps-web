@@ -1,6 +1,5 @@
 import {LitElement, css, html} from 'lit'
-import '@material/mwc-button'
-import '@material/mwc-textfield'
+import '@material/web/textfield/outlined-text-field.js'
 
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
@@ -52,22 +51,22 @@ export class GrampsjsFilterYears extends GrampsjsAppStateMixin(LitElement) {
   render() {
     return html`
       <h3>${this._(this.label)}</h3>
-      <mwc-textfield
+      <md-outlined-text-field
         type="number"
         max="${new Date().getFullYear()}"
         label="${this._('between')}"
         id="year_from"
         value="${this._yearFrom}"
         @input="${debounce(() => this._handleYearFrom(), 1000)}"
-      ></mwc-textfield>
-      <mwc-textfield
+      ></md-outlined-text-field>
+      <md-outlined-text-field
         type="number"
         max="${new Date().getFullYear()}"
         label="${this._('and')}"
         id="year_until"
         value="${this._yearUntil}"
         @input="${debounce(() => this._handleYearUntil(), 1000)}"
-      ></mwc-textfield>
+      ></md-outlined-text-field>
     `
   }
 

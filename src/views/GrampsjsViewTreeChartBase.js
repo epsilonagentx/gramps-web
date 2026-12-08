@@ -1,8 +1,9 @@
 import {css, html} from 'lit'
 import {map} from 'lit/directives/map.js'
 
-import '@material/mwc-textfield'
-import '@material/mwc-select'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
+import '@material/web/textfield/outlined-text-field.js'
 import '@material/web/dialog/dialog.js'
 import '@material/web/button/text-button.js'
 import '@material/web/fab/fab.js'
@@ -133,7 +134,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
           --md-icon-button-icon-size: var(--grampsjs-icon-size, 20px);
         }
 
-        #menu-controls mwc-textfield {
+        #menu-controls md-outlined-text-field {
           width: 6em;
         }
       `,
@@ -445,12 +446,12 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
                 ? html` <tr>
                     <td>${this._('Max Ancestor Generations')}</td>
                     <td>
-                      <mwc-textfield
-                        value=${this.nAnc}
+                      <md-outlined-text-field
+                        .value=${String(this.nAnc)}
                         type="number"
                         min="1"
                         @change=${this._handleChangeAnc}
-                      ></mwc-textfield>
+                      ></md-outlined-text-field>
                     </td>
                   </tr>`
                 : ''
@@ -460,12 +461,12 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
             <tr>
               <td>${this._('Max Descendant Generations')}</td>
               <td>
-                <mwc-textfield
-                  value=${this.nDesc}
+                <md-outlined-text-field
+                  .value=${String(this.nDesc)}
                   type="number"
                   min="0"
                   @change=${this._handleChangeDesc}
-                ></mwc-textfield>
+                ></md-outlined-text-field>
               </td>
             </tr>
           `
@@ -476,12 +477,12 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
             <tr>
               <td>${this._('Max Degree of Separation')}</td>
               <td>
-                <mwc-textfield
-                  value=${this.nAnc}
+                <md-outlined-text-field
+                  .value=${String(this.nAnc)}
                   type="number"
                   min="0"
                   @change=${this._handleChangeAnc}
-                ></mwc-textfield>
+                ></md-outlined-text-field>
               </td>
             </tr>
           `
@@ -492,13 +493,12 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
             <tr>
               <td>${this._('Max Number of Images displayed')}</td>
               <td>
-                <mwc-textfield
-                  value=${this.nMaxImages}
+                <md-outlined-text-field
+                  .value=${String(this.nMaxImages)}
                   type="number"
                   min="0"
-                  size="5"
                   @change=${this._handleChangeMaxImages}
-                ></mwc-textfield>
+                ></md-outlined-text-field>
               </td>
             </tr>
           `
@@ -507,20 +507,18 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
               <tr>
                 <td>${this._('Name Display Format')}</td>
                 <td>
-                    <mwc-select
-                      fixedMenuPosition
+                    <md-outlined-select
                       id="name-display-format"
+                      .value=${this.nameDisplayFormat}
                       @change=${this._handleChangeNameDisplayFormat}
                     >
                       ${map(
                         Object.values(chartNameDisplayFormat),
-                        i => html` <mwc-list-item
-                          value="${i}"
-                          ?selected="${i === this.nameDisplayFormat}"
-                          >${this._(i)}</mwc-list-item
-                        >`
+                        i => html`<md-select-option value="${i}">
+                          <div slot="headline">${this._(i)}</div>
+                        </md-select-option>`
                       )}
-                    </mwc-select>
+                    </md-outlined-select>
                 </td>
               </tr>
             </table>
