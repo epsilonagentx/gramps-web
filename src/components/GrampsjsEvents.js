@@ -9,6 +9,9 @@ import {
   eventTypeIconPath,
 } from '../util.js'
 import {renderIcon} from '../objectRender.js'
+import {mdiChevronDown, mdiChevronUp} from '@mdi/js'
+import '@material/web/button/text-button.js'
+import './GrampsjsIcon.js'
 import './GrampsjsFormSelectObject.js'
 import './GrampsjsFormEventRef.js'
 import './GrampsjsFormNewEvent.js'
@@ -40,6 +43,10 @@ export class GrampsjsEvents extends GrampsjsEditableList {
         span[slot='supporting-text'] {
           font-variant-numeric: tabular-nums;
         }
+
+        .show-more {
+          margin-top: 8px;
+        }
       `,
     ]
   }
@@ -53,6 +60,10 @@ export class GrampsjsEvents extends GrampsjsEditableList {
       sorted: {type: Boolean},
       hideAge: {type: Boolean},
       defaultRole: {type: String},
+      // Longest list shown before the rest sits behind "Show more"; 0 shows
+      // every row.
+      limit: {type: Number},
+      _showAll: {state: true},
     }
   }
 
@@ -68,6 +79,37 @@ export class GrampsjsEvents extends GrampsjsEditableList {
     this.hasShare = true
     this.hasReorder = true
     this.defaultRole = 'Primary'
+    this.limit = 0
+    this._showAll = false
+  }
+
+  get _isTruncated() {
+    return !this.edit && this.limit > 0 && this.data.length > this.limit
+  }
+
+  render() {
+    return html`
+      ${super.render()}
+      ${this._isTruncated
+        ? html`
+            <md-text-button
+              class="show-more"
+              trailing-icon
+              @click="${() => {
+                this._showAll = !this._showAll
+              }}"
+            >
+              <grampsjs-icon
+                slot="icon"
+                .path="${this._showAll ? mdiChevronUp : mdiChevronDown}"
+                height="20"
+                color="currentColor"
+              ></grampsjs-icon>
+              ${this._showAll ? this._('Show less') : this._('Show more')}
+            </md-text-button>
+          `
+        : ''}
+    `
   }
 
   row(obj, i) {
@@ -173,12 +215,14 @@ export class GrampsjsEvents extends GrampsjsEditableList {
   // }
 
   sortData(dataCopy) {
-    if (!this.sorted) {
-      return dataCopy
-    }
-    return dataCopy.sort(
-      (a, b) => (a?.date?.sortval || 0) - (b?.date?.sortval || 0)
-    )
+    const sortedData = this.sorted
+      ? dataCopy.sort(
+          (a, b) => (a?.date?.sortval || 0) - (b?.date?.sortval || 0)
+        )
+      : dataCopy
+    return this._isTruncated && !this._showAll
+      ? sortedData.slice(0, this.limit)
+      : sortedData
   }
 
   _handleShare() {

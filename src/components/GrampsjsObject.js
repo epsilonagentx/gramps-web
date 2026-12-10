@@ -745,6 +745,7 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
         return html`<grampsjs-events
           useSummary
           sorted
+          limit="20"
           .appState="${this.appState}"
           .data=${this.data?.extended?.backlinks?.event}
           .profile=${this.data?.profile?.references?.event}
