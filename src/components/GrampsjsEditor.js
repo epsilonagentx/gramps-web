@@ -187,6 +187,12 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       iconButtonColorStyles,
       css`
+        /* Without a minimum the dialog shrinks to the narrowest thing in it
+           and a URL truncates. */
+        md-dialog {
+          min-width: min(560px, 95vw);
+        }
+
         .note {
           font-family: var(
             --grampsjs-note-font-family,
