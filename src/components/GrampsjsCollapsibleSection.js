@@ -59,7 +59,7 @@ export class GrampsjsCollapsibleSection extends LitElement {
 
       .title {
         grid-area: title;
-        font-size: 1.5em;
+        font-size: 18px;
         font-weight: 500;
       }
 
