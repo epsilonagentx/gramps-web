@@ -78,10 +78,45 @@ export class GrampsjsViewMediaObjects extends GrampsjsViewObjectsBase {
         }
 
         .tile {
+          position: relative;
           cursor: pointer;
           border-radius: 6px;
           overflow: hidden;
           aspect-ratio: 1;
+        }
+
+        .tile:focus-visible {
+          outline: 2px solid var(--mdc-theme-primary);
+          outline-offset: -2px;
+        }
+
+        .tile-title {
+          position: absolute;
+          left: 0;
+          right: 0;
+          bottom: 0;
+          padding: 28px 10px 8px;
+          background: linear-gradient(transparent, rgba(0, 0, 0, 0.7));
+          color: #fff;
+          font-size: 13px;
+          line-height: 1.3;
+          overflow: hidden;
+          text-overflow: ellipsis;
+          white-space: nowrap;
+          opacity: 0;
+          transition: opacity 0.15s ease;
+          pointer-events: none;
+        }
+
+        .tile:hover .tile-title,
+        .tile:focus-visible .tile-title {
+          opacity: 1;
+        }
+
+        @media (hover: none) {
+          .tile-title {
+            display: none;
+          }
         }
 
         .tile grampsjs-img {
@@ -387,15 +422,22 @@ export class GrampsjsViewMediaObjects extends GrampsjsViewObjectsBase {
       return ''
     }
     return html`
-      <div class="tile">
+      <div
+        class="tile"
+        role="button"
+        tabindex="0"
+        aria-label="${row.desc || row.gramps_id}"
+        @click="${() => this._handleImageClick(row)}"
+        @keydown="${clickKeyHandler}"
+      >
         <grampsjs-img
           handle="${row.handle}"
           size="300"
           square
           mime="${row.mime}"
           checksum="${row.checksum}"
-          @click="${() => this._handleImageClick(row)}"
         ></grampsjs-img>
+        <div class="tile-title">${row.desc || row.gramps_id}</div>
       </div>
     `
   }
