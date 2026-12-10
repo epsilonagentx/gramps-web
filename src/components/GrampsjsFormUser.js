@@ -109,7 +109,7 @@ class GrampsjsFormUser extends GrampsjsAppStateMixin(LitElement) {
           ${Object.keys(userRoles)
             .map(Number)
             .sort((a, b) => a - b)
-            .filter(x => x <= 4 || this.ismulti)
+            .filter(x => x <= 4 || this.ismulti || x === this.data.role)
             .map(
               role => html`
                 <md-select-option value="${role}">
