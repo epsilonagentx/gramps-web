@@ -69,6 +69,13 @@ export const sharedStyles = css`
     --md-outlined-select-text-field-label-text-size: var(
       --grampsjs-body-font-size
     );
+    /* The options of a select open as menu items, which default to 56px rows
+       in 16px text: a Month or Day list then runs far off the screen. A
+       caller that sets its own height on a menu still wins. */
+    --md-menu-item-one-line-container-height: 40px;
+    --md-menu-item-top-space: 0px;
+    --md-menu-item-bottom-space: 0px;
+    --md-menu-item-label-text-size: var(--grampsjs-body-font-size);
     font-family: var(--grampsjs-body-font-family);
     --grampsjs-body-font-weight: 340;
     font-weight: var(--grampsjs-body-font-weight);

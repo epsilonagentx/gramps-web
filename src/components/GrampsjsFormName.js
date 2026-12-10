@@ -29,13 +29,14 @@ class GrampsjsFormName extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       iconButtonColorStyles,
       css`
-        .clear {
-          clear: both;
-          margin-bottom: 2.5em;
-        }
-
         .hide {
           display: none;
+        }
+
+        /* A rule only separates one surname block from the next, and only
+           while the blocks are showing their extra fields. */
+        hr {
+          margin: 1em 0;
         }
 
         md-icon-button {
@@ -128,8 +129,6 @@ class GrampsjsFormName extends GrampsjsAppStateMixin(LitElement) {
         ></grampsjs-form-string>
       </p>
 
-      <div class="clear"></div>
-
       <h4 class="label ${classMap({hide: !this.showMore})}">
         ${this._('Surnames')}
       </h4>
@@ -180,7 +179,13 @@ class GrampsjsFormName extends GrampsjsAppStateMixin(LitElement) {
             .typesLocale="${this.typesLocale}"
           >
           </grampsjs-form-surname>
-          <hr />
+          <hr
+            class="${classMap({
+              hide:
+                !this.showMore ||
+                i === (this.data.surname_list || [{}]).length - 1,
+            })}"
+          />
         `
       )}
       <p class="${classMap({hide: !this.showMore})}">
