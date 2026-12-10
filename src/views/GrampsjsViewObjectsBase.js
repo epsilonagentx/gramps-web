@@ -51,6 +51,12 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
           display: none;
         }
 
+        .empty {
+          padding: 48px 16px;
+          text-align: center;
+          color: var(--grampsjs-body-font-color-45);
+        }
+
         .viewbtn {
           display: flex;
           align-items: center;
@@ -171,6 +177,14 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
     return Math.min(960, Math.max(500, this._visibleColumns.length * 160))
   }
 
+  // True once a fetch has come back with no rows, so the page does not claim
+  // "No results" while the first request is still on its way.
+  get _isEmpty() {
+    return (
+      !this.loading && this._data.length === 0 && Number(this._totalCount) === 0
+    )
+  }
+
   get _tableData() {
     return this._data.map(row => this._visibleColumns.map(col => row[col.key]))
   }
@@ -198,6 +212,9 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
               @table:sort-changed="${this._handleTableSortChanged}"
               @selection:changed="${this._handleSelectionChanged}"
             ></grampsjs-table>
+            ${this._isEmpty
+              ? html`<div class="empty">${this._('No results')}</div>`
+              : ''}
           `}
       <grampsjs-pagination
         sticky
