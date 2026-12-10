@@ -20,6 +20,7 @@ export class GrampsjsFormNewMedia extends GrampsjsNewMediaMixin(
       <h4 class="label">${this._('File')}</h4>
       <p>
         <grampsjs-form-upload
+          outlined
           preview
           id="upload"
           .appState="${this.appState}"

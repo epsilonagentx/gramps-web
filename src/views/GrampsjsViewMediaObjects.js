@@ -26,7 +26,7 @@ import '../components/GrampsjsFilterText.js'
 import '../components/GrampsjsFilterObjectType.js'
 import '../components/GrampsjsIcon.js'
 import '../components/GrampsjsTooltip.js'
-import '@material/web/select/filled-select'
+import '@material/web/select/outlined-select'
 import '@material/web/select/select-option'
 import '@material/web/iconbutton/icon-button.js'
 
@@ -56,9 +56,8 @@ export class GrampsjsViewMediaObjects extends GrampsjsViewObjectsBase {
           gap: 4px;
         }
 
-        .sort-control md-filled-select {
+        .sort-control md-outlined-select {
           min-width: 180px;
-          --md-filled-select-text-field-container-color: transparent;
         }
 
         grampsjs-filters {
@@ -337,7 +336,7 @@ export class GrampsjsViewMediaObjects extends GrampsjsViewObjectsBase {
     const isAscending = this._sort.startsWith('+')
     const iconColor = 'var(--grampsjs-color-icon-selected)'
     return html`
-      <md-filled-select
+      <md-outlined-select
         label="${this._('Sort by')}"
         @change="${this._handleSortKeyChange}"
       >
@@ -353,7 +352,7 @@ export class GrampsjsViewMediaObjects extends GrampsjsViewObjectsBase {
               </md-select-option>
             `
           )}
-      </md-filled-select>
+      </md-outlined-select>
       <md-icon-button
         id="btn-sort-direction"
         aria-label="${isAscending ? this._('Ascending') : this._('Descending')}"

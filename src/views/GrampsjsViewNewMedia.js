@@ -143,6 +143,7 @@ export class GrampsjsViewNewMedia extends GrampsjsNewMediaMixin(
     return html`
       <p>
         <grampsjs-form-upload
+          outlined
           id="upload"
           multiple
           .appState="${this.appState}"
