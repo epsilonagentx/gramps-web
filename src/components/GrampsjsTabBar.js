@@ -66,8 +66,9 @@ class GrampsjsTabBar extends GrampsjsAppStateMixin(LitElement) {
     const filteredTabKeys = Object.keys(currentTabs).filter(key =>
       this._permissionToSeeTab(this.appState.path.page, key)
     )
+    this._activeTabIndex = filteredTabKeys.indexOf(currentKey)
     return html`
-      <md-tabs .activeTabIndex=${filteredTabKeys.indexOf(currentKey)}>
+      <md-tabs>
         ${filteredTabKeys.map(
           key =>
             html`
@@ -78,6 +79,17 @@ class GrampsjsTabBar extends GrampsjsAppStateMixin(LitElement) {
         )}
       </md-tabs>
     `
+  }
+
+  /* The index is set once the tabs exist. Bound in the template it is applied
+     before the tab elements are added, and md-tabs ignores an index it has no
+     tab for: arriving on a page whose tab only shows once permissions load
+     left the first tab marked. */
+  updated() {
+    const tabs = this.shadowRoot.querySelector('md-tabs')
+    if (tabs && this._activeTabIndex >= 0) {
+      tabs.activeTabIndex = this._activeTabIndex
+    }
   }
 
   _permissionToSeeTab(page, key) {
