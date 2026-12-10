@@ -24,8 +24,8 @@ export class GrampsjsEvents extends GrampsjsEditableList {
       ...super.styles,
       css`
         md-list-item {
-          --md-list-item-top-space: 16px;
-          --md-list-item-bottom-space: 16px;
+          --md-list-item-top-space: 12px;
+          --md-list-item-bottom-space: 12px;
         }
 
         /* The age at the event, as a small pill rather than loose text. */

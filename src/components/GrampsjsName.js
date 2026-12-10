@@ -13,6 +13,11 @@ export class GrampsjsName extends GrampsjsAppStateMixin(LitElement) {
       css`
         h4 {
           clear: left;
+          margin: 0 0 8px;
+        }
+
+        dl {
+          margin-top: 0;
         }
       `,
     ]

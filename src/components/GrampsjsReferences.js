@@ -17,10 +17,6 @@ export class GrampsjsReferences extends GrampsjsEditableList {
         h4 {
           margin: 20px 0 4px;
         }
-
-        md-list {
-          padding: 0;
-        }
       `,
     ]
   }

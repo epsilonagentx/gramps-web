@@ -25,6 +25,11 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       personListItemStyles,
       css`
+        /* the section heading above the list already sets the spacing */
+        md-list {
+          padding: 0;
+        }
+
         md-list.activatable,
         md-list.activatable > * {
           --md-ripple-hover-opacity: 0;
