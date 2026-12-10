@@ -5,9 +5,9 @@ import '@material/web/button/text-button'
 import '@material/web/dialog/dialog'
 import '@material/web/list/list'
 import '@material/web/list/list-item'
-import '@material/web/select/filled-select'
+import '@material/web/select/outlined-select'
 import '@material/web/select/select-option'
-import '@material/web/textfield/filled-text-field'
+import '@material/web/textfield/outlined-text-field'
 
 import '../components/GrampsjsCollapsibleSection.js'
 import '../components/GrampsjsFormSelectObjectList.js'
@@ -78,17 +78,18 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
           align-items: start;
         }
 
-        .tree-preferences md-filled-select {
+        .tree-preferences md-outlined-select {
           width: 100%;
+          max-width: 260px;
         }
 
         .profile-field {
           display: flex;
-          align-items: end;
+          align-items: center;
           gap: 8px;
         }
 
-        .profile-field md-filled-text-field {
+        .profile-field md-outlined-text-field {
           flex: 1;
         }
       `,
@@ -191,7 +192,7 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
 
   renderLangSelect() {
     return html`
-      <md-filled-select
+      <md-outlined-select
         id="select-language"
         label="${this._langLoading
           ? this._('Loading items...')
@@ -209,7 +210,7 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
           `,
           this
         )}
-      </md-filled-select>
+      </md-outlined-select>
     `
   }
 
@@ -241,6 +242,20 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
     }
   }
 
+  updated(changed) {
+    super.updated(changed)
+    if (changed.has('_translations') || changed.has('_langLoading')) {
+      // the options only exist after the translations arrive, and the select
+      // shows nothing unless its value is set once they are there
+      const select = this.renderRoot.querySelector('#select-language')
+      if (select && !this._langLoading) {
+        requestAnimationFrame(() => {
+          select.value = this.appState.settings.lang
+        })
+      }
+    }
+  }
+
   async _fetchDataLang() {
     this.loading = true
     this._langLoading = true
@@ -260,7 +275,7 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
   renderThemeSelect() {
     const theme = this.appState.settings.theme ?? 'system'
     return html`
-      <md-filled-select
+      <md-outlined-select
         id="select-theme"
         label="${this._('Theme')}"
         @change="${this._handleThemeSelected}"
@@ -274,7 +289,7 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
         <md-select-option value="dark" ?selected="${theme === 'dark'}"
           >${this._('Dark')}</md-select-option
         >
-      </md-filled-select>
+      </md-outlined-select>
     `
   }
 
@@ -297,7 +312,7 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
       this.appState.settings.treeDefaultView ?? DEFAULT_TREE_VIEW
     return html`
       <div class="tree-preferences">
-        <md-filled-select
+        <md-outlined-select
           id="tree-default-view"
           label="${this._('Default family tree view')}"
           @change=${this._handleDefaultTreeViewChange}
@@ -312,7 +327,7 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
               </md-select-option>
             `
           )}
-        </md-filled-select>
+        </md-outlined-select>
       </div>
     `
   }
@@ -341,11 +356,11 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
   renderChangeUsername() {
     return html`
       <p class="profile-field">
-        <md-filled-text-field
+        <md-outlined-text-field
           id="change-username"
           label="${this._('Username: ').replace(':', '')}"
           value="${this._userInfo?.name || ''}"
-        ></md-filled-text-field>
+        ></md-outlined-text-field>
         <md-outlined-button @click="${this._changeUsername}">
           ${this._('Save')}
         </md-outlined-button>
@@ -356,11 +371,11 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
   renderChangeFullName() {
     return html`
       <p class="profile-field">
-        <md-filled-text-field
+        <md-outlined-text-field
           id="change-full-name"
           label="${this._('Full Name')}"
           value="${this._userInfo?.full_name || ''}"
-        ></md-filled-text-field>
+        ></md-outlined-text-field>
         <md-outlined-button @click="${this._changeFullName}">
           ${this._('Save')}
         </md-outlined-button>
@@ -370,16 +385,14 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
 
   renderChangeEmail() {
     return html`
-      <p>
-        <md-filled-text-field
+      <p class="profile-field">
+        <md-outlined-text-field
           id="change-email"
           label="${this._('New E-mail')}"
           value="${this._userInfo?.email ? this._userInfo.email : ''}"
-        ></md-filled-text-field>
-      </p>
-      <p>
+        ></md-outlined-text-field>
         <md-outlined-button @click="${this._changeEmail}">
-          ${this._('Submit')}
+          ${this._('Save')}
         </md-outlined-button>
       </p>
     `
@@ -387,21 +400,19 @@ export class GrampsjsViewSettingsUser extends GrampsjsView {
 
   renderChangePw() {
     return html`
-      <p>
-        <md-filled-text-field
+      <p class="profile-field">
+        <md-outlined-text-field
           id="old-pw"
           label="${this._('Old password')}"
           type="password"
-        ></md-filled-text-field>
-        <md-filled-text-field
+        ></md-outlined-text-field>
+        <md-outlined-text-field
           id="new-pw"
           label="${this._('New password')}"
           type="password"
-        ></md-filled-text-field>
-      </p>
-      <p>
+        ></md-outlined-text-field>
         <md-outlined-button @click="${this._changePw}">
-          ${this._('Submit')}
+          ${this._('Save')}
         </md-outlined-button>
       </p>
     `

@@ -2,7 +2,7 @@ import {LitElement, css, html} from 'lit'
 
 import '@material/web/button/filled-button'
 import '@material/web/button/outlined-button'
-import '@material/web/textfield/filled-text-field'
+import '@material/web/textfield/outlined-text-field'
 
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {fireEvent} from '../util.js'
@@ -125,11 +125,11 @@ export class GrampsjsResearcher extends GrampsjsAppStateMixin(LitElement) {
       <div class="form-grid">
         ${FIELDS.map(
           ({id, label}) => html`
-            <md-filled-text-field
+            <md-outlined-text-field
               id="field-${id}"
               label="${this._(label)}"
               value="${researcher[id] || ''}"
-            ></md-filled-text-field>
+            ></md-outlined-text-field>
           `
         )}
       </div>
