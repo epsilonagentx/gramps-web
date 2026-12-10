@@ -129,6 +129,7 @@ class GrampsjsImg extends LitElement {
             cover: this.cover,
           })}
           @error=${this._errorHandler}
+          @load=${this._loadHandler}
           alt=""
           height=${ifDefined(this.displayHeight || undefined)}
           decoding="async"
@@ -222,6 +223,7 @@ class GrampsjsImg extends LitElement {
             cover: this.cover,
           })}
           @error=${this._errorHandler}
+          @load=${this._loadHandler}
           alt=""
           style="${this.circle ? '' : `border-radius:${this.radius}px`}"
           height=${ifDefined(this.displayHeight || undefined)}
@@ -383,6 +385,15 @@ class GrampsjsImg extends LitElement {
   _handleTokenRefreshed() {
     this._error = false
     this._imgGeneration++
+  }
+
+  _loadHandler(e) {
+    const {naturalWidth, naturalHeight} = e.target
+    this.dispatchEvent(
+      new CustomEvent('image:load', {
+        detail: {width: naturalWidth, height: naturalHeight},
+      })
+    )
   }
 
   _errorHandler(e) {

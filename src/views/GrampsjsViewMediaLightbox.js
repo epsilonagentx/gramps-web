@@ -75,6 +75,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
       editRect: {type: Boolean},
       rectHidden: {type: Boolean},
       _zoom: {type: Number},
+      _naturalSize: {type: Object},
     }
   }
 
@@ -87,6 +88,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
     this.editRect = false
     this.rectHidden = false
     this._zoom = 1
+    this._naturalSize = null
     this._panX = 0
     this._panY = 0
     this._pinchStartDist = null
@@ -100,6 +102,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
     this._dragStartPanX = 0
     this._dragStartPanY = 0
     this._handleDbChanged = this._updateData.bind(this)
+    this._handleResize = () => this.requestUpdate()
   }
 
   renderContent() {
@@ -255,6 +258,8 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
         handle="${handle}"
         size="${this._imageSize()}"
         mime="${mime}"
+        .displayHeight="${this._fitHeight()}"
+        @image:load="${this._handleImageLoad}"
         checksum="${this._data.checksum}"
         slot="image"
       ></grampsjs-img>
@@ -266,6 +271,32 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
     if (w <= 600) return 800
     if (w <= 1200) return 1200
     return 2000
+  }
+
+  _handleImageLoad(e) {
+    this._naturalSize = e.detail
+  }
+
+  // Height that makes an image smaller than the lightbox fill it; 0 leaves
+  // the image at its own size (larger images are already scaled down by CSS).
+  _fitHeight() {
+    if (!this._naturalSize?.width || !this._naturalSize?.height) {
+      return 0
+    }
+    const lightbox = this.shadowRoot.getElementById('gallery-lightbox')
+    const toolbar =
+      parseInt(
+        lightbox &&
+          getComputedStyle(lightbox).getPropertyValue(
+            '--grampsjs-lightbox-toolbar-height'
+          ),
+        10
+      ) || LIGHTBOX_TOOLBAR_HEIGHT
+    const scale = Math.min(
+      window.innerWidth / this._naturalSize.width,
+      (window.innerHeight - toolbar) / this._naturalSize.height
+    )
+    return scale > 1 ? Math.floor(this._naturalSize.height * scale) : 0
   }
 
   // --- zoom ---
@@ -443,6 +474,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
     if (changed.has('handle')) {
       this._updateData()
       this._resetZoom()
+      this._naturalSize = null
     }
   }
 
@@ -497,11 +529,13 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
   connectedCallback() {
     super.connectedCallback()
     window.addEventListener('db:changed', this._handleDbChanged)
+    window.addEventListener('resize', this._handleResize)
   }
 
   disconnectedCallback() {
     super.disconnectedCallback()
     window.removeEventListener('db:changed', this._handleDbChanged)
+    window.removeEventListener('resize', this._handleResize)
   }
 }
 
