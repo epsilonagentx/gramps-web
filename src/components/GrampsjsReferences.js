@@ -1,4 +1,4 @@
-import {html} from 'lit'
+import {html, css} from 'lit'
 
 import {GrampsjsEditableList} from './GrampsjsEditableList.js'
 import {
@@ -10,6 +10,21 @@ import {
 import {renderIcon} from '../objectRender.js'
 
 export class GrampsjsReferences extends GrampsjsEditableList {
+  static get styles() {
+    return [
+      super.styles,
+      css`
+        h4 {
+          margin: 20px 0 4px;
+        }
+
+        md-list {
+          padding: 0;
+        }
+      `,
+    ]
+  }
+
   static get properties() {
     return {
       profile: {type: Object},
