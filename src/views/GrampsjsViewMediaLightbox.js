@@ -8,7 +8,7 @@ import {
 } from '@mdi/js'
 
 import '@material/web/iconbutton/icon-button.js'
-import '@material/web/button/filled-button.js'
+import '@material/web/button/outlined-button.js'
 
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsView} from './GrampsjsView.js'
@@ -162,9 +162,9 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
               color="var(--mdc-theme-primary)"
             ></grampsjs-icon>
           </md-icon-button>
-          <md-filled-button @click="${this._handleButtonClick}">
+          <md-outlined-button @click="${this._handleButtonClick}">
             ${this._('Details')}
-          </md-filled-button>
+          </md-outlined-button>
         </span>
       </grampsjs-lightbox>
     `
