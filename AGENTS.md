@@ -82,7 +82,7 @@ html`<grampsjs-icon path="${mdiInformation}"></grampsjs-icon>`
 
 Optional attributes: `color`, `height`, `width`, `rotate`.
 
-For action icon color (add/edit/delete buttons), use `color="var(--md-sys-color-primary)"` — the accent, which adapts to light/dark mode. Text and icons on top of the accent use `--md-sys-color-on-primary`. Do not read `--mdc-theme-*`; those exist only for the legacy `mwc-*` components.
+For action icon color (add/edit/delete buttons), use `color="var(--md-sys-color-primary)"` — the accent, which adapts to light/dark mode. Text and icons on top of the accent use `--md-sys-color-on-primary`. There are no `--mdc-*` tokens any more; `npm run check:tokens` fails on any read of one.
 
 ### Mixins
 

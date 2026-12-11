@@ -79,7 +79,6 @@ export const sharedStyles = css`
     font-family: var(--grampsjs-body-font-family);
     --grampsjs-body-font-weight: 340;
     font-weight: var(--grampsjs-body-font-weight);
-    --mdc-typography-font-family: var(--grampsjs-body-font-family);
     --md-sys-typescale-headline-small-font: var(--grampsjs-heading-font-family);
     --md-sys-typescale-headline-medium-font: var(
       --grampsjs-heading-font-family
