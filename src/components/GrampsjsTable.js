@@ -63,6 +63,11 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           font-size: 1.05em;
         }
 
+        /* A card shows only the fields that have a value. */
+        table:not(.wide) tbody td.empty {
+          display: none;
+        }
+
         tbody td::before {
           content: attr(data-label);
           display: block;
@@ -362,10 +367,19 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
                         ></md-checkbox>
                       </td>`
                     : ''}
-                  ${item.map(
-                    (value, colIndex) => html`
+                  ${item.map((value, colIndex) => {
+                    const formatted = this._formatValue(
+                      this.columns[colIndex],
+                      value
+                    )
+                    const empty =
+                      !this.loading && (formatted === '' || formatted == null)
+                    return html`
                       <td
-                        class="${this.columns[colIndex].noWrap ? 'nowrap' : ''}"
+                        class="${classMap({
+                          nowrap: this.columns[colIndex].noWrap,
+                          empty,
+                        })}"
                         data-label="${this._colLabel(
                           this.columns[colIndex].name
                         )}"
@@ -374,17 +388,14 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
                           ${this.loading
                             ? html`<span class="skeleton"
                                 ><span style="visibility: hidden;"
-                                  >${this._formatValue(
-                                    this.columns[colIndex],
-                                    value
-                                  )}</span
+                                  >${formatted}</span
                                 ></span
                               >`
-                            : this._formatValue(this.columns[colIndex], value)}
+                            : formatted}
                         </div>
                       </td>
                     `
-                  )}
+                  })}
                 </tr>
               `
             )}
