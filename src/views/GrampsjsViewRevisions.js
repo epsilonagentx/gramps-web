@@ -81,7 +81,7 @@ export class GrampsjsViewRevisions extends GrampsjsStaleDataMixin(
       super.styles,
       css`
         md-list-item[type='text'] {
-          --md-list-item-label-text-color: var(--grampsjs-body-font-color-48);
+          --md-list-item-label-text-color: var(--grampsjs-text-muted);
         }
 
         grampsjs-icon[slot='end'] {
@@ -92,7 +92,7 @@ export class GrampsjsViewRevisions extends GrampsjsStaleDataMixin(
 
         md-divider {
           --md-divider-thickness: 1px;
-          --md-divider-color: var(--grampsjs-body-font-color-10);
+          --md-divider-color: var(--grampsjs-divider);
         }
 
         .counter {
@@ -168,7 +168,7 @@ export class GrampsjsViewRevisions extends GrampsjsStaleDataMixin(
         <grampsjs-icon
           slot="start"
           path="${mdiSourceCommit}"
-          color="var(--grampsjs-body-font-color-50)"
+          color="var(--grampsjs-text-muted)"
         ></grampsjs-icon>
         ${txn.changes?.length
           ? Object.keys(counts).map(key =>
@@ -176,14 +176,14 @@ export class GrampsjsViewRevisions extends GrampsjsStaleDataMixin(
                 ? html`<grampsjs-icon
                     slot="end"
                     path="${changeIcons[key]}"
-                    color="var(--grampsjs-body-font-color-45)"
+                    color="var(--grampsjs-text-muted)"
                   ></grampsjs-icon>`
                 : ''
             )
           : html`<grampsjs-icon
               slot="end"
               path="${mdiTimelineQuestionOutline}"
-              color="var(--grampsjs-body-font-color-45)"
+              color="var(--grampsjs-text-muted)"
             ></grampsjs-icon>`}
         <div slot="supporting-text">
           <span class="user">

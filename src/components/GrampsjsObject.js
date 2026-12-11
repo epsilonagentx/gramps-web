@@ -572,7 +572,7 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
                     >
                       <grampsjs-icon
                         .path="${mdiTableOfContents}"
-                        color="var(--grampsjs-body-font-color-40)"
+                        color="var(--grampsjs-text-disabled)"
                       ></grampsjs-icon>
                     </md-icon-button>
                   `}

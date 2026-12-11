@@ -392,8 +392,8 @@ export class GrampsJs extends LitElement {
           min-width: 0.75em;
           padding: 4px 6px;
           text-align: center;
-          border: 1px solid var(--grampsjs-body-font-color-20);
-          color: var(--grampsjs-body-font-color-70);
+          border: 1px solid var(--grampsjs-border);
+          color: var(--grampsjs-text-secondary);
           border-radius: 6px;
         }
 

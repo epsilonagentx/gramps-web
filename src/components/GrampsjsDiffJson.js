@@ -19,7 +19,7 @@ export class GrampsjsDiffJson extends GrampsjsAppStateMixin(LitElement) {
           --color-red: var(--grampsjs-color-revision-deleted-background-red);
           --color-green: var(--grampsjs-color-revision-added-background-green);
           --color-blue: var(--grampsjs-color-revision-moved-background-blue);
-          color: var(--grampsjs-body-font-color-87);
+          color: var(--grampsjs-text-strong);
         }
 
         #toggle-unchanged {
@@ -28,7 +28,7 @@ export class GrampsjsDiffJson extends GrampsjsAppStateMixin(LitElement) {
 
         #container {
           overflow: hidden;
-          border: 1px solid var(--grampsjs-body-font-color-20);
+          border: 1px solid var(--grampsjs-border);
           border-radius: 8px;
           padding: 20px 8px;
         }
@@ -69,12 +69,12 @@ export class GrampsjsDiffJson extends GrampsjsAppStateMixin(LitElement) {
         .jsondiffpatch-textdiff-deleted {
           background: var(--color-red);
           text-decoration: line-through;
-          text-decoration-color: var(--grampsjs-body-font-color-20);
+          text-decoration-color: var(--grampsjs-border);
           text-decoration-thickness: 1px;
         }
         .jsondiffpatch-unchanged,
         .jsondiffpatch-movedestination {
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
         }
         .jsondiffpatch-unchanged,
         .jsondiffpatch-movedestination > .jsondiffpatch-value {
@@ -183,7 +183,7 @@ export class GrampsjsDiffJson extends GrampsjsAppStateMixin(LitElement) {
           padding: 0;
         }
         .jsondiffpatch-textdiff-location {
-          color: var(--grampsjs-body-font-color-25);
+          color: var(--grampsjs-text-faint);
           display: inline-block;
           min-width: 60px;
         }

@@ -46,7 +46,7 @@ export class GrampsjsTagsSmall extends GrampsjsAppStateMixin(LitElement) {
         const color =
           (obj.color?.length > 7
             ? hex12ToCss(obj.color, 0.8)
-            : hex6ToCss(obj.color, 0.8)) || 'var(--grampsjs-body-font-color-60)'
+            : hex6ToCss(obj.color, 0.8)) || 'var(--grampsjs-text-tertiary)'
         return html`<span
           class="chip"
           style="background-color:${color};color:white;"

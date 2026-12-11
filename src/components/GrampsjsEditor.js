@@ -211,7 +211,7 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
 
         #controls {
           margin: 0.7em 0;
-          --grampsjs-icon-button-color: var(--grampsjs-body-font-color-50);
+          --grampsjs-icon-button-color: var(--grampsjs-text-muted);
         }
 
         a {
@@ -227,7 +227,7 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
           align-items: center;
           justify-content: space-between;
           font-size: 13px;
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
         }
 
         .draft-banner-content {
@@ -239,7 +239,7 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
 
         .draft-banner-content grampsjs-icon {
           --grampsjs-icon-size: 18px;
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
         }
 
         .draft-banner-actions {
@@ -259,7 +259,7 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
 
         .draft-banner md-icon-button {
           --md-icon-button-icon-size: 18px;
-          --grampsjs-icon-button-color: var(--grampsjs-body-font-color-40);
+          --grampsjs-icon-button-color: var(--grampsjs-text-disabled);
         }
       `,
     ]
@@ -333,7 +333,7 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
               <div class="draft-banner-content">
                 <grampsjs-icon
                   path="${mdiInformation}"
-                  color="var(--grampsjs-body-font-color-50)"
+                  color="var(--grampsjs-text-muted)"
                 ></grampsjs-icon>
                 <span>
                   ${this._('Unsaved changes restored')} (<grampsjs-timedelta

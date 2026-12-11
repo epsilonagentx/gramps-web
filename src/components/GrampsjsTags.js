@@ -22,7 +22,7 @@ export class GrampsjsTags extends GrampsjsAppStateMixin(LitElement) {
           font-weight: 400;
           font-size: 14px;
           font-family: var(--grampsjs-heading-font-family);
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
           margin-top: 15px;
           margin-bottom: 7px;
         }

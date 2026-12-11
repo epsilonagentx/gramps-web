@@ -68,7 +68,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
             --grampsjs-editable-list-selected-hover-background-color,
             color-mix(in srgb, var(--md-sys-color-primary) 16%, transparent)
           );
-          color: var(--grampsjs-body-font-color-90);
+          color: var(--grampsjs-text-strong);
         }
 
         md-list.activatable md-list-item.selected:active {
@@ -79,7 +79,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
         }
 
         md-icon-button[disabled] {
-          color: var(--grampsjs-body-font-color-25);
+          color: var(--grampsjs-text-faint);
         }
       `,
     ]

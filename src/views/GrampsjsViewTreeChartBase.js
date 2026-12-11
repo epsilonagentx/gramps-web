@@ -84,7 +84,7 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
           display: flex;
           align-items: center;
           justify-content: center;
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
         }
 
         /* With nothing set, set-home-person is the only control that can do
@@ -120,10 +120,8 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         }
 
         #controls {
-          --grampsjs-icon-button-color: var(--grampsjs-body-font-color-35);
-          --grampsjs-icon-button-disabled-color: var(
-            --grampsjs-body-font-color-10
-          );
+          --grampsjs-icon-button-color: var(--grampsjs-text-disabled);
+          --grampsjs-icon-button-disabled-color: var(--grampsjs-text-faint);
           --grampsjs-icon-button-disabled-opacity: 1;
         }
 

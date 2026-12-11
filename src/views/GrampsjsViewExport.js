@@ -134,7 +134,7 @@ export class GrampsjsViewExport extends GrampsjsView {
           path="${mdiAlertOutline}"
           height="1em"
           width="1em"
-          color="var(--grampsjs-body-font-color-50)"
+          color="var(--grampsjs-text-muted)"
         ></grampsjs-icon>
         ${this._(
           'You do not have permissions to view private records, so the export will be incomplete.'

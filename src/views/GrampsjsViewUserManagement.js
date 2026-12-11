@@ -18,15 +18,15 @@ export class GrampsjsViewUserManagement extends GrampsjsView {
           --md-icon-button-state-layer-height: 32px;
           position: relative;
           top: -5px;
-          color: var(--grampsjs-body-font-color-40);
+          color: var(--grampsjs-text-disabled);
         }
 
         span.url {
           border-radius: 5px;
-          border: 1px solid var(--grampsjs-body-font-color-15);
+          border: 1px solid var(--grampsjs-border);
           font-size: 13px;
           padding: 6px 6px;
-          color: var(--grampsjs-body-font-color-75);
+          color: var(--grampsjs-text-secondary);
         }
       `,
     ]

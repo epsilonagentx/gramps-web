@@ -15,12 +15,12 @@ export const nominatimSearchStyles = css`
   }
 
   .search-results {
-    border-top: 1px solid var(--grampsjs-body-font-color-10);
+    border-top: 1px solid var(--grampsjs-divider);
   }
 
   .search-result {
     padding: 0.5em 0;
-    border-bottom: 1px solid var(--grampsjs-body-font-color-10);
+    border-bottom: 1px solid var(--grampsjs-divider);
   }
 
   .search-result button {
@@ -36,14 +36,14 @@ export const nominatimSearchStyles = css`
 
   .attribution {
     font-size: 0.8em;
-    color: var(--grampsjs-body-font-color-40);
+    color: var(--grampsjs-text-disabled);
     text-align: right;
   }
 
   .attribution a:link,
   .attribution a:hover,
   .attribution a:visited {
-    color: var(--grampsjs-body-font-color-40);
+    color: var(--grampsjs-text-disabled);
   }
 `
 

@@ -371,7 +371,7 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .field input::placeholder {
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
         }
 
         /* Mirrors the global shortcut that opens the search page. */
@@ -382,7 +382,7 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
           border-radius: 4px;
           font-family: var(--grampsjs-mono-font-family);
           font-size: 11px;
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
         }
 
         .row {
@@ -517,7 +517,7 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
 
         .who .who-mail {
           font-size: 12px;
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
         }
 
         .account md-icon-button {
@@ -650,7 +650,7 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
         <div class="field">
           <grampsjs-icon
             path="${mdiMagnify}"
-            color="var(--grampsjs-body-font-color-45)"
+            color="var(--grampsjs-text-muted)"
             height="18"
             width="18"
           ></grampsjs-icon>

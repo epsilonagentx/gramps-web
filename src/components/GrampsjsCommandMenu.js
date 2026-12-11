@@ -77,7 +77,7 @@ class GrampsjsCommandMenu extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .head input::placeholder {
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
         }
 
         .rule {
@@ -182,14 +182,14 @@ class GrampsjsCommandMenu extends GrampsjsAppStateMixin(LitElement) {
           font-size: 11px;
           line-height: 16px;
           text-align: center;
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
         }
 
         .empty {
           padding: 16px 12px;
           font-size: 13px;
           text-align: center;
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
         }
       `,
     ]
@@ -266,7 +266,7 @@ class GrampsjsCommandMenu extends GrampsjsAppStateMixin(LitElement) {
         <div class="head">
           <grampsjs-icon
             path="${mdiMagnify}"
-            color="var(--grampsjs-body-font-color-45)"
+            color="var(--grampsjs-text-muted)"
             height="18"
             width="18"
           ></grampsjs-icon>
@@ -309,7 +309,7 @@ class GrampsjsCommandMenu extends GrampsjsAppStateMixin(LitElement) {
           path="${item.icon}"
           color="${item.danger
             ? 'var(--grampsjs-logout-font-color)'
-            : 'var(--grampsjs-body-font-color-45)'}"
+            : 'var(--grampsjs-text-muted)'}"
           height="20"
           width="20"
         ></grampsjs-icon>

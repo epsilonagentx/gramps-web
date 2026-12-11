@@ -100,9 +100,9 @@ export const sharedStyles = css`
     /* A list item's label is body text — it should not be pinned to a size the
        body no longer uses. */
     --md-list-item-label-text-size: var(--grampsjs-body-font-size);
-    --md-list-item-supporting-text-color: var(--grampsjs-body-font-color-50);
+    --md-list-item-supporting-text-color: var(--grampsjs-text-muted);
     --md-list-item-trailing-supporting-text-color: var(
-      --grampsjs-body-font-color-60
+      --grampsjs-text-tertiary
     );
     --md-list-item-trailing-supporting-text-size: 0.875rem;
     --md-list-item-trailing-supporting-text-weight: 380;
@@ -158,7 +158,7 @@ export const sharedStyles = css`
     font-family: var(--grampsjs-body-font-family);
     font-size: 0.9em;
     font-weight: 500;
-    color: var(--grampsjs-body-font-color-60);
+    color: var(--grampsjs-text-tertiary);
   }
 
   b,
@@ -219,12 +219,12 @@ export const sharedStyles = css`
   hr {
     border: 0;
     height: 1px;
-    background: var(--grampsjs-body-font-color-20);
+    background: var(--grampsjs-border);
   }
 
   dt {
     font-size: 14px;
-    color: var(--grampsjs-body-font-color-50);
+    color: var(--grampsjs-text-muted);
     font-weight: 400;
     margin-bottom: 0.2em;
   }
@@ -260,7 +260,7 @@ export const sharedStyles = css`
     position: relative;
     bottom: auto;
     top: auto;
-    color: var(--grampsjs-body-font-color-35);
+    color: var(--grampsjs-text-disabled);
   }
 
   grampsjs-icon.male {
@@ -276,7 +276,7 @@ export const sharedStyles = css`
   }
 
   .event i svg path {
-    fill: var(--grampsjs-body-font-color-40);
+    fill: var(--grampsjs-text-disabled);
   }
 
   .event i svg {
@@ -289,7 +289,7 @@ export const sharedStyles = css`
   }
 
   h2 .given-name {
-    text-decoration: underline var(--grampsjs-body-font-color-60);
+    text-decoration: underline var(--grampsjs-text-tertiary);
     text-underline-offset: 0.15em;
     text-decoration-thickness: 0.1rem;
   }
@@ -391,9 +391,9 @@ export const sharedStyles = css`
 
   .monospace {
     font-family: var(--grampsjs-mono-font-family);
-    border: 1px solid var(--grampsjs-body-font-color-15);
+    border: 1px solid var(--grampsjs-border);
     border-radius: 5px;
-    background-color: var(--grampsjs-body-font-color-5);
+    background-color: var(--grampsjs-fill-subtle);
     padding: 0.3em;
     font-size: 0.9em;
     color: var(--grampsjs-color-monospace);
@@ -404,11 +404,9 @@ export const sharedStyles = css`
     --md-outlined-text-field-hover-outline-color: var(--md-sys-color-primary);
     --md-outlined-text-field-hover-outline-width: var(--md-sys-color-primary);
     --md-outlined-text-field-outline-width: var(--md-sys-color-primary);
-    --md-outlined-text-field-input-text-color: var(
-      --grampsjs-body-font-color-50
-    );
+    --md-outlined-text-field-input-text-color: var(--grampsjs-text-muted);
     --md-outlined-text-field-hover-input-text-color: var(
-      --grampsjs-body-font-color-40
+      --grampsjs-text-disabled
     );
   }
 
@@ -505,7 +503,7 @@ export const personListItemStyles = [
    `color` does not reach the icon, so include these styles and set:
 
      md-icon-button {
-       --grampsjs-icon-button-color: var(--grampsjs-body-font-color-50);
+       --grampsjs-icon-button-color: var(--grampsjs-text-muted);
      }
 
    The variable inherits, so setting it on an ancestor or on a class such as
@@ -576,11 +574,11 @@ export const chartControlsStyles = [
       box-shadow: 0 1px 3px rgba(0, 0, 0, 0.16);
       /* Zoom is the primary action on a chart you are meant to navigate; the
          35% used for secondary chrome was the least legible glyph on the page. */
-      --grampsjs-icon-button-color: var(--grampsjs-body-font-color-70);
+      --grampsjs-icon-button-color: var(--grampsjs-text-secondary);
     }
 
     .chart-controls md-icon-button:hover {
-      --grampsjs-icon-button-color: var(--grampsjs-body-font-color-100);
+      --grampsjs-icon-button-color: var(--grampsjs-text-strong);
     }
 
     .chart-controls md-icon-button {
@@ -631,7 +629,7 @@ export const shellMenuStyles = css`
     --md-menu-item-top-space: 0px;
     --md-menu-item-bottom-space: 0px;
     --md-menu-item-label-text-size: 14.5px;
-    --icon-color: var(--grampsjs-body-font-color-35);
+    --icon-color: var(--grampsjs-text-disabled);
   }
 `
 
@@ -708,7 +706,7 @@ export const authCardStyles = css`
     margin: 0 0 1.9em;
     font-size: 0.95em;
     line-height: 1.4;
-    color: var(--grampsjs-body-font-color-60);
+    color: var(--grampsjs-text-tertiary);
   }
 
   input {
@@ -732,7 +730,7 @@ export const authCardStyles = css`
   }
 
   input::placeholder {
-    color: var(--grampsjs-body-font-color-45);
+    color: var(--grampsjs-text-muted);
   }
 
   input:focus {
@@ -799,7 +797,7 @@ export const authCardStyles = css`
     --md-filled-button-container-color: var(
       --grampsjs-login-quiet-button-background-color
     );
-    --md-filled-button-label-text-color: var(--grampsjs-body-font-color-45);
+    --md-filled-button-label-text-color: var(--grampsjs-text-muted);
   }
 
   .rule {
@@ -816,11 +814,11 @@ export const authCardStyles = css`
     gap: 0.5em;
     margin-top: 1.5em;
     font-size: 0.85em;
-    color: var(--grampsjs-body-font-color-45);
+    color: var(--grampsjs-text-muted);
   }
 
   .footer .link {
-    color: var(--grampsjs-body-font-color-60);
+    color: var(--grampsjs-text-tertiary);
     text-decoration: none;
   }
 
@@ -836,7 +834,7 @@ export const authCardStyles = css`
     position: absolute;
     top: 16px;
     right: 16px;
-    color: var(--grampsjs-body-font-color-50);
+    color: var(--grampsjs-text-muted);
   }
 
   p.success {

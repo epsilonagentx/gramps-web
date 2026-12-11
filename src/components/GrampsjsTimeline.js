@@ -69,7 +69,7 @@ export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
           border-radius: 16px;
           background-color: var(--grampsjs-color-shade-230);
           font-size: 13px;
-          color: var(--grampsjs-body-font-color-70);
+          color: var(--grampsjs-text-secondary);
           pointer-events: none;
           white-space: nowrap;
           z-index: 1;

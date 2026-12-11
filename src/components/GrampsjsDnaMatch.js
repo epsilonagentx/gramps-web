@@ -119,7 +119,7 @@ export class GrampsjsDnaMatch extends GrampsjsAppStateMixin(LitElement) {
         <md-icon-button @click="${this.handleBackToAllMatches}">
           <md-icon>${renderIconSvg(
             mdiArrowLeft,
-            'var(--grampsjs-body-font-color-60)'
+            'var(--grampsjs-text-tertiary)'
           )}</md-icon>
         </md-icon-button>
       </div>

@@ -67,7 +67,7 @@ class GrampsjsMapLayerSwitcher extends GrampsjsAppStateMixin(LitElement) {
       z-index: 1;
       background: var(--md-sys-color-surface-container-high);
       border-radius: 12px;
-      box-shadow: 0 1px 4px var(--grampsjs-body-font-color-20);
+      box-shadow: 0 1px 4px var(--grampsjs-shadow-color);
       padding: 2px;
       font-size: 14px;
       display: flex;
@@ -77,7 +77,7 @@ class GrampsjsMapLayerSwitcher extends GrampsjsAppStateMixin(LitElement) {
         <md-icon-button id="layer-button" @click="${this._handleLayerClick}">
           <grampsjs-icon
             path="${mdiLayers}"
-            color="var(--grampsjs-body-font-color-70)"
+            color="var(--grampsjs-text-secondary)"
           ></grampsjs-icon>
         </md-icon-button>
 

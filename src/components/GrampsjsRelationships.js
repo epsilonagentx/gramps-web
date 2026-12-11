@@ -35,7 +35,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .number {
-          color: var(--grampsjs-body-font-color-35);
+          color: var(--grampsjs-text-disabled);
           font-size: 22px;
           margin-left: 0.3em;
         }

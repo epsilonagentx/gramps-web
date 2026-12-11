@@ -30,7 +30,7 @@ export class GrampsjsProgressIndicator extends GrampsjsAppStateMixin(
 
         md-circular-progress.quiet {
           --md-circular-progress-active-indicator-color: var(
-            --grampsjs-body-font-color-50
+            --grampsjs-text-muted
           );
         }
       `,

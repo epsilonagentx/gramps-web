@@ -40,7 +40,7 @@ class GrampsjsFormName extends GrampsjsAppStateMixin(LitElement) {
         }
 
         md-icon-button {
-          --grampsjs-icon-button-color: var(--grampsjs-body-font-color-50);
+          --grampsjs-icon-button-color: var(--grampsjs-text-muted);
         }
 
         /* .edit sets color, which does not reach the slotted icon */

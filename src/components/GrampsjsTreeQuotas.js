@@ -60,7 +60,7 @@ export class GrampsjsTreeQuotas extends GrampsjsConnectedComponent {
 
         th {
           font-weight: 450;
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
           text-align: right;
         }
 

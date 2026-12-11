@@ -76,7 +76,7 @@ class GrampsjsChat extends GrampsjsAppStateMixin(LitElement) {
           width: 8px;
           height: 8px;
           margin: 0 4px;
-          background-color: var(--grampsjs-body-font-color-50);
+          background-color: var(--grampsjs-text-muted);
           border-radius: 50%;
           animation: flash 1.4s infinite ease-in-out both;
         }

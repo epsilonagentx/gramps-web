@@ -15,7 +15,7 @@ export class GrampsjsViewAnniversaries extends GrampsjsConnectedComponent {
       css`
         .date {
           font-size: 0.9em;
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
         }
 
         .title {

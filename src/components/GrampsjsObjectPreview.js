@@ -78,8 +78,8 @@ export class GrampsjsObjectPreview extends GrampsjsAppStateMixin(LitElement) {
         color: var(--md-sys-color-on-surface);
         border: 1px solid var(--md-sys-color-outline-variant);
         border-radius: 12px;
-        box-shadow: 0 8px 24px var(--grampsjs-body-font-color-10),
-          0 2px 8px var(--grampsjs-body-font-color-10);
+        box-shadow: 0 8px 24px var(--grampsjs-shadow-color),
+          0 2px 8px var(--grampsjs-shadow-color);
         box-sizing: border-box;
         visibility: hidden;
         opacity: 0;

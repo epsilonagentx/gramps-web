@@ -40,7 +40,7 @@ class GrampsjsChatToolCalls extends LitElement {
 
         .status-text {
           font-size: 13px;
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
           margin-left: 6px;
         }
 
@@ -82,7 +82,7 @@ class GrampsjsChatToolCalls extends LitElement {
         }
 
         .pill.open {
-          background: var(--grampsjs-body-font-color-20);
+          background: var(--grampsjs-fill-strong);
         }
 
         .pill.active {
@@ -95,7 +95,7 @@ class GrampsjsChatToolCalls extends LitElement {
           background: var(--grampsjs-color-shade-230);
           border-radius: 8px;
           font-size: 12px;
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
         }
 
         .detail-name {
@@ -170,7 +170,7 @@ class GrampsjsChatToolCalls extends LitElement {
                 path="${toolIcon(t.name)}"
                 height="14"
                 width="14"
-                color="var(--grampsjs-body-font-color-35)"
+                color="var(--grampsjs-text-disabled)"
               ></grampsjs-icon>
             </button>
           `

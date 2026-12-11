@@ -203,9 +203,9 @@ class GrampsjsFormExternalSearch extends GrampsjsObjectForm {
           margin-top: 1em;
           margin-bottom: 0;
           padding-top: 1em;
-          border-top: 1px solid var(--grampsjs-body-font-color-10);
+          border-top: 1px solid var(--grampsjs-divider);
           font-size: 0.9em;
-          color: var(--grampsjs-body-font-color-70);
+          color: var(--grampsjs-text-secondary);
           flex-wrap: wrap;
         }
         .legend-item {
@@ -251,7 +251,7 @@ class GrampsjsFormExternalSearch extends GrampsjsObjectForm {
         .add-form {
           margin: 1em 0;
           padding: 1em;
-          border: 1px solid var(--grampsjs-body-font-color-15);
+          border: 1px solid var(--grampsjs-border);
           border-radius: 4px;
         }
         .add-form md-outlined-text-field {
@@ -260,7 +260,7 @@ class GrampsjsFormExternalSearch extends GrampsjsObjectForm {
         }
         .add-form-help {
           font-size: 0.85em;
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
           margin-bottom: 0.75em;
           line-height: 1.4;
         }
@@ -308,13 +308,13 @@ class GrampsjsFormExternalSearch extends GrampsjsObjectForm {
 
   _getListItemIcon(web) {
     if (!this.editMode) {
-      return renderIcon(mdiOpenInNew, 'var(--grampsjs-body-font-color-100)')
+      return renderIcon(mdiOpenInNew, 'var(--grampsjs-text-strong)')
     }
     if (web.isCustom) {
-      return renderIcon(mdiDelete, 'var(--grampsjs-body-font-color-100)')
+      return renderIcon(mdiDelete, 'var(--grampsjs-text-strong)')
     }
     const icon = this.hiddenWebsites[web.key] ? mdiEyeOff : mdiEye
-    return renderIcon(icon, 'var(--grampsjs-body-font-color-100)')
+    return renderIcon(icon, 'var(--grampsjs-text-strong)')
   }
 
   _handleWebsiteClick(e, web) {
@@ -336,7 +336,7 @@ class GrampsjsFormExternalSearch extends GrampsjsObjectForm {
         <md-icon-button @click="${this._toggleEditMode}">
           <grampsjs-icon
             .path="${this.editMode ? mdiCogOff : mdiCog}"
-            color="var(--grampsjs-body-font-color-40)"
+            color="var(--grampsjs-text-disabled)"
           ></grampsjs-icon>
         </md-icon-button>
       </div>
@@ -359,7 +359,7 @@ class GrampsjsFormExternalSearch extends GrampsjsObjectForm {
           <span> ${web.value} </span>
           ${metaIcon
             ? html`<span class="meta-icon">
-                ${renderIcon(metaIcon, 'var(--grampsjs-body-font-color-60)')}
+                ${renderIcon(metaIcon, 'var(--grampsjs-text-tertiary)')}
               </span>`
             : ''}
         </md-list-item>
@@ -440,15 +440,15 @@ class GrampsjsFormExternalSearch extends GrampsjsObjectForm {
     return html`
       <div class="legend">
         <span class="legend-item">
-          ${renderIcon(mdiEarth, 'var(--grampsjs-body-font-color-60)')}
+          ${renderIcon(mdiEarth, 'var(--grampsjs-text-tertiary)')}
           <span>${this._('Open access')}</span>
         </span>
         <span class="legend-item">
-          ${renderIcon(mdiShieldAccount, 'var(--grampsjs-body-font-color-60)')}
+          ${renderIcon(mdiShieldAccount, 'var(--grampsjs-text-tertiary)')}
           <span>${this._('Registration required')}</span>
         </span>
         <span class="legend-item">
-          ${renderIcon(mdiLock, 'var(--grampsjs-body-font-color-60)')}
+          ${renderIcon(mdiLock, 'var(--grampsjs-text-tertiary)')}
           <span>${this._('Records require additional access')}</span>
         </span>
       </div>

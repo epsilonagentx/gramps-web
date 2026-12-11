@@ -54,7 +54,7 @@ export class GrampsjsViewSearch extends GrampsjsView {
             --grampsjs-body-font-weight
           );
           --md-outlined-text-field-leading-icon-color: var(
-            --grampsjs-body-font-color-50
+            --grampsjs-text-muted
           );
           width: calc(100% - 70px);
           margin: 30px auto;
@@ -142,7 +142,7 @@ export class GrampsjsViewSearch extends GrampsjsView {
           <grampsjs-icon
             slot="leading-icon"
             path="${mdiMagnify}"
-            color="var(--grampsjs-body-font-color-50)"
+            color="var(--grampsjs-text-muted)"
           ></grampsjs-icon>
         </md-outlined-text-field>
         <md-icon-button
@@ -151,7 +151,7 @@ export class GrampsjsViewSearch extends GrampsjsView {
         >
           <grampsjs-icon
             path="${mdiMagnify}"
-            color="var(--grampsjs-body-font-color-50)"
+            color="var(--grampsjs-text-muted)"
           ></grampsjs-icon>
         </md-icon-button>
       </div>

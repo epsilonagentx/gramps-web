@@ -47,7 +47,7 @@ export class GrampsjsIcon extends LitElement {
   constructor() {
     super()
     this.path = ''
-    this.color = 'var(--grampsjs-body-font-color-40)'
+    this.color = 'var(--grampsjs-text-disabled)'
     this.rotate = 0
     // Deliberately left undefined rather than defaulted to a number: that is
     // what lets the :host rule fall through to --grampsjs-icon-size. Setting a

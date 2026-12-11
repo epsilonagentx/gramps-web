@@ -136,7 +136,7 @@ export class GrampsjsViewMediaObjects extends GrampsjsViewObjectsBase {
           align-items: center;
           gap: 16px;
           padding: 8px 4px;
-          border-bottom: 1px solid var(--grampsjs-body-font-color-10);
+          border-bottom: 1px solid var(--grampsjs-divider);
           cursor: pointer;
         }
 
@@ -177,7 +177,7 @@ export class GrampsjsViewMediaObjects extends GrampsjsViewObjectsBase {
         }
 
         .media-list-meta {
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
           font-size: 14px;
           white-space: nowrap;
           overflow: hidden;

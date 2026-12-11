@@ -45,11 +45,11 @@ export class GrampsjsTask extends GrampsjsAppStateMixin(LitElement) {
         .dropdowns {
           margin-top: 48px;
           --md-outlined-select-text-field-disabled-outline-color: var(
-            --grampsjs-body-font-color-38
+            --grampsjs-border-strong
           );
           --md-outlined-select-text-field-disabled-outline-opacity: 1;
           --md-outlined-select-text-field-disabled-input-text-color: var(
-            --grampsjs-body-font-color-87
+            --grampsjs-text-strong
           );
           --md-outlined-select-text-field-disabled-input-text-opacity: 1;
           --md-outlined-select-text-field-disabled-trailing-icon-opacity: 0;

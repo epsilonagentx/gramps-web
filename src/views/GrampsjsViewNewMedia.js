@@ -22,7 +22,7 @@ export class GrampsjsViewNewMedia extends GrampsjsNewMediaMixin(
       ...(super.styles || []),
       css`
         .file-entry {
-          border: 1px solid var(--grampsjs-body-font-color-20);
+          border: 1px solid var(--grampsjs-border);
           border-radius: 12px;
           padding: 16px;
           margin-bottom: 24px;
@@ -44,7 +44,7 @@ export class GrampsjsViewNewMedia extends GrampsjsNewMediaMixin(
           align-items: center;
           justify-content: center;
           background: var(--md-sys-color-surface, #fff);
-          border: 1px solid var(--grampsjs-body-font-color-25);
+          border: 1px solid var(--grampsjs-border);
           border-radius: 4px;
           overflow: hidden;
         }
@@ -173,7 +173,7 @@ export class GrampsjsViewNewMedia extends GrampsjsNewMediaMixin(
         <div class="file-entry-actions">
           <md-icon-button
             @click="${() => this._removeFile(index)}"
-            style="--md-icon-button-icon-color: var(--grampsjs-body-font-color-60);"
+            style="--md-icon-button-icon-color: var(--grampsjs-text-tertiary);"
           >
             <grampsjs-icon path="${mdiClose}"></grampsjs-icon>
           </md-icon-button>

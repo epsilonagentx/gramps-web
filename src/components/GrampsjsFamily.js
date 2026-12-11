@@ -25,7 +25,7 @@ export class GrampsjsFamily extends GrampsjsObject {
 
           .sym {
             font-weight: bold;
-            color: var(--grampsjs-body-font-color-35);
+            color: var(--grampsjs-text-disabled);
           }
 
           .parent-row {

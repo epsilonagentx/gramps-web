@@ -229,7 +229,7 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
           gap: 8px;
           padding: 4px 4px 4px 8px;
           font-size: 14px;
-          color: var(--grampsjs-body-font-color-70);
+          color: var(--grampsjs-text-secondary);
         }
 
         .narrow-select-all + table {
@@ -245,8 +245,8 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
 
         .col-select md-checkbox,
         .narrow-select-all md-checkbox {
-          --md-checkbox-outline-color: var(--grampsjs-body-font-color-30);
-          --md-checkbox-hover-outline-color: var(--grampsjs-body-font-color-50);
+          --md-checkbox-outline-color: var(--grampsjs-border-strong);
+          --md-checkbox-hover-outline-color: var(--grampsjs-text-muted);
         }
       `,
     ]
@@ -518,17 +518,11 @@ export class GrampsjsTable extends GrampsjsAppStateMixin(LitElement) {
   _renderSortIcon(isCurrent, isAscending) {
     if (isCurrent) {
       if (isAscending) {
-        return renderIconSvg(
-          mdiSortAscending,
-          'var(--grampsjs-body-font-color-60)'
-        )
+        return renderIconSvg(mdiSortAscending, 'var(--grampsjs-text-tertiary)')
       }
-      return renderIconSvg(
-        mdiSortDescending,
-        'var(--grampsjs-body-font-color-60)'
-      )
+      return renderIconSvg(mdiSortDescending, 'var(--grampsjs-text-tertiary)')
     }
-    return renderIconSvg(mdiSort, 'var(--grampsjs-body-font-color-20)')
+    return renderIconSvg(mdiSort, 'var(--grampsjs-text-faint)')
   }
 
   _renderNarrowSelectAll() {

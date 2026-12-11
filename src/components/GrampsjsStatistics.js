@@ -62,7 +62,7 @@ export class GrampsjsStatistics extends GrampsjsTableBase {
 
         .label {
           font-size: 0.9em;
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
         }
       `,
     ]

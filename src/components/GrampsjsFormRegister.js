@@ -53,7 +53,7 @@ class GrampsjsFormRegister extends GrampsjsAppStateMixin(LitElement) {
           margin: 0.9em 0 0;
           font-size: 0.9em;
           line-height: 1.5;
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
         }
       `,
     ]

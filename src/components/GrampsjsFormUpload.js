@@ -43,7 +43,7 @@ class GrampsjsFormUpload extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .file-icon {
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
         }
 
         span.filename {
@@ -159,7 +159,7 @@ class GrampsjsFormUpload extends GrampsjsAppStateMixin(LitElement) {
       path="${mdiFile}"
       height="100"
       width="100"
-      color="var(--grampsjs-body-font-color-60)"
+      color="var(--grampsjs-text-tertiary)"
     ></grampsjs-icon>`
   }
 

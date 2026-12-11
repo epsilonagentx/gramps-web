@@ -40,7 +40,7 @@ class GrampsjsTasks extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .task-item {
-          border-top: 1px solid var(--grampsjs-body-font-color-10);
+          border-top: 1px solid var(--grampsjs-divider);
           display: flex;
           align-items: center;
           width: 100%;
@@ -50,14 +50,14 @@ class GrampsjsTasks extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .task-item:last-child {
-          border-bottom: 1px solid var(--grampsjs-body-font-color-10);
+          border-bottom: 1px solid var(--grampsjs-divider);
         }
 
         h4 {
           font-family: var(--grampsjs-body-font-family);
           font-size: 14px;
           font-weight: 450;
-          color: var(--grampsjs-body-font-color-70);
+          color: var(--grampsjs-text-secondary);
           text-transform: uppercase;
         }
 

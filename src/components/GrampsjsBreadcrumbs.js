@@ -22,7 +22,7 @@ export class GrampsjsBreadcrumbs extends GrampsjsAppStateMixin(LitElement) {
         .breadcrumb {
           font-size: 14px;
           font-weight: 450;
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
           margin-bottom: 18px;
           display: flex;
           align-items: center;
@@ -31,15 +31,15 @@ export class GrampsjsBreadcrumbs extends GrampsjsAppStateMixin(LitElement) {
 
         .breadcrumb a:link,
         a:visited {
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
           text-decoration: none;
           border-radius: 3px;
         }
 
         .breadcrumb a:hover {
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
           text-decoration: none;
-          background-color: var(--grampsjs-body-font-color-5);
+          background-color: var(--grampsjs-fill-subtle);
         }
 
         .breadcrumb .dark {
@@ -48,7 +48,7 @@ export class GrampsjsBreadcrumbs extends GrampsjsAppStateMixin(LitElement) {
         .breadcrumb grampsjs-icon {
           width: 18px;
           height: 18px;
-          color: var(--grampsjs-body-font-color-40);
+          color: var(--grampsjs-text-disabled);
         }
 
         .breadcrumb .action-buttons {
@@ -133,7 +133,7 @@ export class GrampsjsBreadcrumbs extends GrampsjsAppStateMixin(LitElement) {
                         : mdiLockOpenVariantOutline}"
                       color="${this.edit
                         ? 'var(--md-sys-color-primary)'
-                        : 'var(--grampsjs-body-font-color-40)'}"
+                        : 'var(--grampsjs-text-disabled)'}"
                     ></grampsjs-icon>
                   </md-icon-button>
                   <grampsjs-tooltip

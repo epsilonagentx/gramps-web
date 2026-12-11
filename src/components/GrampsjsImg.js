@@ -47,7 +47,7 @@ class GrampsjsImg extends LitElement {
         }
 
         .bordered {
-          box-shadow: 0px 0px 4px 0px var(--grampsjs-body-font-color-20);
+          box-shadow: 0px 0px 4px 0px var(--grampsjs-shadow-color);
         }
 
         img.broken {

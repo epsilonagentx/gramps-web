@@ -42,7 +42,7 @@ function TreeChartCore(
     padding = 20, // horizontal padding for first and last column
     gapX = 30, // horizontal gap between boxes
     gapY = 5, // vertical gap between boxes
-    stroke = 'var(--grampsjs-body-font-color-70)', // stroke for links
+    stroke = 'var(--grampsjs-text-secondary)', // stroke for links
     strokeWidth = 1, // stroke width for links
     strokeOpacity = 0.4, // stroke opacity for links
     strokeLinejoin, // stroke line join for links
@@ -139,7 +139,7 @@ function TreeChartCore(
     .attr('transform', d => `translate(${d.y},${d.x})`)
     .style('filter', d =>
       d.depth === 0
-        ? 'drop-shadow(0 3px 8px var(--grampsjs-body-font-color-30))'
+        ? 'drop-shadow(0 3px 8px var(--grampsjs-shadow-color))'
         : null
     )
 
@@ -206,7 +206,7 @@ function TreeChartCore(
         'transform',
         d => `translate(${yPos(d)},${d.x}) rotate(${angle}) scale(-1, 0.5)`
       )
-      .attr('fill', 'var(--grampsjs-body-font-color-30)')
+      .attr('fill', 'var(--grampsjs-text-faint)')
       .attr('id', 'triangle-children')
       .on('click', triangleClicked)
   }
@@ -242,7 +242,7 @@ function TreeChartCore(
     .attr('x', d => -boxWidth / 2 + textPadding(d))
     .attr('text-anchor', 'start')
     .attr('font-weight', '500')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
     .attr('paint-order', 'stroke')
     .text(d =>
       clipString(
@@ -261,7 +261,7 @@ function TreeChartCore(
     .attr('width', 50)
     .attr('text-anchor', 'start')
     .attr('font-weight', '500')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
     .attr('paint-order', 'stroke')
     .attr('text-overflow', 'ellipsis')
     .attr('overflow', 'hidden')
@@ -282,7 +282,7 @@ function TreeChartCore(
     .attr('x', d => -boxWidth / 2 + textPadding(d))
     .attr('text-anchor', 'start')
     .attr('font-weight', '350')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
     .attr('paint-order', 'stroke')
     .text(d => clipString(`*${d.data.person.profile.birth.date}`, textWidth(d)))
 
@@ -293,7 +293,7 @@ function TreeChartCore(
     .attr('x', d => -boxWidth / 2 + textPadding(d))
     .attr('text-anchor', 'start')
     .attr('font-weight', '350')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
 
     .attr('paint-order', 'stroke')
     .text(d => clipString(`†${d.data.person.profile.death.date}`, textWidth(d)))

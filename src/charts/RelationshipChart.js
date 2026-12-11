@@ -425,7 +425,7 @@ function remasterChart(
     .append('text')
     .attr('text-anchor', 'start')
     .attr('font-weight', '500')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
     .attr('paint-order', 'stroke')
     .attr('text-overflow', 'ellipsis')
     .attr('overflow', 'hidden')
@@ -449,7 +449,7 @@ function remasterChart(
     .append('text')
     .attr('text-anchor', 'start')
     .attr('font-weight', '500')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
     .attr('paint-order', 'stroke')
     .attr('text-overflow', 'ellipsis')
     .attr('overflow', 'hidden')
@@ -469,7 +469,7 @@ function remasterChart(
     .append('text')
     .attr('text-anchor', 'start')
     .attr('font-weight', '350')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
     .attr('paint-order', 'stroke')
     .attr('x', d => textPadding(d))
     .attr('y', 25 + 17 * 2)
@@ -480,7 +480,7 @@ function remasterChart(
     .append('text')
     .attr('text-anchor', 'start')
     .attr('font-weight', '350')
-    .attr('fill', 'var(--grampsjs-body-font-color-90)')
+    .attr('fill', 'var(--grampsjs-text-strong)')
     .attr('paint-order', 'stroke')
     .attr('x', d => textPadding(d))
     .attr('y', 25 + 17 * 3)
@@ -522,7 +522,7 @@ function remasterChart(
     .attr('class', 'married')
     .attr('r', 6)
     .attr('cy', boxHeight / 2 - 10)
-    .attr('stroke', 'var(--grampsjs-body-font-color-40)')
+    .attr('stroke', 'var(--grampsjs-text-disabled)')
     .attr('fill', 'var(--grampsjs-color-shade-220)')
 
   nodes
@@ -533,7 +533,7 @@ function remasterChart(
     .attr('x2', 11)
     .attr('y1', boxHeight / 2 - 10)
     .attr('y2', boxHeight / 2 - 10)
-    .attr('stroke', 'var(--grampsjs-body-font-color-40)')
+    .attr('stroke', 'var(--grampsjs-text-disabled)')
     .attr('stroke-width', 1)
 
   nodes
@@ -597,7 +597,7 @@ function remasterChart(
         })
       )
       .attr('fill', 'none')
-      .attr('stroke', 'var(--grampsjs-body-font-color-40)')
+      .attr('stroke', 'var(--grampsjs-text-disabled)')
       .attr('stroke-width', 1)
   })
   // edges.selectAll('path').attr('stroke-opacity', '0.4')
@@ -616,10 +616,7 @@ function remasterChart(
   // highlight root person
   nodes
     .filter(d => d.handle === graph.rootPerson?.handle)
-    .style(
-      'filter',
-      'drop-shadow(0 3px 8px var(--grampsjs-body-font-color-30))'
-    )
+    .style('filter', 'drop-shadow(0 3px 8px var(--grampsjs-shadow-color))')
 
   // kill hidden graphviz generated svg
   gvchartx.remove()

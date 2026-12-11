@@ -149,7 +149,7 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
         }
 
         #panel::-webkit-scrollbar-thumb {
-          background: var(--grampsjs-body-font-color-40);
+          background: var(--grampsjs-scrollbar-thumb-color);
         }
 
         .attribution {

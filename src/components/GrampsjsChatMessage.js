@@ -238,7 +238,7 @@ class GrampsjsChatMessage extends GrampsjsAppStateMixin(LitElement) {
                   <md-icon
                     >${renderIconSvg(
                       mdiFamilyTree,
-                      'var(--grampsjs-body-font-color-40)',
+                      'var(--grampsjs-text-disabled)',
                       270
                     )}</md-icon
                   >

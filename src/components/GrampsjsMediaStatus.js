@@ -28,7 +28,7 @@ export class GrampsjsMediaStatus extends GrampsjsConnectedComponent {
         grampsjs-icon {
           width: 20px;
           height: 20px;
-          color: var(--grampsjs-body-font-color-40);
+          color: var(--grampsjs-text-disabled);
         }
 
         .inline {
@@ -41,7 +41,7 @@ export class GrampsjsMediaStatus extends GrampsjsConnectedComponent {
           position: relative;
           --grampsjs-spinner-size: 20px;
           --md-circular-progress-active-indicator-color: var(
-            --grampsjs-body-font-color-40
+            --grampsjs-text-disabled
           );
         }
       `,

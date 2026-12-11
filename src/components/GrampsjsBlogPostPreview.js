@@ -20,7 +20,7 @@ export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
           margin-top: 0;
           line-height: 1.3em;
           min-height: 2.6em;
-          color: var(--grampsjs-body-font-color-75);
+          color: var(--grampsjs-text-secondary);
         }
 
         #image {
@@ -33,12 +33,12 @@ export class GrampsjsBlogPostPreview extends GrampsjsAppStateMixin(LitElement) {
           flex-grow: 1;
           font-size: 17px;
           font-weight: 300;
-          color: var(--grampsjs-body-font-color-70);
+          color: var(--grampsjs-text-secondary);
           line-height: 1.45em;
         }
 
         #date {
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
           font-size: 14px;
           letter-spacing: 0.02em;
           margin: 2em 0;

@@ -23,12 +23,12 @@ class GrampsjsDnaMatches extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       css`
         .match {
-          border-top: 1px solid var(--grampsjs-body-font-color-10);
+          border-top: 1px solid var(--grampsjs-divider);
           padding: 0 20px;
         }
 
         .match:last-child {
-          border-bottom: 1px solid var(--grampsjs-body-font-color-10);
+          border-bottom: 1px solid var(--grampsjs-divider);
         }
         .head {
           display: inline-block;

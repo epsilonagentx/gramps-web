@@ -104,15 +104,13 @@ class GrampsjsFormSelectDate extends GrampsjsAppStateMixin(LitElement) {
 
         .dash {
           align-self: center;
-          color: var(--grampsjs-body-font-color-50);
+          color: var(--grampsjs-text-muted);
         }
 
         md-icon-button {
           align-self: center;
-          --grampsjs-icon-button-color: var(--grampsjs-body-font-color-50);
-          --grampsjs-icon-button-disabled-color: var(
-            --grampsjs-body-font-color-25
-          );
+          --grampsjs-icon-button-color: var(--grampsjs-text-muted);
+          --grampsjs-icon-button-disabled-color: var(--grampsjs-text-faint);
           --grampsjs-icon-button-disabled-opacity: 1;
         }
       `,

@@ -54,7 +54,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
         .empty {
           padding: 48px 16px;
           text-align: center;
-          color: var(--grampsjs-body-font-color-45);
+          color: var(--grampsjs-text-muted);
         }
 
         .viewbtn {
@@ -75,7 +75,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
 
         .batch-toolbar .selection-count {
           font-size: 16px;
-          color: var(--grampsjs-body-font-color-70);
+          color: var(--grampsjs-text-secondary);
         }
 
         .batch-toolbar md-outlined-select {

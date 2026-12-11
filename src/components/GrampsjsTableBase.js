@@ -17,14 +17,14 @@ export class GrampsjsTableBase extends GrampsjsAppStateMixin(LitElement) {
 
         th {
           font-size: 14px;
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
           font-weight: 400;
         }
 
         th,
         td {
           padding: 14px 20px;
-          border-bottom: 1px solid var(--grampsjs-body-font-color-10);
+          border-bottom: 1px solid var(--grampsjs-divider);
           text-align: left;
           margin: 0;
         }
@@ -44,7 +44,7 @@ export class GrampsjsTableBase extends GrampsjsAppStateMixin(LitElement) {
         }
 
         td grampsjs-icon.inline {
-          color: var(--grampsjs-body-font-color-25);
+          color: var(--grampsjs-text-faint);
           width: 16px;
           height: 16px;
         }

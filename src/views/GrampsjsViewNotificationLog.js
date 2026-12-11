@@ -52,15 +52,13 @@ export class GrampsjsViewNotificationLog extends GrampsjsView {
 
         md-list {
           --md-list-item-label-text-size: 0.95em;
-          --md-list-item-supporting-text-color: var(
-            --grampsjs-body-font-color-60
-          );
+          --md-list-item-supporting-text-color: var(--grampsjs-text-tertiary);
           max-width: 600px;
           padding: 0;
         }
 
         .empty-state {
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
         }
 
         md-list-item[type='button'] {
@@ -76,7 +74,7 @@ export class GrampsjsViewNotificationLog extends GrampsjsView {
         }
 
         dt {
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
           font-weight: 500;
         }
 
@@ -249,7 +247,7 @@ export class GrampsjsViewNotificationLog extends GrampsjsView {
                       ? html`<grampsjs-icon
                           slot="end"
                           path="${mdiChevronRight}"
-                          color="var(--grampsjs-body-font-color-60)"
+                          color="var(--grampsjs-text-tertiary)"
                           height="20"
                           width="20"
                         ></grampsjs-icon>`

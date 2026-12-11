@@ -30,7 +30,7 @@ export function YtreeLineageChart(chartData, options = {}) {
   const gapY = 50
   const padding = 20
   const imgPadding = 10
-  const stroke = 'var(--grampsjs-body-font-color-40)'
+  const stroke = 'var(--grampsjs-text-disabled)'
   const strokeWidth = 3
   const strokeDasharray = '3,3'
   const fontFamily = 'Inter var'
@@ -120,7 +120,7 @@ export function YtreeLineageChart(chartData, options = {}) {
       group
         .append('path')
         .attr('d', personPath)
-        .attr('fill', 'var(--grampsjs-body-font-color-50)')
+        .attr('fill', 'var(--grampsjs-text-muted)')
         .attr(
           'transform',
           `translate(${iconCx - 18},${iconCy - 18}) scale(1.5,1.5)`
@@ -140,7 +140,7 @@ export function YtreeLineageChart(chartData, options = {}) {
       .attr('y', y + 30)
       .attr('text-anchor', 'start')
       .attr('font-weight', '500')
-      .attr('fill', 'var(--grampsjs-body-font-color-90)')
+      .attr('fill', 'var(--grampsjs-text-strong)')
       .text(clipString(item.name, textWidth))
     group
       .append('text')
@@ -148,7 +148,7 @@ export function YtreeLineageChart(chartData, options = {}) {
       .attr('y', y + 50)
       .attr('text-anchor', 'start')
       .attr('font-weight', '350')
-      .attr('fill', 'var(--grampsjs-body-font-color-90)')
+      .attr('fill', 'var(--grampsjs-text-strong)')
       .text(clipString(item.year, textWidth))
     // Draw connector line and label if not last box
     if (i < chartData.length - 1) {
@@ -166,7 +166,7 @@ export function YtreeLineageChart(chartData, options = {}) {
       g.append('text')
         .attr('x', lineX + 16)
         .attr('y', (lineY1 + lineY2) / 2 + 5)
-        .attr('fill', 'var(--grampsjs-body-font-color-50)')
+        .attr('fill', 'var(--grampsjs-text-muted)')
         .attr('font-weight', '370')
         .attr('font-size', fontSize)
         .text(item.connectorText ?? '')

@@ -28,9 +28,7 @@ export class GrampsjsViewRevision extends GrampsjsView {
         md-list-item {
           --md-list-item-label-text-weight: 350;
           --md-list-item-label-text-size: 17px;
-          --md-list-item-supporting-text-color: var(
-            --grampsjs-body-font-color-50
-          );
+          --md-list-item-supporting-text-color: var(--grampsjs-text-muted);
           --md-list-item-trailing-supporting-text-color: var(
             --grampsjs-body-font-color
           );
@@ -44,7 +42,7 @@ export class GrampsjsViewRevision extends GrampsjsView {
 
         md-divider {
           --md-divider-thickness: 1px;
-          --md-divider-color: var(--grampsjs-body-font-color-10);
+          --md-divider-color: var(--grampsjs-divider);
         }
 
         #left {
@@ -85,7 +83,7 @@ export class GrampsjsViewRevision extends GrampsjsView {
 
         p.user-time {
           font-size: 0.95em;
-          color: var(--grampsjs-body-font-color-60);
+          color: var(--grampsjs-text-tertiary);
         }
 
         span.user {

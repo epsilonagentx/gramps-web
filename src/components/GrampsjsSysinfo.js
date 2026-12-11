@@ -14,7 +14,7 @@ export class GrampsjsSysinfo extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       css`
         div.copy {
-          border: 1px solid var(--grampsjs-body-font-color-20);
+          border: 1px solid var(--grampsjs-border);
           border-radius: 5px;
           padding: 20px;
           max-width: 20em;
@@ -42,7 +42,7 @@ export class GrampsjsSysinfo extends GrampsjsAppStateMixin(LitElement) {
         >
           <grampsjs-icon
             path="${mdiContentCopy}"
-            color="var(--grampsjs-body-font-color-30)"
+            color="var(--grampsjs-text-faint)"
           ></grampsjs-icon>
         </md-icon-button>
         <grampsjs-tooltip for="copy-button" .appState="${this.appState}"

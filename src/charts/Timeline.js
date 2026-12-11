@@ -229,11 +229,11 @@ export function Timeline(
 
   svg.append('style').text(`
     .domain, .tick line {
-      stroke: var(--grampsjs-body-font-color-50);
+      stroke: var(--grampsjs-text-muted);
       stroke-width: 1.5;
     }
     .tick text {
-      fill: var(--grampsjs-body-font-color-50);
+      fill: var(--grampsjs-text-muted);
       font-weight: 550;
     }
     .event-dot {
@@ -247,7 +247,7 @@ export function Timeline(
       cursor: pointer;
     }
     .detail-line {
-      stroke: var(--grampsjs-body-font-color-50);
+      stroke: var(--grampsjs-text-muted);
       stroke-width: 1;
       opacity: 0.35;
     }
@@ -258,7 +258,7 @@ export function Timeline(
       font-family: var(--grampsjs-body-font-family);
     }
     .detail-date {
-      fill: var(--grampsjs-body-font-color-50);
+      fill: var(--grampsjs-text-muted);
       font-size: ${LABEL_FONT_SIZE}px;
       font-family: var(--grampsjs-body-font-family);
     }

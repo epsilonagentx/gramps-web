@@ -55,7 +55,7 @@ class GrampsjsFormEditLatLong extends GrampsjsNominatimSearchMixin(
       <div style="clear:left; height: 20px;"></div>
       ${this._renderSearchBox()} ${this._renderSearchResults()}
       <p
-        style="color:var(--grampsjs-body-font-color-40);font-size:0.9em;margin-bottom:0.25em;"
+        style="color:var(--grampsjs-text-disabled);font-size:0.9em;margin-bottom:0.25em;"
       >
         ${this._('Select a point on the map')}
       </p>

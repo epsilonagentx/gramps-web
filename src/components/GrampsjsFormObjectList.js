@@ -22,10 +22,8 @@ class GrampsjsFormObjectList extends GrampsjsAppStateMixin(LitElement) {
       css`
         md-icon-button {
           vertical-align: middle;
-          --grampsjs-icon-button-color: var(--grampsjs-body-font-color-40);
-          --grampsjs-icon-button-disabled-color: var(
-            --grampsjs-body-font-color-15
-          );
+          --grampsjs-icon-button-color: var(--grampsjs-text-disabled);
+          --grampsjs-icon-button-disabled-color: var(--grampsjs-text-faint);
           --grampsjs-icon-button-disabled-opacity: 1;
         }
       `,
