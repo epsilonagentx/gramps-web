@@ -41,8 +41,10 @@ export class GrampsjsViewNewBlogPost extends GrampsjsViewNewSource {
       <p>
         <md-outlined-text-field
           required
+          error-text="${this._('This field is mandatory')}"
           style="width:100%;"
           @input="${this.handleName}"
+          @blur="${this._validateRequired}"
           id="source-name"
         ></md-outlined-text-field>
       </p>
@@ -84,13 +86,7 @@ export class GrampsjsViewNewBlogPost extends GrampsjsViewNewSource {
     // <pre>${JSON.stringify(this.data, null, 2)}</pre>
   }
 
-  handleName(e) {
-    this.checkFormValidity()
-    this.data = {...this.data, title: e.target.value.trim()}
-  }
-
   _handleFormData(e) {
-    this.checkFormValidity()
     super._handleFormData(e)
     const originalTarget = e.composedPath()[0]
     if (originalTarget.id === 'media-list') {
@@ -113,21 +109,12 @@ export class GrampsjsViewNewBlogPost extends GrampsjsViewNewSource {
     }
   }
 
-  checkFormValidity() {
-    const name = this.shadowRoot.getElementById('source-name')
-    name.reportValidity()
-    try {
-      this.isFormValid = name?.validity?.valid
-    } catch {
-      this.isFormValid = false
-    }
-  }
-
   _reset() {
     super._reset()
     const name = this.shadowRoot.getElementById('source-name')
     if (name) {
       name.value = ''
+      name.error = false
     }
     const text = this.shadowRoot.querySelector('grampsjs-editor')
     text.reset()
