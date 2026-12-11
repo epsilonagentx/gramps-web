@@ -84,6 +84,8 @@ Optional attributes: `color`, `height`, `width`, `rotate`.
 
 For action icon color (add/edit/delete buttons), use `color="var(--md-sys-color-primary)"` — the accent, which adapts to light/dark mode. Text and icons on top of the accent use `--md-sys-color-on-primary`. There are no `--mdc-*` tokens any more; `npm run check:tokens` fails on any read of one.
 
+For text, icon, line and fill tones that are not the accent, use the role tokens in `global.css` rather than a literal alpha: `--grampsjs-text-strong`, `-text-secondary`, `-text-tertiary`, `-text-muted`, `-text-disabled`, `-text-faint` for text and icons, `--grampsjs-divider`, `-border`, `-border-strong` for lines, `--grampsjs-fill-subtle`, `-fill-strong` for fills and `--grampsjs-shadow-color` for shadows. The body text is `--grampsjs-body-font-color`. The numbered `--grampsjs-body-font-color-N` steps are gone.
+
 ### Mixins
 
 - **`GrampsjsAppStateMixin`** — adds `appState` property and the `_(key)` translation helper
