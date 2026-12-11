@@ -254,7 +254,7 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
         /* The app bar is a band across the top of the window, so the sidebar
            starts below it. The offset is padding rather than a shorter column
            on purpose: the sidebar's own background then still paints behind the
-           bar, which is translucent, instead of leaving mwc-drawer's plain
+           bar, which is translucent, instead of leaving the drawer's plain
            surface showing through in a different shade. */
         .sidebar {
           box-sizing: border-box;

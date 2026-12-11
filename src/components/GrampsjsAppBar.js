@@ -42,7 +42,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
         }
 
         /* A band across the whole window, above the sidebar as well as the
-           content. z-index clears mwc-drawer's own 6, so the bar stays on top
+           content. z-index clears the sidebar's own 6, so the bar stays on top
            of the sidebar — and of the modal drawer on small screens, which
            keeps the hamburger reachable to close it again. */
         header {

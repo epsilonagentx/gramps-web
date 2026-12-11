@@ -1,9 +1,9 @@
-import '@material/mwc-drawer'
 import '@material/web/progress/linear-progress.js'
 import '@material/web/button/filled-button.js'
 import '@material/web/button/text-button.js'
 import {mdiLogout} from '@mdi/js'
 import {LitElement, css, html} from 'lit'
+import {classMap} from 'lit/directives/class-map.js'
 import {installMediaQueryWatcher} from 'pwa-helpers/media-query.js'
 import {installRouter} from 'pwa-helpers/router.js'
 import {
@@ -56,6 +56,15 @@ import {applyScheme, DEFAULT_PRIMARY} from './theme.js'
 import {handleOIDCCallback, handleOIDCComplete} from './oidc.js'
 
 const BASE_DIR = ''
+
+// The element that has focus, however deep in shadow roots it sits.
+function deepActiveElement() {
+  let element = document.activeElement
+  while (element?.shadowRoot?.activeElement) {
+    element = element.shadowRoot.activeElement
+  }
+  return element
+}
 
 const MINIMUM_API_VERSION = '3.17.0'
 
@@ -120,6 +129,7 @@ export class GrampsJs extends LitElement {
       _showShortcuts: {type: Boolean},
       _shortcutPressed: {type: String},
       _navCollapsed: {type: Boolean},
+      _drawerOpen: {type: Boolean},
       _firstRunToken: {type: String},
       _loadingStrings: {type: Boolean},
       reindexNeeded: {type: Boolean},
@@ -143,7 +153,8 @@ export class GrampsJs extends LitElement {
     this._loadingStrings = false
     this._reindexNeeded = false
     this._semanticIndexStale = false
-    this._drawerWasOpen = false
+    this._drawerOpen = false
+    this._drawerReturnFocus = null
     this._navCollapsed = false
     this._metadataConfirmed = false
   }
@@ -174,39 +185,98 @@ export class GrampsJs extends LitElement {
           display: block;
         }
 
-        mwc-drawer {
+        #shell {
           /* Wider than the old 230px: the sidebar now carries a search field
              and an account card with an email address in it. */
-          --mdc-drawer-width: 268px;
-          --mdc-typography-headline6-font-family: var(
-            --grampsjs-heading-font-family
-          );
-          --mdc-typography-headline6-font-weight: 400;
-          --mdc-typography-headline6-font-size: 19px;
-        }
-
-        /* Collapsed by the hamburger: wide enough for the row icons alone. The
-           same variable drives the app content's left margin, so the content
-           reclaims the difference. */
-        mwc-drawer.rail {
-          --mdc-drawer-width: 72px;
-        }
-
-        /* mwc-drawer's own content box is full height, so the sidebar can only
-           pin its account card to the bottom if this wrapper passes that height
-           through. */
-        .drawer-content {
+          --grampsjs-drawer-width: 268px;
+          display: flex;
           height: 100%;
         }
 
-        /* The page scrolls here rather than in mwc-drawer's own app content box
-           one level up, which is in its shadow root and so cannot have its
-           scrollbar styled. Being exactly as tall as that box, this element
-           takes over the overflow and leaves nothing for the outer one to
-           scroll. The app bar overlays the top of this scrollport — hence
-           scroll-padding-top, so anchors and scrollIntoView() do not land
-           behind it. */
-        [slot='appContent'] {
+        /* Collapsed by the hamburger: wide enough for the row icons alone. */
+        #shell.rail {
+          --grampsjs-drawer-width: 72px;
+        }
+
+        #app-drawer {
+          box-sizing: border-box;
+          flex: 0 0 var(--grampsjs-drawer-width);
+          width: var(--grampsjs-drawer-width);
+          height: 100%;
+          overflow-x: hidden;
+          overflow-y: auto;
+          z-index: 6;
+          border-right: 1px solid rgba(0, 0, 0, 0.12);
+          background-color: var(--md-sys-color-surface);
+        }
+
+        #app-drawer:focus {
+          outline: none;
+        }
+
+        /* On a small screen the sidebar is a sheet laid over the page instead:
+           it slides in from the left above a dimmed scrim, and stays out of the
+           tab order while it is closed. */
+        #shell.modal #app-drawer {
+          position: fixed;
+          top: 0;
+          left: 0;
+          visibility: hidden;
+          transform: translateX(-100%);
+          box-shadow: 0 8px 10px -5px rgba(0, 0, 0, 0.2),
+            0 16px 24px 2px rgba(0, 0, 0, 0.14),
+            0 6px 30px 5px rgba(0, 0, 0, 0.12);
+          transition: transform 200ms cubic-bezier(0.4, 0, 0.2, 1),
+            visibility 0s linear 200ms;
+        }
+
+        #shell.modal.open #app-drawer {
+          visibility: visible;
+          transform: none;
+          transition: transform 250ms cubic-bezier(0.4, 0, 0.2, 1),
+            visibility 0s;
+        }
+
+        #scrim {
+          display: none;
+        }
+
+        #shell.modal #scrim {
+          display: block;
+          position: fixed;
+          inset: 0;
+          z-index: 5;
+          background-color: rgba(0, 0, 0, 0.32);
+          opacity: 0;
+          visibility: hidden;
+          transition: opacity 200ms cubic-bezier(0.4, 0, 0.2, 1),
+            visibility 0s linear 200ms;
+        }
+
+        #shell.modal.open #scrim {
+          opacity: 1;
+          visibility: visible;
+          transition: opacity 250ms cubic-bezier(0.4, 0, 0.2, 1), visibility 0s;
+        }
+
+        @media (prefers-reduced-motion: reduce) {
+          #shell.modal #app-drawer,
+          #shell.modal.open #app-drawer,
+          #shell.modal #scrim,
+          #shell.modal.open #scrim {
+            transition: none;
+          }
+        }
+
+        /* The page scrolls in this box, so its scrollbar can be styled. The
+           app bar overlays the top of this scrollport — hence scroll-padding-top,
+           so anchors and scrollIntoView() do not land behind it. Positioned so
+           that anything absolutely placed on a page is placed against the page
+           rather than the window. */
+        #app-content {
+          position: relative;
+          flex: 1;
+          min-width: 0;
           height: 100%;
           box-sizing: border-box;
           overflow-y: auto;
@@ -219,36 +289,36 @@ export class GrampsJs extends LitElement {
            switches that element to the native scrollbar and makes it ignore
            every ::-webkit-scrollbar rule below, arrows and inset included. */
         @supports not selector(::-webkit-scrollbar-thumb) {
-          [slot='appContent'] {
+          #app-content {
             scrollbar-color: var(--grampsjs-scrollbar-thumb-color) transparent;
           }
         }
 
-        [slot='appContent']::-webkit-scrollbar {
+        #app-content::-webkit-scrollbar {
           width: 12px;
         }
 
         /* The stepper arrows are the reason the track is inset at all: the top
            one sat behind the app bar, out of reach. They are absent on most
            platforms anyway, so drop them rather than shifting them down. */
-        [slot='appContent']::-webkit-scrollbar-button {
+        #app-content::-webkit-scrollbar-button {
           display: none;
         }
 
         /* Starts the scrollbar where the app bar ends. */
-        [slot='appContent']::-webkit-scrollbar-track {
+        #app-content::-webkit-scrollbar-track {
           margin-top: var(--grampsjs-app-bar-height);
           background: transparent;
         }
 
-        [slot='appContent']::-webkit-scrollbar-thumb {
+        #app-content::-webkit-scrollbar-thumb {
           border: 3px solid transparent;
           border-radius: 6px;
           background-color: var(--grampsjs-scrollbar-thumb-color);
           background-clip: content-box;
         }
 
-        [slot='appContent']::-webkit-scrollbar-thumb:hover {
+        #app-content::-webkit-scrollbar-thumb:hover {
           background-color: var(--grampsjs-scrollbar-thumb-hover-color);
         }
 
@@ -258,14 +328,14 @@ export class GrampsJs extends LitElement {
           );
         }
 
-        [slot='appContent'] md-linear-progress {
+        #app-content md-linear-progress {
           position: sticky;
           top: var(--grampsjs-app-bar-height);
           z-index: 4;
           visibility: hidden;
         }
 
-        [slot='appContent'] md-linear-progress.active {
+        #app-content md-linear-progress.active {
           visibility: visible;
         }
 
@@ -340,13 +410,18 @@ export class GrampsJs extends LitElement {
             overflow: visible !important;
           }
 
-          mwc-drawer {
-            --mdc-drawer-width: 0px;
+          #shell {
+            display: block;
             height: auto !important;
             overflow: visible !important;
           }
 
-          [slot='appContent'] {
+          #app-drawer,
+          #scrim {
+            display: none !important;
+          }
+
+          #app-content {
             height: auto !important;
             overflow: visible !important;
           }
@@ -360,7 +435,7 @@ export class GrampsJs extends LitElement {
           grampsjs-app-bar,
           grampsjs-tab-bar,
           grampsjs-dna-tab-bar,
-          [slot='appContent'] md-linear-progress {
+          #app-content md-linear-progress {
             display: none !important;
           }
         }
@@ -680,19 +755,26 @@ export class GrampsJs extends LitElement {
       this._loadStrings(grampsStrings, this.appState.settings.lang)
     }
     return html`
-      <mwc-drawer
-        type="${this.appState.screenSize !== 'small' ? 'dismissible' : 'modal'}"
-        id="app-drawer"
-        class="${this._railed ? 'rail' : ''}"
-        ?open="${this.appState.screenSize !== 'small'}"
+      <div
+        id="shell"
+        class="${classMap({
+          rail: this._railed,
+          modal: this._modalDrawer,
+          open: this._drawerOpen,
+        })}"
       >
-        <div class="drawer-content">
+        <aside
+          id="app-drawer"
+          tabindex="-1"
+          @keydown="${this._handleDrawerKeydown}"
+        >
           <grampsjs-main-menu
             .appState="${this.appState}"
             ?collapsed="${this._railed}"
           ></grampsjs-main-menu>
-        </div>
-        <div slot="appContent">
+        </aside>
+        <div id="scrim" aria-hidden="true" @click="${this._closeDrawer}"></div>
+        <div id="app-content">
           <grampsjs-app-bar
             .appState="${this.appState}"
             ?saving="${this._saving}"
@@ -703,7 +785,7 @@ export class GrampsJs extends LitElement {
             class="${this.progress ? 'active' : ''}"
           ></md-linear-progress>
 
-          <main>
+          <main ?inert="${this._modalDrawer && this._drawerOpen}">
             <grampsjs-tab-bar .appState="${this.appState}"></grampsjs-tab-bar>
             <grampsjs-dna-tab-bar
               .appState="${this.appState}"
@@ -720,7 +802,7 @@ export class GrampsJs extends LitElement {
             </grampsjs-pages>
           </main>
         </div>
-      </mwc-drawer>
+      </div>
     `
   }
 
@@ -731,33 +813,47 @@ export class GrampsJs extends LitElement {
     return this._navCollapsed && this.appState.screenSize !== 'small'
   }
 
+  // On a small screen the sidebar is a sheet over the page rather than a column
+  // beside it.
+  get _modalDrawer() {
+    return this.appState.screenSize === 'small'
+  }
+
   _toggleDrawer() {
-    if (this.appState.screenSize !== 'small') {
+    if (!this._modalDrawer) {
       this._navCollapsed = !this._navCollapsed
       return
     }
-    const drawer = this.shadowRoot.getElementById('app-drawer')
-    if (drawer === null) {
-      return
+    if (this._drawerOpen) {
+      this._closeDrawer()
+    } else {
+      this._openDrawer()
     }
-    // MDC refuses to close the drawer while it still carries the classes from
-    // its opening animation, and those are only cleared by a transitionend on
-    // the drawer root. A click inside that 250 ms window — or a transitionend
-    // that never arrives because the drawer was hidden mid-animation — would
-    // otherwise leave the hamburger doing nothing at all. Clearing them first
-    // costs the animation, never the toggle.
-    if (drawer.open) {
-      drawer.shadowRoot
-        ?.querySelector('.mdc-drawer')
-        ?.classList.remove('mdc-drawer--animate', 'mdc-drawer--opening')
-    }
-    drawer.open = !drawer.open
+  }
+
+  _openDrawer() {
+    this._drawerReturnFocus = deepActiveElement()
+    this._drawerOpen = true
   }
 
   _closeDrawer() {
-    const drawer = this.shadowRoot.getElementById('app-drawer')
-    if (drawer !== null && drawer.open) {
-      drawer.open = false
+    this._drawerOpen = false
+  }
+
+  _handleDrawerKeydown(event) {
+    if (event.key === 'Escape' && this._modalDrawer && this._drawerOpen) {
+      this._closeDrawer()
+    }
+  }
+
+  // The sheet takes focus when it opens, so Tab walks its rows, and hands it
+  // back to whatever opened it when it closes.
+  _handleDrawerFocus(wasOpen) {
+    if (this._drawerOpen) {
+      this.shadowRoot.getElementById('app-drawer')?.focus()
+    } else if (wasOpen) {
+      this._drawerReturnFocus?.focus?.()
+      this._drawerReturnFocus = null
     }
   }
 
@@ -867,48 +963,11 @@ export class GrampsJs extends LitElement {
     })
     this.addEventListener('nav', this._handleNav.bind(this))
     this.addEventListener('grampsjs:error', this._handleError.bind(this))
-    window.addEventListener('beforeprint', this._handleBeforePrint.bind(this))
-    window.addEventListener('afterprint', this._handleAfterPrint.bind(this))
     this.addEventListener(
       'grampsjs:notification',
       this._handleNotification.bind(this)
     )
     window.addEventListener('user:loggedout', this._handleLogout.bind(this))
-  }
-
-  _handleBeforePrint() {
-    const drawer = this.shadowRoot.getElementById('app-drawer')
-    if (!drawer) return
-    this._drawerWasOpen = drawer.open
-    drawer.open = false
-    // Also update mwc-drawer's shadow DOM synchronously — setting drawer.open
-    // only schedules a Lit microtask, which may not run before the browser
-    // captures the print layout.
-    drawer.shadowRoot
-      ?.querySelector('.mdc-drawer')
-      ?.classList.remove('mdc-drawer--open', 'mdc-drawer--animate')
-    const appContent = drawer.shadowRoot?.querySelector(
-      '.mdc-drawer-app-content'
-    )
-    if (appContent) {
-      appContent.style.marginLeft = '0'
-      appContent.style.overflow = 'visible'
-      appContent.style.height = 'auto'
-    }
-  }
-
-  _handleAfterPrint() {
-    const drawer = this.shadowRoot.getElementById('app-drawer')
-    if (!drawer) return
-    const appContent = drawer.shadowRoot?.querySelector(
-      '.mdc-drawer-app-content'
-    )
-    if (appContent) {
-      appContent.style.marginLeft = ''
-      appContent.style.overflow = ''
-      appContent.style.height = ''
-    }
-    drawer.open = this._drawerWasOpen
   }
 
   async _loadFrontendStrings(lang) {
@@ -1218,7 +1277,22 @@ export class GrampsJs extends LitElement {
     this.setPermissions()
   }
 
+  willUpdate(changed) {
+    // The sheet starts closed whenever the window crosses into or out of the
+    // small layout, so it neither reopens by itself nor stays open behind a
+    // layout that has no sheet.
+    if (
+      changed.has('appState') &&
+      changed.get('appState')?.screenSize !== this.appState.screenSize
+    ) {
+      this._drawerOpen = false
+    }
+  }
+
   updated(changed) {
+    if (changed.has('_drawerOpen')) {
+      this._handleDrawerFocus(changed.get('_drawerOpen'))
+    }
     if (
       changed.has('appState') &&
       this.loadingState > LOADING_STATE_UNAUTHORIZED_NOCONNECTION

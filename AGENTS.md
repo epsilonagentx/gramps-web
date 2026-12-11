@@ -6,10 +6,10 @@ This is the frontend for [Gramps Web](https://www.grampsweb.org/), a genealogica
 
 - **[LitElement](https://lit.dev/) (Web Components)** — every UI element is a custom element
 - **[Rollup](https://rollupjs.org/)** v4 for production builds (`rollup.config.js`); `@web/dev-server` for development
-- **[Material Web Components](https://github.com/material-components/material-web)** — UI primitives; the codebase contains a mix of the old v1 `@material/mwc-*` (`<mwc-button>` etc.) and the new v2 `@material/web` (`<md-button>` etc.). **New code should use `md-*` elements only.**
+- **[Material Web Components](https://github.com/material-components/material-web)** — UI primitives, the v2 `@material/web` package (`<md-filled-button>`, `<md-menu>` etc.). The old v1 `@material/mwc-*` components are gone. **New code should use `md-*` elements only.**
 - **[D3.js](https://d3js.org/)** — genealogical charts (fan chart, tree chart, relationship chart, Y-DNA lineage)
 - **[MapLibre GL](https://maplibre.org/)** — interactive maps
-- **[MDI icons](https://materialdesignicons.com/)** via `@mdi/js` — SVG path constants rendered through `<grampsjs-icon>`. The codebase also contains older `<mwc-icon>` usage. **New code should always use `<grampsjs-icon>`.**
+- **[MDI icons](https://materialdesignicons.com/)** via `@mdi/js` — SVG path constants rendered through `<grampsjs-icon>`. **Always use `<grampsjs-icon>`.**
 
 ## Development
 

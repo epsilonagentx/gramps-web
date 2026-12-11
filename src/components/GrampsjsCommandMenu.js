@@ -342,8 +342,8 @@ class GrampsjsCommandMenu extends GrampsjsAppStateMixin(LitElement) {
       return
     }
     // The panel is a popover so that it lives in the top layer. Anything else
-    // is at the mercy of an ancestor's transform — mwc-drawer animates itself
-    // with one, and that would make the drawer the containing block for a
+    // is at the mercy of an ancestor's transform — the drawer slides in with
+    // one on small screens, and that would make it the containing block for a
     // merely fixed panel, dragging it off-screen with the sidebar. Browsers
     // without the API fall back to the fixed positioning below.
     const panel = this.shadowRoot.getElementById('panel')
