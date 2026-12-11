@@ -21,6 +21,13 @@ import {classMap} from 'lit/directives/class-map.js'
 import '@material/web/iconbutton/icon-button.js'
 
 import {
+  mdiAccount,
+  mdiAccountMultiple,
+  mdiArchive,
+  mdiBookOpenVariant,
+  mdiCalendar,
+  mdiMapMarker,
+  mdiTextBox,
   mdiFamilyTree,
   mdiCreation,
   mdiDna,
@@ -48,7 +55,6 @@ import {
   mdiPlus,
   mdiChevronRight,
 } from '@mdi/js'
-import {addMenuItems} from './GrampsjsAddMenu.js'
 import './GrampsjsCommandMenu.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
@@ -71,8 +77,25 @@ const LIST_PAGES = [
 ]
 const DNA_PAGES = ['dna-matches', 'dna-chromosome', 'ydna']
 
-// The app bar's plus menu, restated in the shape the command menu takes.
-const ADD_COMMANDS = addMenuItems.map(([label, href, icon, keys]) => ({
+// What the Add row offers. The fourth field is the keyboard shortcut, the 'n'
+// chord handled in GrampsJs._handleKey and listed in its shortcuts dialog; the
+// command menu shows it beside the entry. Blog posts have no shortcut.
+const ADD_ITEMS = [
+  ['Person', '/new_person', mdiAccount, ['n', 'p']],
+  ['Family', '/new_family', mdiAccountMultiple, ['n', 'f']],
+  ['Event', '/new_event', mdiCalendar, ['n', 'e']],
+  ['Place', '/new_place', mdiMapMarker, ['n', 'l']],
+  ['Source', '/new_source', mdiBookOpenVariant, ['n', 's']],
+  ['Citation', '/new_citation', mdiBookmark, ['n', 'c']],
+  ['Repository', '/new_repository', mdiArchive, ['n', 'r']],
+  ['Note', '/new_note', mdiTextBox, ['n', 'n']],
+  ['Media Object', '/new_media', mdiImage, ['n', 'm']],
+  ['Task', '/new_task', mdiFormatListChecks, ['n', 't']],
+  ['Blog Post', '/new_blog_post', mdiRss, []],
+]
+
+// The same entries in the shape the command menu takes.
+const ADD_COMMANDS = ADD_ITEMS.map(([label, href, icon, keys]) => ({
   label,
   href: `${BASE_DIR}${href}`,
   icon,

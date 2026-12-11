@@ -8,8 +8,7 @@ have no app bar, and in the top app bar, where it has to read as a group set
 apart from the action icons.
 
 On small screens there is no room for three buttons in the app bar, so it
-collapses to a single button that opens a menu — the same pattern
-grampsjs-settings-menu and grampsjs-add-menu already use.
+collapses to a single button that opens a menu.
 
 The underlying setting is settings.theme ('light' | 'dark' | 'system'), which
 is also what the Theme select in Settings -> User writes, so the two stay in
