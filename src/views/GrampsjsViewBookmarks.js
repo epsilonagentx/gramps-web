@@ -8,7 +8,7 @@ import '../components/GrampsjsSearchResultList.js'
 export class GrampsjsViewBookmarks extends GrampsjsView {
   static get properties() {
     return {
-      _data: {type: Array},
+      _data: {type: Object},
       _searchResult: {type: Array},
       _isStale: {type: Boolean},
     }
@@ -17,7 +17,7 @@ export class GrampsjsViewBookmarks extends GrampsjsView {
   constructor() {
     super()
     this._searchResult = []
-    this._data = []
+    this._data = {}
     this._isStale = false
   }
 
@@ -43,9 +43,15 @@ export class GrampsjsViewBookmarks extends GrampsjsView {
     }
   }
 
+  // Bookmarks are stored as lists of handles per object type, and removing the
+  // last one of a type leaves an empty list behind.
+  get _isEmpty() {
+    return !Object.values(this._data).some(handles => handles.length > 0)
+  }
+
   render() {
     return html` <h2>${this._('_Bookmarks')}</h2>
-      ${this._data.length === 0
+      ${this._isEmpty
         ? html` <p>${this._('None')}.</p> `
         : html`
             <grampsjs-search-result-list
