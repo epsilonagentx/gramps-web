@@ -8,6 +8,10 @@ import '@material/web/tabs/primary-tab'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {fireEvent} from '../util.js'
 import {sharedStyles} from '../SharedStyles.js'
+import {
+  GrampsjsTabScrollFadeMixin,
+  tabScrollFadeStyles,
+} from '../mixins/GrampsjsTabScrollFadeMixin.js'
 
 const tabs = {
   'dna-matches': 'Matches',
@@ -15,21 +19,16 @@ const tabs = {
   ydna: 'Y-DNA',
 }
 
-class GrampsjsDnaTabBar extends GrampsjsAppStateMixin(LitElement) {
+class GrampsjsDnaTabBar extends GrampsjsTabScrollFadeMixin(
+  GrampsjsAppStateMixin(LitElement)
+) {
   static get styles() {
     return [
       sharedStyles,
+      tabScrollFadeStyles,
       css`
         md-tabs {
-          margin: 20px;
           margin-bottom: 40px;
-          width: max-content;
-          max-width: 100%;
-        }
-
-        md-primary-tab {
-          flex: 0 0 auto;
-          width: auto;
         }
       `,
     ]
@@ -57,8 +56,11 @@ class GrampsjsDnaTabBar extends GrampsjsAppStateMixin(LitElement) {
           `
         )}
       </md-tabs>
-      ${this.page}
     `
+  }
+
+  updated() {
+    this._updateFades()
   }
 
   _goTo(path) {

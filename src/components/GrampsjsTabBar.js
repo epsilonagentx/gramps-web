@@ -1,4 +1,4 @@
-import {html, css, LitElement} from 'lit'
+import {html, LitElement} from 'lit'
 
 import '@material/web/tabs/tabs'
 import '@material/web/tabs/primary-tab'
@@ -6,6 +6,10 @@ import '@material/web/tabs/primary-tab'
 import {fireEvent} from '../util.js'
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
+import {
+  GrampsjsTabScrollFadeMixin,
+  tabScrollFadeStyles,
+} from '../mixins/GrampsjsTabScrollFadeMixin.js'
 
 const tabs = {
   people: 'People',
@@ -24,51 +28,11 @@ const tabs = {
   },
 }
 
-class GrampsjsTabBar extends GrampsjsAppStateMixin(LitElement) {
+class GrampsjsTabBar extends GrampsjsTabScrollFadeMixin(
+  GrampsjsAppStateMixin(LitElement)
+) {
   static get styles() {
-    return [
-      sharedStyles,
-      css`
-        md-tabs {
-          margin: 20px;
-          width: max-content;
-          max-width: calc(100% - 40px);
-        }
-
-        /* A row wider than the screen scrolls sideways; the faded edge shows
-           that there is more behind it. */
-        md-tabs.fade-end {
-          mask-image: linear-gradient(
-            to right,
-            #000 calc(100% - 40px),
-            transparent
-          );
-        }
-
-        md-tabs.fade-start {
-          mask-image: linear-gradient(
-            to left,
-            #000 calc(100% - 40px),
-            transparent
-          );
-        }
-
-        md-tabs.fade-start.fade-end {
-          mask-image: linear-gradient(
-            to right,
-            transparent,
-            #000 40px,
-            #000 calc(100% - 40px),
-            transparent
-          );
-        }
-
-        md-primary-tab {
-          flex: 0 0 auto;
-          width: auto;
-        }
-      `,
-    ]
+    return [sharedStyles, tabScrollFadeStyles]
   }
 
   render() {
@@ -119,36 +83,6 @@ class GrampsjsTabBar extends GrampsjsAppStateMixin(LitElement) {
       tabs.activeTabIndex = this._activeTabIndex
     }
     this._updateFades()
-  }
-
-  connectedCallback() {
-    super.connectedCallback()
-    this._updateFades = this._updateFades.bind(this)
-    window.addEventListener('resize', this._updateFades)
-  }
-
-  disconnectedCallback() {
-    super.disconnectedCallback()
-    window.removeEventListener('resize', this._updateFades)
-  }
-
-  async _updateFades() {
-    const tabs = this.shadowRoot?.querySelector('md-tabs')
-    if (!tabs) {
-      return
-    }
-    await tabs.updateComplete
-    const scroller = tabs.shadowRoot?.querySelector('.tabs')
-    if (!scroller) {
-      return
-    }
-    if (this._scroller !== scroller) {
-      this._scroller = scroller
-      scroller.addEventListener('scroll', this._updateFades)
-    }
-    const maxScroll = scroller.scrollWidth - scroller.clientWidth
-    tabs.classList.toggle('fade-start', scroller.scrollLeft > 1)
-    tabs.classList.toggle('fade-end', scroller.scrollLeft < maxScroll - 1)
   }
 
   _permissionToSeeTab(page, key) {

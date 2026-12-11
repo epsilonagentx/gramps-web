@@ -24,17 +24,6 @@ export class GrampsjsViewDnaBase extends GrampsjsStaleDataMixin(GrampsjsView) {
     return [
       super.styles,
       css`
-        md-tabs {
-          margin-bottom: 40px;
-          width: max-content;
-          max-width: 100%;
-        }
-
-        md-primary-tab {
-          flex: 0 0 auto;
-          width: auto;
-        }
-
         md-outlined-select {
           min-width: min(320px, 100%);
           max-width: 100%;
