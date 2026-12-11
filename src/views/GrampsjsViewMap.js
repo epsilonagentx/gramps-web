@@ -25,6 +25,8 @@ const EMPTY_ARRAY = []
 
 const DEFAULT_CENTER = [20, 0]
 const DEFAULT_ZOOM = 2
+// The search bar alone is 48px tall; anything taller is the panel under it.
+const SEARCH_BAR_HEIGHT = 60
 
 export class GrampsjsViewMap extends GrampsjsStaleDataMixin(GrampsjsView) {
   static get styles() {
@@ -404,12 +406,15 @@ export class GrampsjsViewMap extends GrampsjsStaleDataMixin(GrampsjsView) {
     this._fitPersonPlaces(placeHandles)
   }
 
-  _fitPersonPlaces(handles) {
+  async _fitPersonPlaces(handles) {
     const handleSet = new Set(handles)
     const places = this._dataPlaces.filter(
       p => handleSet.has(p.handle) && this._hasCoords(p)
     )
     if (places.length === 0) return
+    // Let the card finish rendering, so that the part of the map it covers
+    // is known when the route is framed.
+    await this.updateComplete
     if (places.length === 1) {
       this.flyTo(
         parseFloat(places[0].profile.lat),
@@ -419,10 +424,45 @@ export class GrampsjsViewMap extends GrampsjsStaleDataMixin(GrampsjsView) {
     }
     const lats = places.map(p => parseFloat(p.profile.lat))
     const lngs = places.map(p => parseFloat(p.profile.long))
-    this._mapEl?.fitBounds([
-      [Math.min(...lngs), Math.min(...lats)],
-      [Math.max(...lngs), Math.max(...lats)],
-    ])
+    this._mapEl?.fitBounds(
+      [
+        [Math.min(...lngs), Math.min(...lats)],
+        [Math.max(...lngs), Math.max(...lats)],
+      ],
+      {padding: this._framePadding()}
+    )
+  }
+
+  /**
+   * Padding for framing something on the map: an even margin, plus the part
+   * of the map the search box covers. On a wide screen its panel stands at the
+   * left edge, on a phone it spans the top. If that would leave too little of
+   * the map free, the panel is folded away (the chevron opens it again).
+   */
+  _framePadding(margin = 60) {
+    const even = {top: margin, right: margin, bottom: margin, left: margin}
+    const map = this._mapEl?.getBoundingClientRect()
+    const searchbox = this._searchbox
+    if (!map || !searchbox) return even
+    const withCover = card => {
+      const padding = {...even}
+      if (!card) return padding
+      if (card.width >= map.width / 2) {
+        padding.top = card.bottom - map.top + margin / 2
+      } else if (card.height > SEARCH_BAR_HEIGHT) {
+        padding.left = card.right - map.left + margin / 2
+      }
+      return padding
+    }
+    const fits = p =>
+      map.width - p.left - p.right >= 200 &&
+      map.height - p.top - p.bottom >= 160
+    let padding = withCover(searchbox.coveredRect())
+    if (!fits(padding)) {
+      searchbox.collapse()
+      padding = withCover(searchbox.coveredRect())
+    }
+    return fits(padding) ? padding : even
   }
 
   _handleSearchFilterChange(event) {
@@ -462,7 +502,12 @@ export class GrampsjsViewMap extends GrampsjsStaleDataMixin(GrampsjsView) {
   }
 
   flyTo(latitude, longitude) {
-    this._mapEl.flyTo(latitude, longitude)
+    // Land in the middle of the part of the map the card leaves free. An
+    // offset is used, not padding, because padding would stay set on the map.
+    const {left, right, top, bottom} = this._framePadding(0)
+    this._mapEl.flyTo(latitude, longitude, {
+      offset: [(left - right) / 2, (top - bottom) / 2],
+    })
   }
 
   panTo(latitude, longitude) {

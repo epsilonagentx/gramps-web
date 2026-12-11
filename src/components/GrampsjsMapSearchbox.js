@@ -142,6 +142,12 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
           max-height: calc(var(--grampsjs-viewport-height) - 240px);
           font-size: 14px;
           line-height: 20px;
+          transition: max-height 0.25s ease;
+        }
+
+        #panel.collapsed {
+          max-height: 0;
+          overflow: hidden;
         }
 
         #panel::-webkit-scrollbar {
@@ -175,7 +181,26 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
         }
 
         #collapse-toggle {
+          display: flex;
+          justify-content: center;
+          padding: 2px 0;
+        }
+
+        #collapse-toggle.hidden {
           display: none;
+        }
+
+        #collapse-toggle button {
+          width: 36px;
+          height: 36px;
+          border-radius: 50%;
+          border: none;
+          cursor: pointer;
+          background: var(--md-sys-color-surface-container-high);
+          box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
+          display: flex;
+          align-items: center;
+          justify-content: center;
         }
 
         @media (max-width: 512px) {
@@ -189,35 +214,6 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
 
           #panel {
             max-height: 50vh;
-            transition: max-height 0.25s ease;
-          }
-
-          #panel.collapsed {
-            max-height: 0;
-            overflow: hidden;
-          }
-
-          #collapse-toggle {
-            display: flex;
-            justify-content: center;
-            padding: 2px 0;
-          }
-
-          #collapse-toggle.hidden {
-            display: none;
-          }
-
-          #collapse-toggle button {
-            width: 36px;
-            height: 36px;
-            border-radius: 50%;
-            border: none;
-            cursor: pointer;
-            background: var(--md-sys-color-surface-container-high);
-            box-shadow: 0 1px 4px rgba(0, 0, 0, 0.3);
-            display: flex;
-            align-items: center;
-            justify-content: center;
           }
         }
       `,
@@ -491,12 +487,13 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
   _handleSelected(index) {
     if (this.data.length === 0) return
     const item = this.data[index]
+    // Set before the event, so that the map can tell whether a card stays open.
+    this._panelState =
+      item.object_type === TYPE_EXTERNAL ? PANEL_EMPTY : PANEL_DETAILS
     fireEvent(this, 'mapsearch:selected', {
       object: item.object,
       object_type: item.object_type,
     })
-    this._panelState =
-      item.object_type === TYPE_EXTERNAL ? PANEL_EMPTY : PANEL_DETAILS
   }
 
   _handleClear() {
@@ -521,6 +518,33 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
 
   showDetails() {
     this._panelState = PANEL_DETAILS
+    this._collapsed = false
+  }
+
+  collapse() {
+    this._collapsed = true
+  }
+
+  /**
+   * The box the search bar covers on the map, in viewport pixels. With a panel
+   * open it extends to the most the panel can grow to, because its content
+   * loads after the selection and the box would otherwise be measured too
+   * short. The map uses it to frame a selection in the part that is left free.
+   */
+  coveredRect() {
+    const root = this.shadowRoot
+    const panel = root?.getElementById('panel')
+    const panelOpen = this._panelState !== PANEL_EMPTY && !this._collapsed
+    if (!panelOpen || !panel) {
+      return root?.getElementById('searchbar')?.getBoundingClientRect() ?? null
+    }
+    const box = root.getElementById('container').getBoundingClientRect()
+    const maxHeight = parseFloat(getComputedStyle(panel).maxHeight)
+    const reach = panel.getBoundingClientRect().top + maxHeight
+    const height = Number.isNaN(maxHeight)
+      ? box.height
+      : Math.max(box.height, reach - box.top)
+    return new DOMRect(box.x, box.y, box.width, height)
   }
 
   firstUpdated() {

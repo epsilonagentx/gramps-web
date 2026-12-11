@@ -277,12 +277,13 @@ class GrampsjsMap extends GrampsjsAppStateMixin(LitElement) {
     }
   }
 
-  flyTo(latitude, longitude) {
+  flyTo(latitude, longitude, options = {}) {
     if (this._map !== undefined) {
       this._map.flyTo({
         center: [longitude, latitude],
         zoom: Math.max(this._map.getZoom(), 14),
         speed: 2.5,
+        ...options,
       })
     }
   }
