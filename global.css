@@ -222,6 +222,10 @@ body {
     --grampsjs-fill-subtle: rgba(0, 0, 0, 0.05);
     --grampsjs-fill-strong: rgba(0, 0, 0, 0.2);
     --grampsjs-shadow-color: rgba(0, 0, 0, 0.2);
+    /* The two chromosome tracks of the DNA chromosome browser: paternal on top,
+       maternal below */
+    --grampsjs-dna-track-paternal: #eef1f5;
+    --grampsjs-dna-track-maternal: #f9ecee;
     --grampsjs-color-shade-40: rgb(40, 40, 40);
     --grampsjs-color-shade-120: rgb(120, 120, 120);
     --grampsjs-color-shade-200: rgb(200, 200, 200);
@@ -309,6 +313,8 @@ body {
     --grampsjs-fill-subtle: rgba(255, 255, 255, 0.08);
     --grampsjs-fill-strong: rgba(255, 255, 255, 0.22);
     --grampsjs-shadow-color: rgba(255, 255, 255, 0.22);
+    --grampsjs-dna-track-paternal: rgba(140, 170, 230, 0.2);
+    --grampsjs-dna-track-maternal: rgba(235, 140, 160, 0.2);
     --grampsjs-color-shade-40: rgb(215, 215, 215);
     --grampsjs-color-shade-120: rgb(135, 135, 135);
     --grampsjs-color-shade-200: rgb(55, 55, 55);

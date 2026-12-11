@@ -42,8 +42,8 @@ export function ChromosomeBrowser(
     intraGroupPadding = 0.15,
     barHeight = 11,
     tickPadding = 13,
-    colorP = '#EEF1F5',
-    colorM = '#F9ECEE',
+    colorP = 'var(--grampsjs-dna-track-paternal)',
+    colorM = 'var(--grampsjs-dna-track-maternal)',
   } = {}
 ) {
   const groups = Object.keys(chromosomeLength)
