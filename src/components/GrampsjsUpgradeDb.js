@@ -22,7 +22,7 @@ class GrampsjsUpgradeDb extends GrampsjsAppStateMixin(LitElement) {
           text-align: center;
           align-items: center;
           margin: 0 auto;
-          height: 100vh;
+          height: var(--grampsjs-viewport-height);
         }
 
         .center-xy div {

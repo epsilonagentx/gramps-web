@@ -72,7 +72,9 @@ export class GrampsjsViewTreeChartBase extends GrampsjsStaleDataMixin(
         }
 
         #chart {
-          height: calc(100vh - var(--grampsjs-tree-chart-offset));
+          height: calc(
+            var(--grampsjs-viewport-height) - var(--grampsjs-tree-chart-offset)
+          );
           margin-left: -40px;
           margin-right: -40px;
           margin-bottom: -25px;

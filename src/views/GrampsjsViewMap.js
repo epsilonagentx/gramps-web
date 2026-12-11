@@ -204,7 +204,7 @@ export class GrampsjsViewMap extends GrampsjsStaleDataMixin(GrampsjsView) {
         layerSwitcher
         locateControl
         width="100%"
-        height="calc(100vh - var(--grampsjs-app-bar-height) - 36px)"
+        height="calc(var(--grampsjs-viewport-height) - var(--grampsjs-app-bar-height) - 36px)"
         latitude="${center[0]}"
         longitude="${center[1]}"
         year="${this._year}"

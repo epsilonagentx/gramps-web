@@ -12,7 +12,9 @@ export class GrampsjsChartBase extends GrampsjsAppStateMixin(LitElement) {
       css`
         div#container {
           display: flex;
-          height: calc(100vh - var(--grampsjs-tree-chart-offset));
+          height: calc(
+            var(--grampsjs-viewport-height) - var(--grampsjs-tree-chart-offset)
+          );
           /* The charts pan and zoom like a map, so the browser must not claim
              the gestures for itself: without this, a touch drag scrolls the
              page and a pinch zooms the document instead of the chart. */

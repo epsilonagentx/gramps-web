@@ -108,13 +108,19 @@ body {
     /* Size of the icon buttons living in the app bar, kept a little under the
        bar height so they do not touch its edges. */
     --grampsjs-app-bar-icon-button-size: 28px;
+    /* The height a full-height view can use. 100vh is the viewport with a phone's
+       address bar tucked away, so a view sized from it hangs below the screen
+       while the bar shows; 100dvh follows the bar. The @supports block after
+       this rule upgrades it where dvh exists. */
+    --grampsjs-viewport-height: 100vh;
     /* Height of the family tree page's chart-picker tab bar. GrampsjsViewTree
        sets the bar to this, and the charts subtract it below, so the two cannot
        drift apart. */
     --grampsjs-tree-tab-bar-height: 44px;
     /* Everything stacked above a full-height chart on the family tree page: the
        app bar, the view's own top margin (8px) less the chart's -4px pull, and
-       the tab bar. A chart sized `100vh - this` fills exactly what is left.
+       the tab bar. A chart sized as the viewport height minus this fills
+       exactly what is left.
 
        Worth keeping derived rather than written out: this used to be a flat
        165px matching a 64px app bar and an 85px tab bar, and when both shrank
@@ -165,6 +171,12 @@ body {
     --md-outlined-select-text-field-outline-color: var(--grampsjs-field-outline-color);
     --md-outlined-select-text-field-hover-outline-color: var(--grampsjs-field-hover-outline-color);
     --md-outlined-select-text-field-focus-outline-width: 2px;
+}
+
+@supports (height: 100dvh) {
+    :root {
+        --grampsjs-viewport-height: 100dvh;
+    }
 }
 
 @media (max-width: 599px) {

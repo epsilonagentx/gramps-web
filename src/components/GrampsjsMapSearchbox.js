@@ -139,7 +139,7 @@ class GrampsjsMapSearchbox extends GrampsjsAppStateMixin(LitElement) {
           overflow-x: hidden;
           overflow-y: auto;
           scrollbar-width: thin;
-          max-height: calc(100vh - 240px);
+          max-height: calc(var(--grampsjs-viewport-height) - 240px);
           font-size: 14px;
           line-height: 20px;
         }

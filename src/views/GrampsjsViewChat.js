@@ -11,7 +11,10 @@ export class GrampsjsViewChat extends GrampsjsView {
         :host {
           /* Was a flat 85px: a 64px app bar plus 21px. The bar is a token now
              so this tracks it. */
-          height: calc(100vh - var(--grampsjs-app-bar-height) - 21px);
+          height: calc(
+            var(--grampsjs-viewport-height) - var(--grampsjs-app-bar-height) -
+              21px
+          );
           margin-top: 0;
           margin-bottom: 0;
           display: flex;

@@ -86,6 +86,8 @@ For action icon color (add/edit/delete buttons), use `color="var(--md-sys-color-
 
 For text, icon, line and fill tones that are not the accent, use the role tokens in `global.css` rather than a literal alpha: `--grampsjs-text-strong`, `-text-secondary`, `-text-tertiary`, `-text-muted`, `-text-disabled`, `-text-faint` for text and icons, `--grampsjs-divider`, `-border`, `-border-strong` for lines, `--grampsjs-fill-subtle`, `-fill-strong` for fills and `--grampsjs-shadow-color` for shadows. The body text is `--grampsjs-body-font-color`. The numbered `--grampsjs-body-font-color-N` steps are gone.
 
+Size a view that fills the screen from `var(--grampsjs-viewport-height)`, not from `100vh`. On a phone `100vh` is the viewport with the address bar tucked away, so the bottom of the view hangs below the visible screen while the bar shows; the token is `100dvh` wherever the browser supports it and `100vh` elsewhere.
+
 ### Mixins
 
 - **`GrampsjsAppStateMixin`** — adds `appState` property and the `_(key)` translation helper

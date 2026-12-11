@@ -348,7 +348,7 @@ export class GrampsJs extends LitElement {
           justify-content: center;
           align-items: center;
           margin: 0 auto;
-          height: 100vh;
+          height: var(--grampsjs-viewport-height);
         }
 
         .center-xy div {

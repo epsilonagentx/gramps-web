@@ -23,7 +23,10 @@ export class GrampsjsTimeline extends GrampsjsAppStateMixin(LitElement) {
           display: block;
           /* The subtracted app bar height is a token rather than a literal 64px
              so this follows the bar when it changes. */
-          height: calc(100vh - var(--grampsjs-app-bar-height) - 36px);
+          height: calc(
+            var(--grampsjs-viewport-height) - var(--grampsjs-app-bar-height) -
+              36px
+          );
           outline: none;
         }
 
