@@ -150,7 +150,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
             <md-icon-button class="edit" @click="${this._handleShare}">
               <grampsjs-icon
                 path="${mdiLinkPlus}"
-                color="var(--mdc-theme-secondary)"
+                color="var(--md-sys-color-primary)"
               ></grampsjs-icon>
             </md-icon-button>
           `
@@ -160,7 +160,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
             <md-icon-button class="edit" @click="${this._handleAdd}">
               <grampsjs-icon
                 path="${mdiPlus}"
-                color="var(--mdc-theme-secondary)"
+                color="var(--md-sys-color-primary)"
               ></grampsjs-icon>
             </md-icon-button>
           `
@@ -174,7 +174,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
             >
               <grampsjs-icon
                 path="${mdiPencil}"
-                color="var(--mdc-theme-secondary)"
+                color="var(--md-sys-color-primary)"
               ></grampsjs-icon>
             </md-icon-button>
           `
@@ -189,7 +189,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
             >
               <grampsjs-icon
                 path="${mdiArrowUp}"
-                color="var(--mdc-theme-secondary)"
+                color="var(--md-sys-color-primary)"
               ></grampsjs-icon>
             </md-icon-button>
             <md-icon-button
@@ -200,7 +200,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
             >
               <grampsjs-icon
                 path="${mdiArrowDown}"
-                color="var(--mdc-theme-secondary)"
+                color="var(--md-sys-color-primary)"
               ></grampsjs-icon>
             </md-icon-button>
           `
@@ -212,7 +212,7 @@ export class GrampsjsEditableList extends GrampsjsAppStateMixin(LitElement) {
       >
         <grampsjs-icon
           path="${mdiDelete}"
-          color="var(--mdc-theme-secondary)"
+          color="var(--md-sys-color-primary)"
         ></grampsjs-icon>
       </md-icon-button>
     `

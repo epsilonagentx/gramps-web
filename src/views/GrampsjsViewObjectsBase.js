@@ -256,7 +256,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
                     slot="icon"
                     .path="${mdiCheckboxMultipleOutline}"
                     height="20"
-                    color="var(--md-filled-button-label-text-color, var(--mdc-theme-on-primary))"
+                    color="var(--md-filled-button-label-text-color, var(--md-sys-color-on-primary))"
                   ></grampsjs-icon>
                   ${this._('Select')}
                 </md-filled-button>`
@@ -268,7 +268,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
                     slot="icon"
                     .path="${mdiCheckboxMultipleOutline}"
                     height="20"
-                    color="var(--mdc-theme-primary)"
+                    color="var(--md-sys-color-primary)"
                   ></grampsjs-icon>
                   ${this._('Select')}
                 </md-outlined-button>`
@@ -499,7 +499,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
         <grampsjs-icon
           slot="icon"
           .path="${mdiPlus}"
-          color="var(--mdc-theme-on-secondary)"
+          color="var(--md-sys-color-on-primary)"
         ></grampsjs-icon>
       </md-fab>
     `

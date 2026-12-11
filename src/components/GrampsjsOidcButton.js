@@ -68,7 +68,7 @@ class GrampsjsOidcButton extends LitElement {
     return html`<grampsjs-icon
       .path="${iconPath}"
       slot="icon"
-      color="var(--mdc-theme-primary)"
+      color="var(--md-sys-color-primary)"
     ></grampsjs-icon>`
   }
 

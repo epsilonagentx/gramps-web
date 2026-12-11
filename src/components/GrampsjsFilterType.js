@@ -15,8 +15,8 @@ export class GrampsjsFilterType extends GrampsjsAppStateMixin(LitElement) {
           text-transform: uppercase;
           font-family: var(--grampsjs-body-font-family);
           font-weight: 500;
-          color: var(--mdc-theme-primary);
-          border-color: var(--mdc-theme-primary);
+          color: var(--md-sys-color-primary);
+          border-color: var(--md-sys-color-primary);
           border-bottom-width: 1px;
         }
       `,

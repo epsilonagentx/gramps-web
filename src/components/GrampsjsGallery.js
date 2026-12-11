@@ -101,13 +101,13 @@ export class GrampsjsGallery extends GrampsjsAppStateMixin(LitElement) {
               <md-icon-button @click="${this._handleShareClick}">
                 <grampsjs-icon
                   path="${mdiLinkPlus}"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </md-icon-button>
               <md-icon-button @click="${this._handleAddClick}">
                 <grampsjs-icon
                   path="${mdiPlus}"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </md-icon-button>
             </div>
@@ -160,7 +160,7 @@ export class GrampsjsGallery extends GrampsjsAppStateMixin(LitElement) {
                       >
                         <grampsjs-icon
                           path="${mdiArrowLeft}"
-                          color="var(--mdc-theme-secondary)"
+                          color="var(--md-sys-color-primary)"
                         ></grampsjs-icon>
                       </md-icon-button>
                     `
@@ -175,7 +175,7 @@ export class GrampsjsGallery extends GrampsjsAppStateMixin(LitElement) {
                       >
                         <grampsjs-icon
                           path="${mdiArrowRight}"
-                          color="var(--mdc-theme-secondary)"
+                          color="var(--md-sys-color-primary)"
                         ></grampsjs-icon>
                       </md-icon-button>
                     `
@@ -188,7 +188,7 @@ export class GrampsjsGallery extends GrampsjsAppStateMixin(LitElement) {
                 >
                   <grampsjs-icon
                     path="${mdiDelete}"
-                    color="var(--mdc-theme-secondary)"
+                    color="var(--md-sys-color-primary)"
                   ></grampsjs-icon>
                 </md-icon-button>
               </div>

@@ -104,13 +104,13 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
         <md-icon-button class="edit" @click="${this._handleShareClick}">
           <grampsjs-icon
             path="${mdiLinkPlus}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
           ></grampsjs-icon>
         </md-icon-button>
         <md-icon-button class="edit" @click="${this._handleAddClick}">
           <grampsjs-icon
             path="${mdiPlus}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
           ></grampsjs-icon>
         </md-icon-button>
         ${this.dialogContent}
@@ -172,7 +172,7 @@ export class GrampsjsViewObjectNotes extends GrampsjsViewObjectsDetail {
                 <grampsjs-icon
                   path="${mdiLinkOff}"
                   class="edit"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                   icon="delete"
                 ></grampsjs-icon>
               </md-icon-button>

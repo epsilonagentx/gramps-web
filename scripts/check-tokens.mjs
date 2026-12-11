@@ -40,6 +40,21 @@ for (const file of files) {
   }
 }
 
+// --mdc-theme-* is an alias layer kept for the legacy mwc-* components. Code
+// of our own reads --md-sys-color-* directly. A declaration (":") is allowed,
+// since a component can retint the mwc-* element inside it that way.
+const aliasReads = []
+for (const file of files) {
+  if (file.endsWith('global.css')) continue
+  const text = readFileSync(file, 'utf8')
+  if (/var\(\s*--mdc-theme-/.test(text)) aliasReads.push(relative(ROOT, file))
+}
+if (aliasReads.length) {
+  console.error(`--mdc-theme-* is read in ${aliasReads.length} file(s); use --md-sys-color-*:`)
+  for (const file of aliasReads) console.error(`  ${file}`)
+  process.exit(1)
+}
+
 const missing = [...used.keys()].filter(name => !defined.has(name)).sort()
 if (missing.length) {
   console.error(`${missing.length} undefined ${PREFIX}* token(s):`)

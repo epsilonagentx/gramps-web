@@ -128,7 +128,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
           >
             <grampsjs-icon
               path="${this.rectHidden ? mdiAccount : mdiAccountOff}"
-              color="var(--mdc-theme-primary)"
+              color="var(--md-sys-color-primary)"
             ></grampsjs-icon>
           </md-icon-button>
           <grampsjs-tooltip for="btn-toggle-rect"
@@ -140,7 +140,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
           >
             <grampsjs-icon
               path="${mdiMagnifyPlus}"
-              color="var(--mdc-theme-primary)"
+              color="var(--md-sys-color-primary)"
             ></grampsjs-icon>
           </md-icon-button>
           <md-icon-button
@@ -150,7 +150,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
           >
             <grampsjs-icon
               path="${mdiMagnifyMinus}"
-              color="var(--mdc-theme-primary)"
+              color="var(--md-sys-color-primary)"
             ></grampsjs-icon>
           </md-icon-button>
           <md-icon-button
@@ -159,7 +159,7 @@ export class GrampsjsViewMediaLightbox extends GrampsjsView {
           >
             <grampsjs-icon
               path="${mdiDownload}"
-              color="var(--mdc-theme-primary)"
+              color="var(--md-sys-color-primary)"
             ></grampsjs-icon>
           </md-icon-button>
           <md-outlined-button @click="${this._handleButtonClick}">

@@ -502,7 +502,7 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
             <grampsjs-icon
               slot="icon"
               path="${mdiDownload}"
-              color="var(--mdc-theme-primary)"
+              color="var(--md-sys-color-primary)"
             ></grampsjs-icon>
             ${this._('Export')}
           </md-outlined-button>
@@ -510,7 +510,7 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
             <grampsjs-icon
               slot="icon"
               path="${mdiUpload}"
-              color="var(--mdc-theme-primary)"
+              color="var(--md-sys-color-primary)"
             ></grampsjs-icon>
             ${this._('Import')}
           </md-outlined-button>
@@ -615,7 +615,7 @@ export class GrampsjsViewAdminSettings extends GrampsjsView {
             <grampsjs-icon
               slot="icon"
               path="${mdiPlus}"
-              color="var(--mdc-theme-primary)"
+              color="var(--md-sys-color-primary)"
             ></grampsjs-icon>
             ${this._('New Tag')}
           </md-outlined-button>

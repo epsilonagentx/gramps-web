@@ -132,7 +132,7 @@ export class GrampsjsBreadcrumbs extends GrampsjsAppStateMixin(LitElement) {
                         ? mdiLockOutline
                         : mdiLockOpenVariantOutline}"
                       color="${this.edit
-                        ? 'var(--mdc-theme-secondary)'
+                        ? 'var(--md-sys-color-primary)'
                         : 'var(--grampsjs-body-font-color-40)'}"
                     ></grampsjs-icon>
                   </md-icon-button>

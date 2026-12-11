@@ -43,7 +43,7 @@ export class GrampsjsViewNewMedia extends GrampsjsNewMediaMixin(
           display: flex;
           align-items: center;
           justify-content: center;
-          background: var(--mdc-theme-surface, #fff);
+          background: var(--md-sys-color-surface, #fff);
           border: 1px solid var(--grampsjs-body-font-color-25);
           border-radius: 4px;
           overflow: hidden;
@@ -79,7 +79,7 @@ export class GrampsjsViewNewMedia extends GrampsjsNewMediaMixin(
         .file-fields h4 {
           margin: 0 0 8px 0;
           font-size: 0.9em;
-          color: var(--mdc-theme-on-surface, rgba(0, 0, 0, 0.6));
+          color: var(--md-sys-color-on-surface, rgba(0, 0, 0, 0.6));
         }
       `,
     ]
@@ -194,7 +194,7 @@ export class GrampsjsViewNewMedia extends GrampsjsNewMediaMixin(
           <div class="file-metadata">
             <div>${file.name}</div>
             <div
-              style="color: var(--mdc-theme-on-surface, rgba(0, 0, 0, 0.6)); font-size: 0.9em;"
+              style="color: var(--md-sys-color-on-surface, rgba(0, 0, 0, 0.6)); font-size: 0.9em;"
             >
               ${GrampsjsViewNewMedia._formatFileSize(file.size)}
             </div>

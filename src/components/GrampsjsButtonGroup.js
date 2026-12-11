@@ -15,7 +15,7 @@ export class GrampsjsButtonGroup extends GrampsjsAppStateMixin(LitElement) {
         }
 
         #button-container div {
-          border: 1px solid var(--mdc-theme-primary);
+          border: 1px solid var(--md-sys-color-primary);
           opacity: 0.9;
           border-radius: 8px;
           display: inline-block;

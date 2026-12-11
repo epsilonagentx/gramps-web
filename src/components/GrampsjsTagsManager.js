@@ -105,7 +105,7 @@ export class GrampsjsTagsManager extends GrampsjsTableBase {
                           >
                             <grampsjs-icon
                               path="${mdiPencil}"
-                              color="var(--mdc-theme-secondary)"
+                              color="var(--md-sys-color-primary)"
                             ></grampsjs-icon>
                           </md-icon-button>
                           <md-icon-button
@@ -114,7 +114,7 @@ export class GrampsjsTagsManager extends GrampsjsTableBase {
                           >
                             <grampsjs-icon
                               path="${mdiDelete}"
-                              color="var(--mdc-theme-secondary)"
+                              color="var(--md-sys-color-primary)"
                             ></grampsjs-icon>
                           </md-icon-button>
                         </div>

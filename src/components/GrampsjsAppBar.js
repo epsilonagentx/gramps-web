@@ -76,8 +76,8 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
         /* Edit mode stays solid: it is a state the user should not be able to
            overlook, and the secondary colour carries that on its own. */
         header.edit {
-          color: var(--mdc-theme-on-secondary);
-          background-color: var(--mdc-theme-secondary);
+          color: var(--md-sys-color-on-primary);
+          background-color: var(--md-sys-color-primary);
           backdrop-filter: none;
           -webkit-backdrop-filter: none;
         }

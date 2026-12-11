@@ -39,7 +39,7 @@ export class GrampsjsViewYDna extends GrampsjsViewDnaBase {
       <grampsjs-icon
         slot="icon"
         .path="${mdiPlus}"
-        color="var(--mdc-theme-on-secondary)"
+        color="var(--md-sys-color-on-primary)"
       ></grampsjs-icon>
     </md-fab>`
   }

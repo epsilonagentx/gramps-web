@@ -29,23 +29,16 @@ body {
     --wa-color-focus: var(--md-sys-color-primary);
     --wa-form-control-border-color: var(--md-sys-color-outline);
     /* End Web Awesome overrides */
-    --md-fab-secondary-container-color: var(--mdc-theme-secondary);
+    --md-fab-secondary-container-color: var(--md-sys-color-primary);
     --color-boy: #64b5f6;
     --color-girl: #ef9a9a;
     --color-unknown: #b0bec5;
     --color-other: #ce93d8;
+    /* Read only by the remaining mwc-* components; removed with them. */
     --mdc-theme-primary: var(--md-sys-color-primary);
     --mdc-theme-on-primary: var(--md-sys-color-on-primary);
-    --mdc-theme-secondary: var(--md-sys-color-secondary);
-    --mdc-theme-on-secondary: rgba(255, 255, 255, 0.95);
-    --mdc-theme-background: var(--md-sys-color-background);
     --mdc-theme-surface: var(--md-sys-color-surface);
     --mdc-theme-on-surface: var(--md-sys-color-on-surface);
-    --mdc-theme-text-primary-on-light: var(--md-sys-color-on-surface);
-    --mdc-theme-text-secondary-on-light: var(--grampsjs-body-font-color);
-    --mdc-theme-text-hint-on-light: var(--grampsjs-body-font-color);
-    --mdc-theme-text-disabled-on-light: var(--grampsjs-body-font-color);
-    --mdc-theme-text-icon-on-light: var(--grampsjs-body-font-color);
     --mdc-theme-text-primary-on-background: var(--grampsjs-body-font-color);
     --mdc-theme-text-secondary-on-background: var(--grampsjs-body-font-color-45);
     --grampsjs-face-rect-border-color: rgba(255, 255, 255, 0.6);
@@ -80,7 +73,7 @@ body {
     --grampsjs-task-progress: #ff9800;
     --grampsjs-task-done: rgba(65, 173, 73, 0.4);
     --grampsjs-editable-title-hover-background-color: color-mix(in srgb,
-            var(--mdc-theme-secondary) 20%,
+            var(--md-sys-color-primary) 20%,
             transparent);
     --grampsjs-delete-all-filter-chip-color: color-mix(in srgb,
             var(--md-sys-color-primary) 32%,
@@ -90,25 +83,25 @@ body {
             transparent);
     --grampsjs-connection-chart-person-box: #e6e6e6;
     --grampsjs-editable-list-hover-background-color: color-mix(in srgb,
-            var(--mdc-theme-secondary) 10%,
+            var(--md-sys-color-primary) 10%,
             transparent);
     --grampsjs-editable-list-active-background-color: color-mix(in srgb,
-            var(--mdc-theme-secondary) 20%,
+            var(--md-sys-color-primary) 20%,
             transparent);
     --grampsjs-editable-list-selected-active-background-color: color-mix(in srgb,
-            var(--mdc-theme-secondary) 30%,
+            var(--md-sys-color-primary) 30%,
             transparent);
     --grampsjs-editable-list-selected-hover-background-color: color-mix(in srgb,
-            var(--mdc-theme-secondary) 40%,
+            var(--md-sys-color-primary) 40%,
             transparent);
     --grampsjs-editable-list-selected-background-color: color-mix(in srgb,
-            var(--mdc-theme-secondary) 50%,
+            var(--md-sys-color-primary) 50%,
             transparent);
-    --grampsjs-color-link-font: var(--mdc-theme-secondary);
+    --grampsjs-color-link-font: var(--md-sys-color-primary);
     --grampsjs-color-link-hover: color-mix(in srgb,
-            var(--mdc-theme-secondary) 80%,
+            var(--md-sys-color-primary) 80%,
             black);
-    --grampsjs-color-page-loading-progress: var(--mdc-theme-secondary);
+    --grampsjs-color-page-loading-progress: var(--md-sys-color-primary);
     /* Height of the fixed top app bar. The bar itself, the spacer holding
        content clear of it, the loading bar and the inset of the page
        scrollbar all key off this one value.

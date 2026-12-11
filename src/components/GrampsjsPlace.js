@@ -47,7 +47,7 @@ export class GrampsjsPlace extends GrampsjsObject {
               >
                 <grampsjs-icon
                   path="${mdiPencil}"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </md-icon-button>
             `
@@ -67,7 +67,7 @@ export class GrampsjsPlace extends GrampsjsObject {
                   >
                     <grampsjs-icon
                       path="${mdiPencil}"
-                      color="var(--mdc-theme-secondary)"
+                      color="var(--md-sys-color-primary)"
                     ></grampsjs-icon>
                   </md-icon-button>
                 `
@@ -109,7 +109,7 @@ export class GrampsjsPlace extends GrampsjsObject {
               ${this._('Open in map')}
               <grampsjs-icon
                 path="${mdiArrowExpandAll}"
-                color="var(--mdc-theme-primary)"
+                color="var(--md-sys-color-primary)"
                 slot="icon"
               ></grampsjs-icon>
             </md-outlined-button>

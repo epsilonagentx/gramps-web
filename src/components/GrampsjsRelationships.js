@@ -59,7 +59,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
 
         .edit-buttons > md-icon-button {
           --md-icon-button-icon-size: 24px;
-          --md-icon-button-icon-color: var(--mdc-theme-secondary);
+          --md-icon-button-icon-color: var(--md-sys-color-primary);
           --md-icon-button-icon-opacity: 1;
           width: 40px;
           height: 40px;
@@ -182,7 +182,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
       <md-icon-button class="edit" @click="${onClick}" title="${title}">
         <grampsjs-icon
           path="${mdiLinkOff}"
-          color="var(--mdc-theme-secondary)"
+          color="var(--md-sys-color-primary)"
         ></grampsjs-icon>
       </md-icon-button>
     `
@@ -224,7 +224,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
           ${this._('Add person as child to an existing family')}
           <grampsjs-icon
             path="${mdiLinkVariantPlus}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
             slot="icon"
           ></grampsjs-icon>
         </md-outlined-button>
@@ -232,7 +232,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
           ${this._('Add a new set of parents')}
           <grampsjs-icon
             path="${mdiAccountMultiplePlus}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
             slot="icon"
           ></grampsjs-icon>
         </md-outlined-button>
@@ -250,7 +250,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
           ${this._('Add a new family with person as parent')}
           <grampsjs-icon
             path="${mdiAccountMultiplePlus}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
             slot="icon"
           ></grampsjs-icon>
         </md-outlined-button>
@@ -339,7 +339,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
         >
           <grampsjs-icon
             path="${mdiArrowUp}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
             height="20"
             width="20"
           ></grampsjs-icon>
@@ -351,7 +351,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
         >
           <grampsjs-icon
             path="${mdiArrowDown}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
             height="20"
             width="20"
           ></grampsjs-icon>
@@ -423,7 +423,7 @@ export class GrampsjsRelationships extends GrampsjsAppStateMixin(LitElement) {
     >
       <grampsjs-icon
         path="${mdiAccountMultiple}"
-        color="var(--mdc-theme-primary)"
+        color="var(--md-sys-color-primary)"
         slot="icon"
       ></grampsjs-icon>
       ${this._('Family')}

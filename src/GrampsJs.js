@@ -621,7 +621,7 @@ export class GrampsJs extends LitElement {
           <grampsjs-icon
             slot="icon"
             .path="${mdiLogout}"
-            color="var(--md-filled-button-label-text-color, var(--mdc-theme-on-primary))"
+            color="var(--md-filled-button-label-text-color, var(--md-sys-color-on-primary))"
           ></grampsjs-icon>
           ${this._('Log out')}
         </md-filled-button>

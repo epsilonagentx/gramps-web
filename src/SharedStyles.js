@@ -298,15 +298,7 @@ export const sharedStyles = css`
   }
 
   .edit {
-    color: var(--mdc-theme-secondary);
-    --mdc-theme-primary: var(--mdc-theme-secondary);
-    --mdc-theme-on-primary: var(--mdc-theme-on-secondary);
-    --md-sys-color-primary: var(--md-sys-color-secondary);
-    --md-sys-color-on-primary: var(--md-sys-color-on-secondary);
-    --md-sys-color-primary-container: var(--md-sys-color-secondary-container);
-    --md-sys-color-on-primary-container: var(
-      --md-sys-color-on-secondary-container
-    );
+    color: var(--md-sys-color-primary);
   }
 
   h2 .given-name {
@@ -408,10 +400,10 @@ export const sharedStyles = css`
   }
 
   md-outlined-text-field.drag-hover {
-    --md-outlined-text-field-outline-color: var(--mdc-theme-secondary);
-    --md-outlined-text-field-hover-outline-color: var(--mdc-theme-secondary);
-    --md-outlined-text-field-hover-outline-width: var(--mdc-theme-secondary);
-    --md-outlined-text-field-outline-width: var(--mdc-theme-secondary);
+    --md-outlined-text-field-outline-color: var(--md-sys-color-primary);
+    --md-outlined-text-field-hover-outline-color: var(--md-sys-color-primary);
+    --md-outlined-text-field-hover-outline-width: var(--md-sys-color-primary);
+    --md-outlined-text-field-outline-width: var(--md-sys-color-primary);
     --md-outlined-text-field-input-text-color: var(
       --grampsjs-body-font-color-50
     );

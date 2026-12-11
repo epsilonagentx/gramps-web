@@ -30,8 +30,8 @@ export class GrampsjsFilterChip extends GrampsjsAppStateMixin(LitElement) {
           padding: 6px 14px;
           border-radius: 8px;
           margin: 5px 5px;
-          background-color: var(--mdc-theme-primary);
-          color: var(--mdc-theme-on-primary);
+          background-color: var(--md-sys-color-primary);
+          color: var(--md-sys-color-on-primary);
           line-height: 18px;
         }
 
@@ -75,7 +75,7 @@ export class GrampsjsFilterChip extends GrampsjsAppStateMixin(LitElement) {
         >
           <grampsjs-icon
             path="${mdiClose}"
-            color="var(--mdc-theme-on-primary)"
+            color="var(--md-sys-color-on-primary)"
             width="14"
             height="14"
           ></grampsjs-icon> </md-icon-button

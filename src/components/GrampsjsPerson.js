@@ -154,7 +154,7 @@ export class GrampsjsPerson extends GrampsjsObject {
         ${this._('Show in tree')}
         <grampsjs-icon
           path="${mdiFamilyTree}"
-          color="var(--mdc-theme-primary)"
+          color="var(--md-sys-color-primary)"
           slot="icon"
         >
         </grampsjs-icon>
@@ -168,7 +168,7 @@ export class GrampsjsPerson extends GrampsjsObject {
         ${this._('Show on timeline')}
         <grampsjs-icon
           path="${mdiTimelineOutline}"
-          color="var(--mdc-theme-primary)"
+          color="var(--md-sys-color-primary)"
           slot="icon"
         ></grampsjs-icon>
       </md-outlined-button>
@@ -181,7 +181,7 @@ export class GrampsjsPerson extends GrampsjsObject {
         ${this._('Open in map')}
         <grampsjs-icon
           path="${mdiMap}"
-          color="var(--mdc-theme-primary)"
+          color="var(--md-sys-color-primary)"
           slot="icon"
         ></grampsjs-icon>
       </md-outlined-button>
@@ -194,7 +194,7 @@ export class GrampsjsPerson extends GrampsjsObject {
         ${this._('External Search')}
         <grampsjs-icon
           path="${mdiSearchWeb}"
-          color="var(--mdc-theme-primary)"
+          color="var(--md-sys-color-primary)"
           slot="icon"
         >
         </grampsjs-icon>
@@ -215,7 +215,7 @@ export class GrampsjsPerson extends GrampsjsObject {
         ${this._('DNA matches')}
         <grampsjs-icon
           path="${mdiDna}"
-          color="var(--mdc-theme-primary)"
+          color="var(--md-sys-color-primary)"
           slot="icon"
         ></grampsjs-icon>
       </md-outlined-button>

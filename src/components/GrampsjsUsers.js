@@ -60,7 +60,7 @@ export class GrampsjsUsers extends GrampsjsTableBase {
           background: none;
           border: none;
           padding: 4px 0;
-          color: var(--mdc-theme-secondary);
+          color: var(--md-sys-color-primary);
         }
 
         .clear-filters:hover {
@@ -140,7 +140,7 @@ export class GrampsjsUsers extends GrampsjsTableBase {
                     path="${mdiPencil}"
                     height="20"
                     width="20"
-                    color="var(--mdc-theme-secondary)"
+                    color="var(--md-sys-color-primary)"
                   ></grampsjs-icon>
                 </md-icon-button>
                 <grampsjs-tooltip for="button-edit-${index}">
@@ -214,7 +214,7 @@ export class GrampsjsUsers extends GrampsjsTableBase {
                   path="${mdiFilterOff}"
                   height="24"
                   width="24"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </button>
               <grampsjs-tooltip for="btn-clear-filters">
@@ -242,7 +242,7 @@ export class GrampsjsUsers extends GrampsjsTableBase {
         >
           <grampsjs-icon
             path="${mdiAccountPlus}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
           ></grampsjs-icon>
         </md-icon-button>
         <grampsjs-tooltip for="button-add">
@@ -257,7 +257,7 @@ export class GrampsjsUsers extends GrampsjsTableBase {
         >
           <grampsjs-icon
             path="${mdiAccountMultiplePlus}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
           ></grampsjs-icon>
         </md-icon-button>
         <grampsjs-tooltip for="button-import">
@@ -272,7 +272,7 @@ export class GrampsjsUsers extends GrampsjsTableBase {
         >
           <grampsjs-icon
             path="${mdiDownload}"
-            color="var(--mdc-theme-secondary)"
+            color="var(--md-sys-color-primary)"
           ></grampsjs-icon>
         </md-icon-button>
         <grampsjs-tooltip for="button-export">

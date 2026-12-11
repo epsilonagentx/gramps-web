@@ -676,7 +676,7 @@ export class GrampsjsObject extends GrampsjsAppStateMixin(LitElement) {
                   <grampsjs-icon
                     slot="icon"
                     path="${mdiPencil}"
-                    color="var(--mdc-theme-secondary)"
+                    color="var(--md-sys-color-primary)"
                   ></grampsjs-icon>
                   ${this._('Edit coordinates')}
                 </md-outlined-button>

@@ -27,9 +27,9 @@ export class GrampsjsViewAnniversaries extends GrampsjsConnectedComponent {
           height: 38px;
           width: 38px;
           border-radius: 19px;
-          background-color: var(--mdc-theme-primary);
+          background-color: var(--md-sys-color-primary);
           opacity: 0.6;
-          color: var(--mdc-theme-on-primary);
+          color: var(--md-sys-color-on-primary);
           font-size: 15px;
           line-height: 38px;
           display: inline-block;

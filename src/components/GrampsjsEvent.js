@@ -46,7 +46,7 @@ export class GrampsjsEvent extends GrampsjsObject {
               >
                 <grampsjs-icon
                   path="${mdiPencil}"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </md-icon-button>
               <grampsjs-tooltip for="btn-edit-type"
@@ -72,7 +72,7 @@ export class GrampsjsEvent extends GrampsjsObject {
             >
               <grampsjs-icon
                 path="${mdiPencil}"
-                color="var(--mdc-theme-secondary)"
+                color="var(--md-sys-color-primary)"
               ></grampsjs-icon>
             </md-icon-button>
           `
@@ -112,7 +112,7 @@ export class GrampsjsEvent extends GrampsjsObject {
             >
               <grampsjs-icon
                 path="${mdiPencil}"
-                color="var(--mdc-theme-secondary)"
+                color="var(--md-sys-color-primary)"
               ></grampsjs-icon>
             </md-icon-button>
           `
@@ -125,7 +125,7 @@ export class GrampsjsEvent extends GrampsjsObject {
                 ${this._('Show on timeline')}
                 <grampsjs-icon
                   path="${mdiTimelineOutline}"
-                  color="var(--mdc-theme-primary)"
+                  color="var(--md-sys-color-primary)"
                   slot="icon"
                 ></grampsjs-icon>
               </md-outlined-button>

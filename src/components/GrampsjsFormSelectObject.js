@@ -64,7 +64,7 @@ class GrampsjsFormSelectObject extends GrampsjsAppStateMixin(LitElement) {
         <grampsjs-icon
           slot="icon"
           path="${this.iconPath}"
-          color="var(--md-outlined-button-label-text-color, var(--mdc-theme-primary))"
+          color="var(--md-outlined-button-label-text-color, var(--md-sys-color-primary))"
         ></grampsjs-icon>
         ${this.label || this._(btnLabel[this.objectType]) || this._('Select')}
       </md-outlined-button>

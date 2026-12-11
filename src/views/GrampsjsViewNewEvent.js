@@ -131,7 +131,7 @@ export class GrampsjsViewNewEvent extends GrampsjsNewEventMixin(
                     >
                       <grampsjs-icon
                         path="${mdiDelete}"
-                        color="var(--mdc-theme-secondary)"
+                        color="var(--md-sys-color-primary)"
                       ></grampsjs-icon>
                     </md-icon-button>
                   </md-list-item>
@@ -146,7 +146,7 @@ export class GrampsjsViewNewEvent extends GrampsjsNewEventMixin(
           <grampsjs-icon
             slot="icon"
             path="${mdiAccountPlus}"
-            color="var(--md-outlined-button-label-text-color, var(--mdc-theme-primary))"
+            color="var(--md-outlined-button-label-text-color, var(--md-sys-color-primary))"
           ></grampsjs-icon>
           ${this._('Add Participant')}
         </md-outlined-button>

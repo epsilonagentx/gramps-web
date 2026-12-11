@@ -45,7 +45,7 @@ class GrampsjsFormName extends GrampsjsAppStateMixin(LitElement) {
 
         /* .edit sets color, which does not reach the slotted icon */
         md-icon-button.edit {
-          --grampsjs-icon-button-color: var(--mdc-theme-secondary);
+          --grampsjs-icon-button-color: var(--md-sys-color-primary);
         }
       `,
     ]

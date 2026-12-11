@@ -205,7 +205,7 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
         }
 
         .framed {
-          border: 1px solid var(--mdc-theme-secondary);
+          border: 1px solid var(--md-sys-color-primary);
           border-radius: 8px;
           padding: 20px 25px;
         }
@@ -251,9 +251,11 @@ class GrampsjsEditor extends GrampsjsAppStateMixin(LitElement) {
 
         .draft-banner md-text-button {
           --md-text-button-label-text-size: 13px;
-          --md-text-button-label-text-color: var(--mdc-theme-secondary);
-          --md-text-button-hover-label-text-color: var(--mdc-theme-secondary);
-          --md-text-button-pressed-label-text-color: var(--mdc-theme-secondary);
+          --md-text-button-label-text-color: var(--md-sys-color-primary);
+          --md-text-button-hover-label-text-color: var(--md-sys-color-primary);
+          --md-text-button-pressed-label-text-color: var(
+            --md-sys-color-primary
+          );
         }
 
         .draft-banner md-icon-button {

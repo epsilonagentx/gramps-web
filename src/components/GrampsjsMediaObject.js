@@ -41,7 +41,7 @@ export class GrampsjsMediaObject extends GrampsjsObject {
 
         /* .edit sets color, which does not reach the slotted icon */
         md-icon-button.edit {
-          --grampsjs-icon-button-color: var(--mdc-theme-secondary);
+          --grampsjs-icon-button-color: var(--md-sys-color-primary);
         }
 
         grampsjs-img {
@@ -87,7 +87,7 @@ export class GrampsjsMediaObject extends GrampsjsObject {
           size: 12px;
           margin-right: -0.5em;
           margin-top: -0.5em;
-          --grampsjs-icon-button-color: var(--mdc-theme-primary);
+          --grampsjs-icon-button-color: var(--md-sys-color-primary);
         }
       `,
     ]
@@ -374,7 +374,7 @@ export class GrampsjsMediaObject extends GrampsjsObject {
                 <grampsjs-icon
                   slot="icon"
                   path="${mdiTextRecognition}"
-                  color="var(--mdc-theme-primary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
                 ${this._('Text Recognition')}
               </md-outlined-button>

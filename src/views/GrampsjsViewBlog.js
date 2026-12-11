@@ -83,7 +83,7 @@ export class GrampsjsViewBlog extends GrampsjsStaleDataMixin(GrampsjsView) {
         <grampsjs-icon
           slot="icon"
           .path="${mdiPlus}"
-          color="var(--mdc-theme-on-secondary)"
+          color="var(--md-sys-color-on-primary)"
         ></grampsjs-icon>
       </md-fab>
     `

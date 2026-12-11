@@ -33,7 +33,7 @@ class GrampsjsRect extends LitElement {
         }
 
         .rect.selected {
-          border: 3px solid var(--mdc-theme-secondary);
+          border: 3px solid var(--md-sys-color-primary);
           box-shadow: 0px 0px 0px 9999px
             var(--grampsjs-face-rect-border-shadow-color);
         }

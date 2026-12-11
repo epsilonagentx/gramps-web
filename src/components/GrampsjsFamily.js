@@ -136,7 +136,7 @@ export class GrampsjsFamily extends GrampsjsObject {
                     >
                       <grampsjs-icon
                         path="${mdiPencil}"
-                        color="var(--mdc-theme-secondary)"
+                        color="var(--md-sys-color-primary)"
                       ></grampsjs-icon>
                     </md-icon-button>
                   </div>
@@ -194,7 +194,7 @@ export class GrampsjsFamily extends GrampsjsObject {
                           >
                             <grampsjs-icon
                               path="${mdiLinkOff}"
-                              color="var(--mdc-theme-secondary)"
+                              color="var(--md-sys-color-primary)"
                             ></grampsjs-icon>
                           </md-icon-button>
                         `
@@ -207,7 +207,7 @@ export class GrampsjsFamily extends GrampsjsObject {
                     >
                       <grampsjs-icon
                         path="${mdiLinkPlus}"
-                        color="var(--mdc-theme-secondary)"
+                        color="var(--md-sys-color-primary)"
                       ></grampsjs-icon>
                     </md-icon-button>
                     <md-icon-button
@@ -218,7 +218,7 @@ export class GrampsjsFamily extends GrampsjsObject {
                     >
                       <grampsjs-icon
                         path="${mdiPlus}"
-                        color="var(--mdc-theme-secondary)"
+                        color="var(--md-sys-color-primary)"
                       ></grampsjs-icon>
                     </md-icon-button>
                   </div>

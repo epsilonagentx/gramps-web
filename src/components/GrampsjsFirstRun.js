@@ -55,7 +55,7 @@ class GrampsjsFirstRun extends GrampsjsAppStateMixin(LitElement) {
         h1,
         h2,
         h3 {
-          color: var(--mdc-theme-primary);
+          color: var(--md-sys-color-primary);
         }
 
         h2 {

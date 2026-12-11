@@ -56,7 +56,7 @@ export class GrampsjsRepository extends GrampsjsObject {
                   >
                     <grampsjs-icon
                       path="${mdiPencil}"
-                      color="var(--mdc-theme-secondary)"
+                      color="var(--md-sys-color-primary)"
                     ></grampsjs-icon>
                   </md-icon-button>
                 </dd>

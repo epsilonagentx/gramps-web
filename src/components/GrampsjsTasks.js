@@ -62,7 +62,7 @@ class GrampsjsTasks extends GrampsjsAppStateMixin(LitElement) {
         }
 
         span.link {
-          color: var(--mdc-theme-text-primary-on-background);
+          color: var(--grampsjs-body-font-color);
           padding: 0;
         }
 

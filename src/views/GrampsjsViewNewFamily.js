@@ -84,7 +84,7 @@ export class GrampsjsViewNewFamily extends GrampsjsViewNewObject {
               >
                 <grampsjs-icon
                   path="${mdiClose}"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </md-icon-button>
             </div>
@@ -104,7 +104,7 @@ export class GrampsjsViewNewFamily extends GrampsjsViewNewObject {
         <grampsjs-icon
           slot="icon"
           path="${mdiPlus}"
-          color="var(--md-outlined-button-label-text-color, var(--mdc-theme-primary))"
+          color="var(--md-outlined-button-label-text-color, var(--md-sys-color-primary))"
         ></grampsjs-icon>
         ${this._('Add child')}
       </md-outlined-button>

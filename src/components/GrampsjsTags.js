@@ -134,7 +134,7 @@ export class GrampsjsTags extends GrampsjsAppStateMixin(LitElement) {
               >
                 <grampsjs-icon
                   path="${mdiTagPlus}"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </md-icon-button>
               <grampsjs-tooltip for="btn-tag" .appState="${this.appState}"

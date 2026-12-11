@@ -193,7 +193,7 @@ export class GrampsjsTask extends GrampsjsAppStateMixin(LitElement) {
                       >
                         <grampsjs-icon
                           path="${mdiContentSave}"
-                          color="var(--mdc-theme-secondary)"
+                          color="var(--md-sys-color-primary)"
                         ></grampsjs-icon>
                       </md-icon-button>
                       <grampsjs-tooltip for="btn-save-note"
@@ -207,7 +207,7 @@ export class GrampsjsTask extends GrampsjsAppStateMixin(LitElement) {
                       >
                         <grampsjs-icon
                           path="${mdiClose}"
-                          color="var(--mdc-theme-secondary)"
+                          color="var(--md-sys-color-primary)"
                         ></grampsjs-icon>
                       </md-icon-button>
                       <grampsjs-tooltip for="btn-cancel-note"
@@ -223,7 +223,7 @@ export class GrampsjsTask extends GrampsjsAppStateMixin(LitElement) {
                       >
                         <grampsjs-icon
                           path="${mdiPencil}"
-                          color="var(--mdc-theme-secondary)"
+                          color="var(--md-sys-color-primary)"
                         ></grampsjs-icon>
                       </md-icon-button>
                       <grampsjs-tooltip for="btn-edit-note"
@@ -256,7 +256,7 @@ export class GrampsjsTask extends GrampsjsAppStateMixin(LitElement) {
               >
                 <grampsjs-icon
                   path="${this._editingGallery ? mdiPencilOff : mdiPencil}"
-                  color="var(--mdc-theme-secondary)"
+                  color="var(--md-sys-color-primary)"
                 ></grampsjs-icon>
               </md-icon-button>
               <grampsjs-tooltip for="btn-edit-gallery"

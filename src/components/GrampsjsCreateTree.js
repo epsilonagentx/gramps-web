@@ -33,7 +33,7 @@ class GrampsjsCreateTree extends GrampsjsAppStateMixin(LitElement) {
         }
 
         h2 {
-          color: var(--mdc-theme-primary);
+          color: var(--md-sys-color-primary);
           font-size: 32px;
           font-weight: 600;
         }

@@ -50,7 +50,7 @@ export class GrampsjsViewReport extends GrampsjsView {
         >
           <grampsjs-icon
             path="${mdiArrowLeft}"
-            color="var(--mdc-theme-primary)"
+            color="var(--md-sys-color-primary)"
           ></grampsjs-icon>
         </md-icon-button>
         ${this._(this.data.name)}

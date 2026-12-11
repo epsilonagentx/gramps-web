@@ -91,7 +91,7 @@ export class GrampsjsViewNewPlace extends GrampsjsViewNewObject {
           <grampsjs-icon
             slot="icon"
             path="${mdiMapMarker}"
-            color="var(--md-outlined-button-label-text-color, var(--mdc-theme-primary))"
+            color="var(--md-outlined-button-label-text-color, var(--md-sys-color-primary))"
           ></grampsjs-icon>
           ${this._('Pick on map')}
         </md-outlined-button>

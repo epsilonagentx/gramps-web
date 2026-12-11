@@ -39,14 +39,14 @@ export class GrampsjsViewDnaMatches extends GrampsjsViewDnaBase {
           <grampsjs-icon
             slot="icon"
             .path="${mdiPencil}"
-            color="var(--mdc-theme-on-secondary)"
+            color="var(--md-sys-color-on-primary)"
           ></grampsjs-icon>
         </md-fab>`
       : html`<md-fab variant="secondary" @click=${this._handleClickAdd}>
           <grampsjs-icon
             slot="icon"
             .path="${mdiPlus}"
-            color="var(--mdc-theme-on-secondary)"
+            color="var(--md-sys-color-on-primary)"
           ></grampsjs-icon>
         </md-fab>`
   }

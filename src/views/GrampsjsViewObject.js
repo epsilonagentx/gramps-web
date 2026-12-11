@@ -176,7 +176,7 @@ export class GrampsjsViewObject extends GrampsjsView {
         <grampsjs-icon
           slot="icon"
           .path="${mdiPencil}"
-          color="var(--mdc-theme-on-secondary)"
+          color="var(--md-sys-color-on-primary)"
         ></grampsjs-icon>
       </md-fab>
     `

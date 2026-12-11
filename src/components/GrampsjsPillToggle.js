@@ -12,15 +12,13 @@ export class GrampsjsPillToggle extends GrampsjsAppStateMixin(LitElement) {
       css`
         .container {
           display: inline-flex;
-          border: 1px solid
-            var(--md-sys-color-outline, var(--mdc-theme-primary));
+          border: 1px solid var(--md-sys-color-outline);
           border-radius: 999px;
           margin: 12px 0;
         }
 
         button + button {
-          border-left: 1px solid
-            var(--md-sys-color-outline, var(--mdc-theme-primary));
+          border-left: 1px solid var(--md-sys-color-outline);
         }
 
         button {
@@ -38,7 +36,7 @@ export class GrampsjsPillToggle extends GrampsjsAppStateMixin(LitElement) {
           );
           font-weight: 500;
           letter-spacing: 0.006em;
-          color: var(--md-sys-color-primary, var(--mdc-theme-primary));
+          color: var(--md-sys-color-primary);
           background: transparent;
           transition: background-color 150ms, color 150ms;
           white-space: nowrap;
@@ -60,7 +58,7 @@ export class GrampsjsPillToggle extends GrampsjsAppStateMixin(LitElement) {
         button:hover {
           background-color: color-mix(
             in srgb,
-            var(--md-sys-color-primary, var(--mdc-theme-primary)) 8%,
+            var(--md-sys-color-primary) 8%,
             transparent
           );
         }
@@ -78,8 +76,7 @@ export class GrampsjsPillToggle extends GrampsjsAppStateMixin(LitElement) {
         }
 
         button:focus-visible {
-          outline: 3px solid
-            var(--md-sys-color-secondary, var(--mdc-theme-secondary));
+          outline: 3px solid var(--md-sys-color-secondary);
           outline-offset: 2px;
           animation: focus-ring-pulse 600ms cubic-bezier(0.2, 0, 0, 1) forwards;
         }
@@ -91,10 +88,7 @@ export class GrampsjsPillToggle extends GrampsjsAppStateMixin(LitElement) {
         }
 
         button.active {
-          background-color: var(
-            --md-sys-color-primary,
-            var(--mdc-theme-primary)
-          );
+          background-color: var(--md-sys-color-primary);
           color: var(--md-sys-color-on-primary, #fff);
         }
 

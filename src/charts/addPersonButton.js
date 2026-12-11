@@ -22,7 +22,7 @@ export function appendAddPersonButton(nodeSelection, cx, cy, getHandle) {
   btn
     .append('circle')
     .attr('r', r)
-    .attr('fill', 'var(--mdc-theme-secondary, #0277bd)')
+    .attr('fill', 'var(--md-sys-color-primary, #0277bd)')
     .attr('opacity', 0.9)
 
   const arm = 4

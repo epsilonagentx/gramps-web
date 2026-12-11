@@ -82,11 +82,11 @@ export function applyColors(primaryHex = DEFAULT_PRIMARY, isDark = false) {
     )
   }
 
-  // Action color for edit/add/delete buttons: the accent itself, so the tone
-  // clamp above already keeps it readable against the background.
-  root.style.setProperty('--mdc-theme-secondary', accent)
+  // Text and icons on the accent. The scheme computes on-primary from its own
+  // primary tone, which the clamp above no longer matches, so derive it from
+  // the tone the accent actually has.
   root.style.setProperty(
-    '--mdc-theme-on-secondary',
+    '--md-sys-color-on-primary',
     primaryTone < 60 ? 'rgba(255, 255, 255, 0.95)' : 'rgba(0, 0, 0, 0.87)'
   )
 }
