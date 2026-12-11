@@ -429,5 +429,7 @@
   "Select row": "Select row",
   "URL": "URL",
   "Esc": "Esc",
-  "ID": "ID"
+  "ID": "ID",
+  "Page not found": "Page not found",
+  "This page does not exist or is not available to you.": "This page does not exist or is not available to you."
 }

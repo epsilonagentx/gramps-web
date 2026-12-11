@@ -60,6 +60,7 @@ import '../views/GrampsjsViewNewTask.js'
 import '../views/GrampsjsViewNewBlogPost.js'
 import '../views/GrampsjsViewHelp.js'
 import '../views/GrampsjsViewTimeline.js'
+import '../views/GrampsjsViewNotFound.js'
 
 class GrampsjsPages extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
@@ -82,6 +83,7 @@ class GrampsjsPages extends GrampsjsAppStateMixin(LitElement) {
       settings: {type: Object},
       homePersonDetails: {type: Object},
       dbInfo: {type: Object},
+      _notFound: {type: Boolean},
     }
   }
 
@@ -90,6 +92,18 @@ class GrampsjsPages extends GrampsjsAppStateMixin(LitElement) {
     this.settings = {}
     this.homePersonDetails = {}
     this.dbInfo = {}
+    this._notFound = false
+  }
+
+  // Every page is always in the DOM and only the matching one is active, so an
+  // address that matches nothing is found by looking for the absence of one.
+  updated() {
+    const notFound = !this.shadowRoot.querySelector(
+      '.page[active]:not(grampsjs-view-not-found)'
+    )
+    if (notFound !== this._notFound) {
+      this._notFound = notFound
+    }
   }
 
   render() {
@@ -419,6 +433,11 @@ class GrampsjsPages extends GrampsjsAppStateMixin(LitElement) {
         .homePersonDetails=${this.homePersonDetails}
         .appState="${this.appState}"
       ></grampsjs-view-timeline>
+      <grampsjs-view-not-found
+        class="page"
+        ?active=${this._notFound}
+        .appState="${this.appState}"
+      ></grampsjs-view-not-found>
     `
   }
 }

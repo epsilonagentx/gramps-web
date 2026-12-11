@@ -11,6 +11,7 @@ import {GrampsjsView} from './GrampsjsView.js'
 import {fireEvent, objectIconPath, objectTypeToEndpoint} from '../util.js'
 import {clearDraftsWithPrefix} from '../api.js'
 import '../components/GrampsjsBreadcrumbs.js'
+import '../components/GrampsjsNotFound.js'
 
 const BREADCRUMB_META = {
   person: {
@@ -116,6 +117,7 @@ export class GrampsjsViewObject extends GrampsjsView {
       _data: {type: Object},
       _className: {type: String},
       _saveButton: {type: Boolean},
+      _notFound: {type: Boolean},
     }
   }
 
@@ -126,6 +128,7 @@ export class GrampsjsViewObject extends GrampsjsView {
     this._data = {}
     this._className = ''
     this._saveButton = false
+    this._notFound = false
     this._boundDisableEditMode = this._disableEditMode.bind(this)
     this._boundDeleteSelf = this._deleteSelf.bind(this)
     this._boundToggleEditMode = this._toggleEditMode.bind(this)
@@ -157,6 +160,11 @@ export class GrampsjsViewObject extends GrampsjsView {
   }
 
   renderContent() {
+    if (this._notFound) {
+      return html`<grampsjs-not-found
+        .appState="${this.appState}"
+      ></grampsjs-not-found>`
+    }
     if (Object.keys(this._data).length === 0) {
       if (this.loading) {
         return html``
@@ -260,6 +268,7 @@ export class GrampsjsViewObject extends GrampsjsView {
         this.loading = false
         if ('data' in data) {
           ;[this._data] = data.data
+          this._notFound = false
           this.error = false
           if (this._className !== '') {
             this.dispatchEvent(
@@ -271,6 +280,8 @@ export class GrampsjsViewObject extends GrampsjsView {
             )
             this._handleObjectLoaded(this._data)
           }
+        } else if (data.errorDetail?.status === 404) {
+          this._notFound = true
         } else if ('error' in data) {
           this.error = true
           this._errorMessage = data.error
@@ -287,6 +298,7 @@ export class GrampsjsViewObject extends GrampsjsView {
 
   _clearData() {
     this._data = {}
+    this._notFound = false
   }
 
   _handleObjectLoaded() {}
