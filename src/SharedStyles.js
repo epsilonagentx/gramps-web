@@ -402,8 +402,8 @@ export const sharedStyles = css`
   md-outlined-text-field.drag-hover {
     --md-outlined-text-field-outline-color: var(--md-sys-color-primary);
     --md-outlined-text-field-hover-outline-color: var(--md-sys-color-primary);
-    --md-outlined-text-field-hover-outline-width: var(--md-sys-color-primary);
-    --md-outlined-text-field-outline-width: var(--md-sys-color-primary);
+    --md-outlined-text-field-hover-outline-width: 2px;
+    --md-outlined-text-field-outline-width: 2px;
     --md-outlined-text-field-input-text-color: var(--grampsjs-text-muted);
     --md-outlined-text-field-hover-input-text-color: var(
       --grampsjs-text-disabled
