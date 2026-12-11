@@ -373,6 +373,19 @@ export const sharedStyles = css`
     }
   }
 
+  /* md-circular-progress pads its ring by 4px on every side. Size it by the
+     ring, then pull the box back in so a spinner takes the room of its
+     --grampsjs-spinner-size. */
+  md-circular-progress.spinner {
+    --md-circular-progress-size: calc(var(--grampsjs-spinner-size, 24px) + 8px);
+    --md-circular-progress-active-indicator-width: 8;
+    margin: -4px;
+  }
+
+  md-circular-progress.spinner.closed {
+    visibility: hidden;
+  }
+
   grampsjs-task-progress-indicator.button {
     position: relative;
     top: 6px;
