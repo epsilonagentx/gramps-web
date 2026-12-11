@@ -10,12 +10,9 @@ blurs what is behind it, so page content stays visible scrolling underneath
 while the title and icons remain readable over whatever passes below. Colours
 come from the --grampsjs-top-app-bar-* tokens in global.css.
 
-This used to be built on <mwc-top-app-bar>. That component paints an opaque
-background inside its own shadow root, which cannot be made translucent from
-the outside, and its scroll-elevation logic never ran here anyway: it listens on
-window, while the scroll container in this app is mwc-drawer's app content. The
-header below keeps the two things that did matter — a viewport-fixed bar and a
-spacer of the same height holding the content clear of it.
+It is a viewport-fixed bar plus a spacer of the same height that holds the
+content clear of it. The app scrolls inside its own container rather than the
+window, so nothing here listens for window scroll.
 */
 
 import {html, css, LitElement} from 'lit'

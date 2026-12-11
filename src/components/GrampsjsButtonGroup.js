@@ -10,7 +10,6 @@ export class GrampsjsButtonGroup extends GrampsjsAppStateMixin(LitElement) {
       sharedStyles,
       css`
         #button-container {
-          --mdc-typography-button-font-size: 12px;
           margin: 12px 0;
         }
 

@@ -16,7 +16,6 @@ import './GrampsjsFormSelectObject.js'
 import './GrampsjsFormEventRef.js'
 import './GrampsjsFormNewEvent.js'
 import './GrampsjsObjectForm.js'
-import '@material/mwc-button'
 
 export class GrampsjsEvents extends GrampsjsEditableList {
   static get styles() {
@@ -182,37 +181,6 @@ export class GrampsjsEvents extends GrampsjsEditableList {
       ${titleLine} ${titleLine && detail.trim() ? html`<br />` : ''} ${detail}
     `
   }
-
-  // row(obj, i, arr) {
-  //   const j = this.data.indexOf(obj)
-  //   const prof = this.profile[j]
-  //   return html`
-  //     <tr @click=${() => this._handleClick(obj.gramps_id)}>
-  //       <td>${prof.date}</td>
-  //       <td>
-  //         ${prof.type}
-  //         ${!prof?.role ||
-  //         ['Primary', 'Family', this._('Primary'), this._('Family')].includes(
-  //           prof?.role
-  //         )
-  //           ? ''
-  //           : `(${prof?.role})`}
-  //       </td>
-  //       <td>${this.useSummary ? prof.summary : obj.description}</td>
-  //       <td>${prof.place}</td>
-  //       <td>
-  //         ${this.edit
-  //           ? this._renderActionBtns(obj.handle, i === 0, i === arr.length - 1)
-  //           : html`${obj?.media_list?.length > 0
-  //               ? html` <mwc-icon class="inline">photo</mwc-icon>`
-  //               : ''}
-  //             ${obj?.note_list?.length > 0 > 0
-  //               ? html` <mwc-icon class="inline">sticky_note_2</mwc-icon>`
-  //               : ''}`}
-  //       </td>
-  //     </tr>
-  //   `
-  // }
 
   sortData(dataCopy) {
     const sortedData = this.sorted

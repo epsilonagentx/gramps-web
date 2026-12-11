@@ -1,8 +1,5 @@
 import {html, css} from 'lit'
 
-import '@material/mwc-menu'
-import '@material/mwc-list/mwc-list-item'
-
 import {GrampsjsChartBase} from './GrampsjsChartBase.js'
 import {RelationshipChart} from '../charts/RelationshipChart.js'
 import {getImageUrl} from '../charts/util.js'
@@ -17,10 +14,6 @@ class GrampsjsRelationshipChart extends GrampsjsChartBase {
         }
         svg .personBox {
           fill: var(--grampsjs-color-shade-230);
-        }
-        mwc-menu {
-          --mdc-typography-subtitle1-font-size: 13px;
-          --mdc-menu-item-height: 36px;
         }
       `,
     ]

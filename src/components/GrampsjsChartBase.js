@@ -1,9 +1,6 @@
 import {html, css, LitElement} from 'lit'
 import {zoomTransform} from 'd3-zoom'
 
-import '@material/mwc-menu'
-import '@material/mwc-list/mwc-list-item'
-
 import {sharedStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {applyTransform, fitTransform, zoomByFactor} from '../charts/zoomable.js'

@@ -1,8 +1,5 @@
 import '@material/mwc-drawer'
 import '@material/web/progress/linear-progress.js'
-import '@material/mwc-list'
-import '@material/mwc-list/mwc-list-item'
-import '@material/mwc-menu'
 import '@material/web/button/filled-button.js'
 import '@material/web/button/text-button.js'
 import {mdiLogout} from '@mdi/js'
@@ -272,10 +269,6 @@ export class GrampsJs extends LitElement {
           visibility: visible;
         }
 
-        #user-menu mwc-button {
-          margin: 0.5em 1em;
-        }
-
         #app-title:first-letter {
           text-transform: capitalize;
         }
@@ -292,11 +285,6 @@ export class GrampsJs extends LitElement {
           display: block;
           width: 20%;
           text-align: center;
-        }
-
-        mwc-list {
-          --mdc-list-item-graphic-margin: 20px;
-          --mdc-list-side-padding: 20px;
         }
 
         .shortcut-content section {
@@ -1300,11 +1288,6 @@ export class GrampsJs extends LitElement {
     snackbar.show()
   }
 
-  _openUserMenu() {
-    const userMenu = this.shadowRoot.getElementById('user-menu')
-    userMenu.open = true
-  }
-
   _handleLogout(e) {
     this._metadataConfirmed = false
     // The tokens are already gone, so this re-reads the anonymous bucket and
@@ -1358,15 +1341,9 @@ export class GrampsJs extends LitElement {
   _handleKey(e) {
     const target = e.composedPath()[0]
     if (
-      [
-        'input',
-        'textarea',
-        'select',
-        'option',
-        'mwc-list-item',
-        'md-dialog',
-        'dialog',
-      ].includes(target.tagName.toLowerCase()) ||
+      ['input', 'textarea', 'select', 'option', 'md-dialog', 'dialog'].includes(
+        target.tagName.toLowerCase()
+      ) ||
       target.getAttribute('contenteditable')
     ) {
       return

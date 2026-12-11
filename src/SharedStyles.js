@@ -94,7 +94,6 @@ export const sharedStyles = css`
     --md-divider-thickness: 0px;
     --md-list-item-leading-space: 16px;
     --md-list-item-trailing-space: 16px;
-    --mdc-list-side-padding: 16px;
   }
 
   md-list-item {
@@ -244,17 +243,6 @@ export const sharedStyles = css`
   p {
     margin-top: 1.2em;
     margin-bottom: 1.2em;
-  }
-
-  mwc-list {
-    --mdc-list-item-graphic-margin: 16px;
-  }
-
-  mwc-list.large {
-    --mdc-typography-subtitle1-color: var(--grampsjs-body-font-color-100);
-    --mdc-typography-subtitle1-font-size: var(--grampsjs-body-font-size);
-    --mdc-typography-subtitle1-font-weight: var(--grampsjs-body-font-weight);
-    --mdc-typography-subtitle1-letter-spacing: -0.01em;
   }
 
   .avatar.skeleton {
@@ -433,7 +421,6 @@ export const sharedStyles = css`
       --grampsjs-body-font-size: 14px;
       --md-list-item-leading-space: 8px;
       --md-list-item-trailing-space: 8px;
-      --mdc-list-side-padding: 8px;
     }
 
     [slot='trailing-supporting-text'] {
