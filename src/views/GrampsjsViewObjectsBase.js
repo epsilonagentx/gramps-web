@@ -25,6 +25,11 @@ import {GrampsjsStaleDataMixin} from '../mixins/GrampsjsStaleDataMixin.js'
 
 import {fireEvent} from '../util.js'
 
+// Below this width of the list the rows turn into cards. One value for every
+// list, so at any given width they are all tables or all cards; 800px is the
+// natural width of the widest default table (six columns).
+const LIST_TABLE_BREAK_POINT = 800
+
 export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
   GrampsjsView
 ) {
@@ -173,10 +178,6 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
     return this._columns.filter(col => col.defaultVisible !== false)
   }
 
-  get _tableBreakPoint() {
-    return Math.min(960, Math.max(500, this._visibleColumns.length * 160))
-  }
-
   // True once a fetch has come back with no rows, so the page does not claim
   // "No results" while the first request is still on its way.
   get _isEmpty() {
@@ -206,7 +207,7 @@ export class GrampsjsViewObjectsBase extends GrampsjsStaleDataMixin(
               .columns="${this._visibleColumns}"
               .data="${this._tableData}"
               sortDescriptor="${this._sort}"
-              breakPoint="${this._tableBreakPoint}"
+              breakPoint="${LIST_TABLE_BREAK_POINT}"
               .appState="${this.appState}"
               @table:row-click="${this._handleTableRowClick}"
               @table:sort-changed="${this._handleTableSortChanged}"
