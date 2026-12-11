@@ -49,20 +49,13 @@ export class GrampsjsViewSearch extends GrampsjsView {
         }
 
         md-outlined-text-field#search-field {
-          --md-outlined-text-field-container-shape: 28px;
           --md-outlined-text-field-input-text-size: 22px;
           --md-outlined-text-field-input-text-weight: var(
             --grampsjs-body-font-weight
           );
-          --md-outlined-text-field-outline-color: var(
-            --grampsjs-body-font-color-20
-          );
           --md-outlined-text-field-leading-icon-color: var(
             --grampsjs-body-font-color-50
           );
-          --md-outlined-text-field-top-space: 12px;
-          --md-outlined-text-field-bottom-space: 12px;
-          --md-outlined-text-field-leading-space: 24px;
           width: calc(100% - 70px);
           margin: 30px auto;
         }

@@ -13,31 +13,11 @@ export class GrampsjsButtonToggle extends GrampsjsAppStateMixin(LitElement) {
       css`
         md-filter-chip {
           --md-filter-chip-label-text-size: 13px;
-          --md-filter-chip-label-text-weight: 400;
-          --md-filter-chip-outline-width: 0px;
-          --md-filter-chip-label-text-color: var(--md-sys-color-primary);
-          --md-filter-chip-hover-label-text-color: var(--md-sys-color-primary);
-          --md-filter-chip-focus-label-text-color: var(--md-sys-color-primary);
-          --md-filter-chip-pressed-label-text-color: var(
-            --md-sys-color-primary
+          --md-sys-color-secondary-container: var(
+            --md-sys-color-surface-variant
           );
-          --md-filter-chip-selected-container-color: var(
-            --md-sys-color-primary
-          );
-          --md-filter-chip-selected-label-text-color: var(
-            --md-sys-color-on-primary
-          );
-          --md-filter-chip-selected-hover-label-text-color: var(
-            --md-sys-color-on-primary
-          );
-          --md-filter-chip-selected-focus-label-text-color: var(
-            --md-sys-color-on-primary
-          );
-          --md-filter-chip-selected-pressed-label-text-color: var(
-            --md-sys-color-on-primary
-          );
-          --md-filter-chip-selected-hover-state-layer-color: var(
-            --md-sys-color-on-primary
+          --md-sys-color-on-secondary-container: var(
+            --md-sys-color-on-surface-variant
           );
         }
       `,
@@ -78,7 +58,7 @@ export class GrampsjsButtonToggle extends GrampsjsAppStateMixin(LitElement) {
               <grampsjs-icon
                 slot="selected-icon"
                 path="${this.iconPath}"
-                color="var(--md-sys-color-on-primary)"
+                color="var(--md-sys-color-primary)"
                 height="18"
                 width="18"
               ></grampsjs-icon>
