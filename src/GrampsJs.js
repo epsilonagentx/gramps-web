@@ -4,8 +4,8 @@ import '@material/web/progress/linear-progress.js'
 import '@material/mwc-list'
 import '@material/mwc-list/mwc-list-item'
 import '@material/mwc-menu'
-import '@material/mwc-snackbar'
 import '@material/web/button/filled-button.js'
+import '@material/web/button/text-button.js'
 import {mdiLogout} from '@mdi/js'
 import {LitElement, css, html} from 'lit'
 import {installMediaQueryWatcher} from 'pwa-helpers/media-query.js'
@@ -47,6 +47,7 @@ import './components/GrampsjsFormRegister.js'
 import './components/GrampsjsLogin.js'
 import './components/GrampsjsMainMenu.js'
 import './components/GrampsjsPages.js'
+import './components/GrampsjsSnackbar.js'
 import './components/GrampsjsTabBar.js'
 import './components/GrampsjsUndoTransaction.js'
 import './components/GrampsjsUpdateAvailable.js'
@@ -383,21 +384,20 @@ export class GrampsJs extends LitElement {
   render() {
     return html`
       ${this.renderContent()} ${this._renderKeyboardShortcuts()}
-      <mwc-snackbar id="app-snackbar" leading></mwc-snackbar>
+      <grampsjs-snackbar id="app-snackbar"></grampsjs-snackbar>
       ${this._reindexNeeded ? this._renderReindexSnackbar() : ''}
       ${this._semanticIndexStale ? this._renderSemanticStaleSnackbar() : ''}
       <grampsjs-undo-transaction
         .appState="${this.appState}"
       ></grampsjs-undo-transaction>
       <grampsjs-update-available>
-        <mwc-snackbar
-          leading
+        <grampsjs-snackbar
           open
           timeoutMs="-1"
           labelText="${this._('A new version of the app is available.')}"
         >
-          <mwc-button slot="action">${this._('Refresh')}</mwc-button>
-        </mwc-snackbar>
+          <md-text-button slot="action">${this._('Refresh')}</md-text-button>
+        </grampsjs-snackbar>
       </grampsjs-update-available>
       <grampsjs-object-preview
         .appState="${this.appState}"
@@ -407,22 +407,20 @@ export class GrampsJs extends LitElement {
 
   // eslint-disable-next-line class-methods-use-this
   _renderReindexSnackbar() {
-    return html`<mwc-snackbar
+    return html`<grampsjs-snackbar
       id="reindex-snackbar"
-      leading
       open
       timeoutMs="-1"
       labelText="${this._('The search index needs to be rebuilt.')}"
     >
       ${this.appState.permissions.canManageUsers
         ? html`
-            <mwc-button slot="action" @click="${this._handleReindexButton}"
-              >${this._('Settings')}</mwc-button
+            <md-text-button slot="action" @click="${this._handleReindexButton}"
+              >${this._('Settings')}</md-text-button
             >
           `
         : ''}
-      ></mwc-snackbar
-    >`
+    </grampsjs-snackbar>`
   }
 
   _handleReindexButton(e) {
@@ -433,9 +431,8 @@ export class GrampsJs extends LitElement {
 
   // eslint-disable-next-line class-methods-use-this
   _renderSemanticStaleSnackbar() {
-    return html`<mwc-snackbar
+    return html`<grampsjs-snackbar
       id="semantic-stale-snackbar"
-      leading
       open
       timeoutMs="-1"
       labelText="${this._(
@@ -444,13 +441,12 @@ export class GrampsJs extends LitElement {
     >
       ${this.appState.permissions.canManageUsers
         ? html`
-            <mwc-button slot="action" @click="${this._handleReindexButton}"
-              >${this._('Settings')}</mwc-button
+            <md-text-button slot="action" @click="${this._handleReindexButton}"
+              >${this._('Settings')}</md-text-button
             >
           `
         : ''}
-      ></mwc-snackbar
-    >`
+    </grampsjs-snackbar>`
   }
 
   _renderKeyboardShortcuts() {

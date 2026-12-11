@@ -2,37 +2,22 @@
 The dropdown menu for adding objects in the top app bar
 */
 
-import {css, html, LitElement} from 'lit'
-import '@material/mwc-snackbar'
+import {html, LitElement} from 'lit'
+import '@material/web/button/text-button.js'
 import '@material/web/iconbutton/icon-button.js'
 
 import {mdiClose} from '@mdi/js'
 
 import {fireEvent} from '../util.js'
 import './GrampsjsIcon.js'
+import './GrampsjsSnackbar.js'
 
 import {sharedStyles, iconButtonColorStyles} from '../SharedStyles.js'
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 
 class GrampsjsUndoTransaction extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
-    return [
-      sharedStyles,
-      iconButtonColorStyles,
-      css`
-        /* mwc-snackbar styles its dismiss button through
-           ::slotted(mwc-icon-button), which matches by tag name and so skips
-           md-icon-button. Supply the size, colour and spacing here. */
-        md-icon-button[slot='dismiss'] {
-          --md-icon-button-icon-size: 18px;
-          --md-icon-button-state-layer-width: 36px;
-          --md-icon-button-state-layer-height: 36px;
-          --grampsjs-icon-button-color: rgba(255, 255, 255, 0.87);
-          margin-left: 8px;
-          margin-right: 0;
-        }
-      `,
-    ]
+    return [sharedStyles, iconButtonColorStyles]
   }
 
   static get properties() {
@@ -51,9 +36,9 @@ class GrampsjsUndoTransaction extends GrampsjsAppStateMixin(LitElement) {
 
   render() {
     return html`
-      <mwc-snackbar leading id="undo-snackbar">
-        <mwc-button slot="action" @click="${this._handleUndo}"
-          >${this._('Undo')}</mwc-button
+      <grampsjs-snackbar id="undo-snackbar">
+        <md-text-button slot="action" @click="${this._handleUndo}"
+          >${this._('Undo')}</md-text-button
         >
         <md-icon-button slot="dismiss" aria-label="${this._('Close')}">
           <grampsjs-icon
@@ -61,7 +46,7 @@ class GrampsjsUndoTransaction extends GrampsjsAppStateMixin(LitElement) {
             color="currentColor"
           ></grampsjs-icon>
         </md-icon-button>
-      </mwc-snackbar>
+      </grampsjs-snackbar>
     `
   }
 
@@ -82,7 +67,7 @@ class GrampsjsUndoTransaction extends GrampsjsAppStateMixin(LitElement) {
   _handleEvent(event) {
     this.transaction = event.detail.transaction || []
     this.redirect = event.detail.redirect || ''
-    const snackbar = this.renderRoot.querySelector('mwc-snackbar')
+    const snackbar = this.renderRoot.querySelector('grampsjs-snackbar')
     snackbar.labelText = this._(event.detail.message)
     snackbar.show()
   }
