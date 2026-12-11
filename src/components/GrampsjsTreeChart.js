@@ -1,7 +1,7 @@
 import {html, css} from 'lit'
 
-import '@material/mwc-menu'
-import '@material/mwc-list/mwc-list-item'
+import '@material/web/menu/menu.js'
+import '@material/web/menu/menu-item.js'
 
 import {TreeChart} from '../charts/TreeChart.js'
 import {GrampsjsChartBase} from './GrampsjsChartBase.js'
@@ -11,7 +11,7 @@ import {
   getTree,
   getImageUrl,
 } from '../charts/util.js'
-import {fireEvent, clickKeyHandler} from '../util.js'
+import {fireEvent} from '../util.js'
 
 class GrampsjsTreeChart extends GrampsjsChartBase {
   static get styles() {
@@ -22,9 +22,9 @@ class GrampsjsTreeChart extends GrampsjsChartBase {
           text-decoration: none !important;
         }
 
-        mwc-menu {
-          --mdc-typography-subtitle1-font-size: 13px;
-          --mdc-menu-item-height: 36px;
+        md-menu {
+          --md-menu-item-one-line-container-height: 36px;
+          --md-menu-item-label-text-size: 13px;
         }
       `,
     ]
@@ -148,18 +148,18 @@ class GrampsjsTreeChart extends GrampsjsChartBase {
       return ''
     }
     return html`
-      <mwc-menu fixed corner="BOTTOM_LEFT" menuCorner="START">
+      <md-menu positioning="fixed">
         ${children.map(
           child =>
             html`
-              <mwc-list-item
+              <md-menu-item
                 @click=${() => this._handleChild(child.person.gramps_id)}
-                @keydown=${clickKeyHandler}
-                >${child.name_given || html`&hellip;`}</mwc-list-item
               >
+                <div slot="headline">${child.name_given || html`&hellip;`}</div>
+              </md-menu-item>
             `
         )}
-      </mwc-menu>
+      </md-menu>
     `
   }
 
@@ -176,24 +176,24 @@ class GrampsjsTreeChart extends GrampsjsChartBase {
   }
 
   _openMenu() {
-    const menu = this.renderRoot.querySelector('mwc-menu')
+    const menu = this.renderRoot.querySelector('md-menu')
     if (menu !== null) {
       menu.open = true
     }
   }
 
   _closeMenu() {
-    const menu = this.renderRoot.querySelector('mwc-menu')
+    const menu = this.renderRoot.querySelector('md-menu')
     if (menu !== null) {
       menu.open = false
     }
   }
 
   _updateMenuAnchor() {
-    const menu = this.renderRoot.querySelector('mwc-menu')
+    const menu = this.renderRoot.querySelector('md-menu')
     const triangle = this.renderRoot.querySelector('#triangle-children')
-    if (menu !== null && triangle !== null) {
-      menu.anchor = triangle
+    if (menu !== null && triangle !== null && menu.anchorElement !== triangle) {
+      menu.anchorElement = triangle
     }
   }
 }

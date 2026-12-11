@@ -1,6 +1,6 @@
 import {html, css, LitElement} from 'lit'
 import {sharedStyles} from '../SharedStyles.js'
-import '@material/mwc-button'
+import '@material/web/button/text-button.js'
 
 import './GrampsjsImg.js'
 import './GrampsjsGallery.js'
@@ -129,10 +129,10 @@ export class GrampsjsBlogPost extends GrampsjsAppStateMixin(LitElement) {
                 `
               : ''}
 
-            <mwc-button
+            <md-text-button
               id="btn-details"
               @click="${() => this._clickDetails(this.source.gramps_id)}"
-              >${this._('Details')}</mwc-button
+              >${this._('Details')}</md-text-button
             >
           </div>
         </div>

@@ -1,11 +1,15 @@
-/* eslint-disable lit-a11y/click-events-have-key-events */
 import {html, css, LitElement} from 'lit'
 
 import {GrampsjsAppStateMixin} from '../mixins/GrampsjsAppStateMixin.js'
 import {sharedStyles} from '../SharedStyles.js'
 
-import {clickKeyHandler, fireEvent} from '../util.js'
-import '@material/mwc-button'
+import {fireEvent} from '../util.js'
+
+import '@material/web/button/filled-button.js'
+import '@material/web/button/outlined-button.js'
+import {mdiLogout} from '@mdi/js'
+
+import './GrampsjsIcon.js'
 
 class GrampsjsUpgradeDb extends GrampsjsAppStateMixin(LitElement) {
   static get styles() {
@@ -40,12 +44,14 @@ class GrampsjsUpgradeDb extends GrampsjsAppStateMixin(LitElement) {
      and that lives on the mixin, so it has to be a method. */
   _renderLogoutButton() {
     return html`
-      <mwc-button
-        outlined
-        label="${this._('Log out')}"
-        icon="exit_to_app"
-        @click=${() => this.appState.signout()}
-      ></mwc-button>
+      <md-outlined-button @click=${() => this.appState.signout()}>
+        <grampsjs-icon
+          slot="icon"
+          path="${mdiLogout}"
+          color="currentColor"
+        ></grampsjs-icon>
+        ${this._('Log out')}
+      </md-outlined-button>
     `
   }
 
@@ -66,11 +72,8 @@ class GrampsjsUpgradeDb extends GrampsjsAppStateMixin(LitElement) {
         ${this._(
           'The Family Tree you are trying to load is in a schema version not supported by this version of Gramps Web. Therefore you cannot load this Family Tree without upgrading its schema. This action cannot be undone.'
         )}<br /><br />
-        <mwc-button
-          raised
-          @click="${this._upgradeDb}"
-          @keydown="${clickKeyHandler}"
-          >${this._('Upgrade database')}</mwc-button
+        <md-filled-button @click="${this._upgradeDb}"
+          >${this._('Upgrade database')}</md-filled-button
         >
         <grampsjs-task-progress-indicator
           taskName="upgradeDb"

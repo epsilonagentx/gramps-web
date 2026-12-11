@@ -140,8 +140,11 @@ body {
     --grampsjs-icon-size: 20px;
     /* Cards: a framed surface grouping one block of a page (Home, ...). */
     --grampsjs-card-radius: 12px;
-    /* Outlined buttons are quiet: the card's own border and corner, neutral
-       label. The accent stays on the icons placed in them. */
+    /* Buttons share one 8px corner. Outlined ones are quiet: the card's own
+       border and corner, neutral label. The accent stays on the icons placed
+       in them. */
+    --md-filled-button-container-shape: 8px;
+    --md-text-button-container-shape: 8px;
     --md-outlined-button-container-shape: 8px;
     --md-outlined-button-outline-color: var(--grampsjs-card-border-color);
     --md-outlined-button-label-text-color: var(--md-sys-color-on-surface);

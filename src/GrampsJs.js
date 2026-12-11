@@ -1,4 +1,3 @@
-import '@material/mwc-button'
 import '@material/mwc-drawer'
 import '@material/web/progress/linear-progress.js'
 import '@material/mwc-list'
@@ -557,8 +556,8 @@ export class GrampsJs extends LitElement {
     return html`<div class="center-xy">
       <div>
         ${this._('No connection')}<br /><br />
-        <mwc-button raised @click=${this._handleReload}
-          >${this._('Reload')}</mwc-button
+        <md-filled-button @click=${this._handleReload}
+          >${this._('Reload')}</md-filled-button
         >
       </div>
     </div> `

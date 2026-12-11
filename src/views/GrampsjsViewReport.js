@@ -1,4 +1,5 @@
 import {css, html} from 'lit'
+import '@material/web/button/filled-button.js'
 import '@material/web/iconbutton/icon-button.js'
 
 import {mdiArrowLeft} from '@mdi/js'
@@ -80,8 +81,8 @@ export class GrampsjsViewReport extends GrampsjsView {
         .appState="${this.appState}"
       ></grampsjs-report-options>
 
-      <mwc-button unelevated @click="${this._handleSubmit}"
-        >${this._('_Generate').replace('_', '')}</mwc-button
+      <md-filled-button @click="${this._handleSubmit}"
+        >${this._('_Generate').replace('_', '')}</md-filled-button
       >
       <a download href="${this._queryUrl}" id="submitanchor" target="_blank"
         >&nbsp;</a
