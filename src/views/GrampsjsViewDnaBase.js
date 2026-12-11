@@ -2,7 +2,8 @@
 
 import {css, html} from 'lit'
 
-import '@material/web/select/filled-select'
+import '@material/web/select/outlined-select.js'
+import '@material/web/select/select-option.js'
 import '@material/web/fab/fab.js'
 
 import {GrampsjsView} from './GrampsjsView.js'
@@ -34,8 +35,9 @@ export class GrampsjsViewDnaBase extends GrampsjsStaleDataMixin(GrampsjsView) {
           width: auto;
         }
 
-        md-filled-select {
-          --md-filled-select-text-field-input-text-font-size: 24px;
+        md-outlined-select {
+          min-width: min(320px, 100%);
+          max-width: 100%;
           margin-bottom: 30px;
         }
       `,
@@ -95,7 +97,7 @@ export class GrampsjsViewDnaBase extends GrampsjsStaleDataMixin(GrampsjsView) {
   }
 
   _handleSelectChange() {
-    const grampsId = this.renderRoot.querySelector('md-filled-select').value
+    const grampsId = this.renderRoot.querySelector('md-outlined-select').value
     this._goTo(`${this.page}/${grampsId}`)
   }
 
@@ -165,15 +167,21 @@ export class GrampsjsViewDnaBase extends GrampsjsStaleDataMixin(GrampsjsView) {
     } else if (changed.has('active') && this.active && this.grampsId) {
       this._fetchDnaData(true)
     }
+    // A person named in the URL is selected before the list has loaded; once
+    // the options exist the select has to be told again, or it stays blank.
+    if (changed.has('_data') && this.grampsId) {
+      this._selectPersonByGrampsId()
+    }
   }
 
   async _clearDnaData() {
     this._dnaData = {}
   }
 
-  _selectPersonByGrampsId() {
-    const select = this.shadowRoot.querySelector('md-filled-select')
+  async _selectPersonByGrampsId() {
+    const select = this.shadowRoot.querySelector('md-outlined-select')
     if (select) {
+      await select.updateComplete
       select.select(this.grampsId)
     }
   }
