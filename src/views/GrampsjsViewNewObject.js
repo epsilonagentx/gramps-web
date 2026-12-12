@@ -26,8 +26,22 @@ export class GrampsjsViewNewObject extends GrampsjsNewObjectTagsMixin(
           margin-top: 2em;
         }
 
-        p.right {
-          text-align: right;
+        /* Reset and Add stay at the bottom of the page while the form is longer
+           than the screen, and fade in over the fields beneath them, like the
+           pager under a list. On a short form they sit right after it. */
+        .form-actions {
+          position: sticky;
+          bottom: 0;
+          z-index: 2;
+          display: flex;
+          justify-content: flex-end;
+          gap: 8px;
+          margin-top: 1em;
+          padding: 24px 0 12px;
+          background-image: linear-gradient(
+            transparent,
+            var(--md-sys-color-surface) 24px
+          );
         }
       `,
     ]
@@ -139,8 +153,7 @@ export class GrampsjsViewNewObject extends GrampsjsNewObjectTagsMixin(
 
   renderButtons() {
     return html`
-      <div class="spacer"></div>
-      <p class="right">
+      <div class="form-actions">
         <md-outlined-button @click="${this._reset}">
           <grampsjs-icon
             slot="icon"
@@ -160,7 +173,7 @@ export class GrampsjsViewNewObject extends GrampsjsNewObjectTagsMixin(
           ></grampsjs-icon>
           ${this._('Add')}
         </md-filled-button>
-      </p>
+      </div>
     `
   }
 
