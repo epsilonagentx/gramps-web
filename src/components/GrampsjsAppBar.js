@@ -79,7 +79,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
           -webkit-backdrop-filter: none;
         }
 
-        /* Done editing and Delete are labelled buttons on the solid bar: the
+        /* Done and Delete are labelled buttons on the solid bar: the
            bar's text colour, and a height that fits inside it. */
         header.edit md-text-button {
           --md-text-button-container-height: 26px;
@@ -197,6 +197,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
       saveButton: {type: Boolean},
       hideDeleteButton: {type: Boolean},
       getDeleteName: {attribute: false},
+      footerActions: {type: Boolean},
       saving: {type: Boolean},
       saveComplete: {type: Boolean},
     }
@@ -210,6 +211,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
     this.saveButton = false
     this.hideDeleteButton = false
     this.getDeleteName = null
+    this.footerActions = false
     this.saving = false
     this.saveComplete = false
   }
@@ -239,6 +241,10 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _renderNavigationIcon() {
+    // The record pages carry Done, Delete and Save at the bottom of the page.
+    if (this.editMode && this.footerActions) {
+      return ''
+    }
     if (this.editMode && !this.saveButton) {
       return html`<md-text-button
         id="button-close"
@@ -249,7 +255,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
           path="${mdiCheck}"
           color="currentColor"
         ></grampsjs-icon>
-        ${this._('Done editing')}
+        ${this._('Done')}
       </md-text-button>`
     }
     if (this.editMode) {
@@ -306,6 +312,9 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _renderEditActions() {
+    if (this.footerActions) {
+      return ''
+    }
     return html`
       ${this.saveButton
         ? html`<md-icon-button
@@ -429,6 +438,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
     this.saveButton = e.detail?.saveButton || false
     this.hideDeleteButton = e.detail?.hideDeleteButton || false
     this.getDeleteName = e.detail?.getDeleteName || null
+    this.footerActions = e.detail?.footerActions || false
   }
 
   _deleteObject() {
@@ -441,6 +451,9 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
     window.addEventListener('edit-mode:off', e => this._disableEditMode(e))
     window.addEventListener('edit-mode:close-request', e =>
       this._handleCloseRequest(e)
+    )
+    window.addEventListener('edit-mode:delete-request', () =>
+      this._handleDeleteIcon()
     )
   }
 }

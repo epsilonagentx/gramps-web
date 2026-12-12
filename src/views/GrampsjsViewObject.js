@@ -2,8 +2,10 @@
 /* eslint-disable class-methods-use-this */
 import {css, html} from 'lit'
 
-import {mdiPencil} from '@mdi/js'
+import {mdiCheck, mdiClose, mdiContentSave, mdiDelete, mdiPencil} from '@mdi/js'
 import '@material/web/fab/fab.js'
+import '@material/web/button/filled-button.js'
+import '@material/web/button/outlined-button.js'
 import '../components/GrampsjsIcon.js'
 
 import {GrampsjsView} from './GrampsjsView.js'
@@ -111,6 +113,38 @@ export class GrampsjsViewObject extends GrampsjsView {
       css`
         :host {
         }
+
+        /* The bar covers the full width so no content shows beside the
+           buttons; the buttons end at the 640px column, as on the Add forms. */
+        .edit-actions {
+          padding-right: max(0px, calc(100% - 640px));
+        }
+
+        /* Delete is set apart from the buttons that keep the record, and
+           coloured as the one that removes it. */
+        md-outlined-button.danger {
+          --md-outlined-button-label-text-color: var(--md-sys-color-error);
+          --md-outlined-button-hover-label-text-color: var(
+            --md-sys-color-error
+          );
+          --md-outlined-button-focus-label-text-color: var(
+            --md-sys-color-error
+          );
+          --md-outlined-button-pressed-label-text-color: var(
+            --md-sys-color-error
+          );
+          --md-outlined-button-icon-color: var(--md-sys-color-error);
+          --md-outlined-button-hover-icon-color: var(--md-sys-color-error);
+          --md-outlined-button-focus-icon-color: var(--md-sys-color-error);
+          --md-outlined-button-pressed-icon-color: var(--md-sys-color-error);
+          --md-outlined-button-outline-color: var(--md-sys-color-error);
+          --md-outlined-button-hover-state-layer-color: var(
+            --md-sys-color-error
+          );
+          --md-outlined-button-pressed-state-layer-color: var(
+            --md-sys-color-error
+          );
+        }
       `,
     ]
   }
@@ -180,7 +214,64 @@ export class GrampsjsViewObject extends GrampsjsView {
     return html`
       ${this.renderBreadcrumbs()} ${this.renderElement()}
       ${this.canEdit && !this.edit ? this.renderFab() : ''}
+      ${this.canEdit && this.edit ? this.renderEditActions() : ''}
       ${this.editDialogContent}
+    `
+  }
+
+  // Delete, then Done, side by side under the first column like Reset and Add; on a page
+  // with its own Save (notes) Delete, Cancel and Save. The confirmations and the abort question belong
+  // to the app bar, which these buttons ask through the same events.
+  renderEditActions() {
+    return html`
+      <div class="sticky-actions edit-actions">
+        <md-outlined-button
+          class="danger"
+          @click="${() => fireEvent(this, 'edit-mode:delete-request')}"
+        >
+          <grampsjs-icon
+            slot="icon"
+            path="${mdiDelete}"
+            color="var(--md-sys-color-error)"
+          ></grampsjs-icon>
+          ${this._('_Delete')}
+        </md-outlined-button>
+        ${this._saveButton
+          ? html`
+              <md-outlined-button
+                @click="${() => fireEvent(this, 'edit-mode:close-request')}"
+              >
+                <grampsjs-icon
+                  slot="icon"
+                  path="${mdiClose}"
+                  color="var(--md-outlined-button-label-text-color, var(--md-sys-color-primary))"
+                ></grampsjs-icon>
+                ${this._('Cancel')}
+              </md-outlined-button>
+              <md-filled-button
+                @click="${() => fireEvent(this, 'edit-mode:save')}"
+              >
+                <grampsjs-icon
+                  slot="icon"
+                  path="${mdiContentSave}"
+                  color="var(--md-filled-button-label-text-color, var(--md-sys-color-on-primary))"
+                ></grampsjs-icon>
+                ${this._('_Save')}
+              </md-filled-button>
+            `
+          : html`
+              <md-filled-button
+                @click="${() => fireEvent(this, 'edit-mode:close-request')}"
+              >
+                <grampsjs-icon
+                  slot="icon"
+                  path="${mdiCheck}"
+                  color="var(--md-filled-button-label-text-color, var(--md-sys-color-on-primary))"
+                ></grampsjs-icon>
+                ${this._('Done')}
+              </md-filled-button>
+            `}
+      </div>
     `
   }
 
@@ -202,6 +293,7 @@ export class GrampsjsViewObject extends GrampsjsView {
       title: this._(editTitle[this._className] || 'Edit'),
       saveButton: this._saveButton,
       getDeleteName: () => this._deleteName(),
+      footerActions: true,
     })
   }
 

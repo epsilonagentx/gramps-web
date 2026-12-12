@@ -46,6 +46,25 @@ export const sharedStyles = css`
     --md-fab-icon-size: 20px;
   }
 
+  /* The buttons that close a form or an edit session stay at the bottom of the
+     screen while the content is longer than the page, and fade in over the
+     content beneath them, like the pager under a list. On a short page they sit
+     right after the content. */
+  .sticky-actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 2;
+    display: flex;
+    justify-content: flex-end;
+    gap: 8px;
+    margin-top: 1em;
+    padding: 24px 0 12px;
+    background-image: linear-gradient(
+      transparent,
+      var(--md-sys-color-surface) 24px
+    );
+  }
+
   :host {
     line-height: 1.6;
     --grampsjs-body-font-family: 'Inter var', sans-serif;
