@@ -431,5 +431,7 @@
   "Esc": "Esc",
   "ID": "ID",
   "Page not found": "Page not found",
-  "This page does not exist or is not available to you.": "This page does not exist or is not available to you."
+  "This page does not exist or is not available to you.": "This page does not exist or is not available to you.",
+  "Done editing": "Done editing",
+  "Are you sure you want to delete %s?": "Are you sure you want to delete %s?"
 }

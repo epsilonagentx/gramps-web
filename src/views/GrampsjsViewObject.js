@@ -8,7 +8,13 @@ import '../components/GrampsjsIcon.js'
 
 import {GrampsjsView} from './GrampsjsView.js'
 
-import {fireEvent, objectIconPath, objectTypeToEndpoint} from '../util.js'
+import {
+  fireEvent,
+  getNameFromProfile,
+  objectIconPath,
+  objectTypeToEndpoint,
+  personProfileDisplayName,
+} from '../util.js'
 import {clearDraftsWithPrefix} from '../api.js'
 import '../components/GrampsjsBreadcrumbs.js'
 import '../components/GrampsjsNotFound.js'
@@ -195,7 +201,22 @@ export class GrampsjsViewObject extends GrampsjsView {
     fireEvent(this, 'edit-mode:on', {
       title: this._(editTitle[this._className] || 'Edit'),
       saveButton: this._saveButton,
+      getDeleteName: () => this._deleteName(),
     })
+  }
+
+  // What the confirmation calls the record: its name where the object has one
+  // in its profile, and always its Gramps ID.
+  _deleteName() {
+    const id = this._data?.gramps_id || ''
+    const profile = this._data?.profile || {}
+    const title =
+      this._className === 'person'
+        ? personProfileDisplayName(profile)
+        : getNameFromProfile(profile, this._className)
+    // Event titles come back as templates, not text: those show the ID alone.
+    const name = typeof title === 'string' ? title.trim() : ''
+    return name && id ? `${name} (${id})` : name || id
   }
 
   _disableEditMode() {

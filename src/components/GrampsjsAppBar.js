@@ -79,6 +79,36 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
           -webkit-backdrop-filter: none;
         }
 
+        /* Done editing and Delete are labelled buttons on the solid bar: the
+           bar's text colour, and a height that fits inside it. */
+        header.edit md-text-button {
+          --md-text-button-container-height: 26px;
+          --md-text-button-label-text-color: var(--md-sys-color-on-primary);
+          --md-text-button-icon-color: var(--md-sys-color-on-primary);
+          --md-text-button-hover-label-text-color: var(
+            --md-sys-color-on-primary
+          );
+          --md-text-button-focus-label-text-color: var(
+            --md-sys-color-on-primary
+          );
+          --md-text-button-pressed-label-text-color: var(
+            --md-sys-color-on-primary
+          );
+          --md-text-button-hover-icon-color: var(--md-sys-color-on-primary);
+          --md-text-button-focus-icon-color: var(--md-sys-color-on-primary);
+          --md-text-button-pressed-icon-color: var(--md-sys-color-on-primary);
+          --md-text-button-hover-state-layer-color: var(
+            --md-sys-color-on-primary
+          );
+          --md-text-button-pressed-state-layer-color: var(
+            --md-sys-color-on-primary
+          );
+          --md-text-button-label-text-size: 14px;
+          --md-text-button-leading-space: 10px;
+          --md-text-button-trailing-space: 12px;
+          --md-text-button-with-leading-icon-leading-space: 8px;
+        }
+
         .row {
           display: flex;
           align-items: center;
@@ -166,6 +196,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
       editDialogContent: {type: String},
       saveButton: {type: Boolean},
       hideDeleteButton: {type: Boolean},
+      getDeleteName: {attribute: false},
       saving: {type: Boolean},
       saveComplete: {type: Boolean},
     }
@@ -178,6 +209,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
     this.editDialogContent = ''
     this.saveButton = false
     this.hideDeleteButton = false
+    this.getDeleteName = null
     this.saving = false
     this.saveComplete = false
   }
@@ -207,6 +239,19 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _renderNavigationIcon() {
+    if (this.editMode && !this.saveButton) {
+      return html`<md-text-button
+        id="button-close"
+        @click="${this._handleCloseRequest}"
+      >
+        <grampsjs-icon
+          slot="icon"
+          path="${mdiCheck}"
+          color="currentColor"
+        ></grampsjs-icon>
+        ${this._('Done editing')}
+      </md-text-button>`
+    }
     if (this.editMode) {
       return html`<md-icon-button
           id="button-close"
@@ -279,20 +324,17 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
             >`
         : ''}
       ${!this.hideDeleteButton
-        ? html`<md-icon-button
-              id="button-delete"
-              touch-target="none"
-              aria-label="${this._('_Delete')}"
-              @click="${this._handleDeleteIcon}"
-            >
-              <grampsjs-icon
-                path="${mdiDelete}"
-                color="currentColor"
-              ></grampsjs-icon>
-            </md-icon-button>
-            <grampsjs-tooltip for="button-delete" .appState="${this.appState}"
-              >${this._('_Delete')}</grampsjs-tooltip
-            >`
+        ? html`<md-text-button
+            id="button-delete"
+            @click="${this._handleDeleteIcon}"
+          >
+            <grampsjs-icon
+              slot="icon"
+              path="${mdiDelete}"
+              color="currentColor"
+            ></grampsjs-icon>
+            ${this._('_Delete')}
+          </md-text-button>`
         : ''}
     `
   }
@@ -334,9 +376,14 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
   }
 
   _handleDeleteIcon() {
+    const name = this.getDeleteName?.()
     this.editDialogContent = html`
       <md-dialog open @cancel="${e => e.preventDefault()}">
-        <div slot="content">${this._('Delete this object?')}</div>
+        <div slot="content">
+          ${name
+            ? this._('Are you sure you want to delete %s?', name)
+            : this._('Delete this object?')}
+        </div>
         <div slot="actions">
           <md-text-button @click="${() => this._handleDialogCancel()}">
             ${this._('Cancel')}
@@ -381,6 +428,7 @@ class GrampsjsAppBar extends GrampsjsAppStateMixin(LitElement) {
     this.editTitle = e.detail.title
     this.saveButton = e.detail?.saveButton || false
     this.hideDeleteButton = e.detail?.hideDeleteButton || false
+    this.getDeleteName = e.detail?.getDeleteName || null
   }
 
   _deleteObject() {
