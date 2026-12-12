@@ -466,22 +466,48 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
           align-items: center;
           gap: 10px;
           margin-top: 8px;
-          padding: 8px;
+          padding: 0;
           border: 1px solid var(--grampsjs-sidebar-border-color);
           border-radius: 12px;
         }
 
-        /* A button for the same reason the rows are — see the note at the top. */
-        .account .who {
-          flex: 1 1 auto;
-          min-width: 0;
-          padding: 0;
+        /* The whole card opens the account menu. A button for the same reason
+           the rows are — see the note at the top. */
+        .account-button {
+          display: flex;
+          align-items: center;
+          gap: 10px;
+          width: 100%;
+          padding: 8px;
           border: none;
+          border-radius: 12px;
           background: none;
+          font: inherit;
+          color: inherit;
           text-align: left;
           cursor: pointer;
           -webkit-appearance: none;
           appearance: none;
+        }
+
+        .account-button:hover {
+          background-color: var(--grampsjs-sidebar-item-hover-background-color);
+        }
+
+        .account .who {
+          flex: 1 1 auto;
+          min-width: 0;
+        }
+
+        .who .who-name,
+        .who .who-mail {
+          display: block;
+        }
+
+        .account-chevron {
+          flex: 0 0 auto;
+          --grampsjs-icon-size: 18px;
+          color: var(--grampsjs-sidebar-icon-color);
         }
 
         .avatar {
@@ -518,14 +544,6 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
         .who .who-mail {
           font-size: 12px;
           color: var(--grampsjs-text-muted);
-        }
-
-        .account md-icon-button {
-          flex: 0 0 auto;
-          --md-icon-button-state-layer-width: 32px;
-          --md-icon-button-state-layer-height: 32px;
-          --md-icon-button-icon-size: 18px;
-          --md-icon-button-icon-color: var(--grampsjs-sidebar-icon-color);
         }
       `,
     ]
@@ -836,25 +854,24 @@ class GrampsjsMainMenu extends GrampsjsAppStateMixin(LitElement) {
     }
     return html`
       <div class="account">
-        <span class="avatar">${this._initials}</span>
         <button
-          class="who"
-          role="link"
-          @click="${() => this._navigate('/settings/user')}"
-        >
-          <div class="who-name">${this._userName}</div>
-          <div class="who-mail">${this._userInfo?.email || ''}</div>
-        </button>
-        <md-icon-button
+          class="account-button"
           id="button-account"
+          aria-haspopup="menu"
           aria-label="${this._('Account')}"
           @click="${this._toggleAccountMenu}"
         >
+          <span class="avatar">${this._initials}</span>
+          <span class="who">
+            <span class="who-name">${this._userName}</span>
+            <span class="who-mail">${this._userInfo?.email || ''}</span>
+          </span>
           <grampsjs-icon
+            class="account-chevron"
             path="${mdiUnfoldMoreHorizontal}"
             color="currentColor"
           ></grampsjs-icon>
-        </md-icon-button>
+        </button>
         ${this._renderAccountMenu()}
       </div>
     `
